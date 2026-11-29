@@ -3,7 +3,7 @@ Contributors: Roxnor, Ataurr, aion11
 Tags: form builder, Elementor form, contact form builder, Multi step form, custom form
 Requires at least: 6.0
 Tested up to: 7.1
-Stable tag: 4.3.5
+Stable tag: 4.3.6
 Requires PHP: 7.4
 License: GPLv3
 License URI: https://www.gnu.org/licenses/gpl-3.0.txt
@@ -12,39 +12,39 @@ WordPress contact form builder to create forms like contact form, booking form, 
 
 == Description ==
 
-[MetForm](https://wpmet.com/plugin/metform/?utm_source=org&utm_medium=readme), the drag-and-drop WordPress contact form builder, works inside Elementor or on its own with the standalone MetForm Builder. This form builder plugin provides an smooth real-time form-building experience, allowing anyone of any expertise level to create professionally designed website forms.
+[MetForm](https://wpmet.com/plugin/metform/?utm_source=org&utm_medium=readme), the drag-and-drop WordPress contact form builder, works inside Elementor or on its own with the standalone MetForm Builder. It offers a smooth real-time form-building experience, so anyone of any expertise level can create professionally designed website forms.
 
-It enables the fastest and most secure experience for managing and customizing multiple contact forms - without any code.
+It enables the fastest and most secure way to manage and customize multiple contact forms - without any code.
 
 https://www.youtube.com/watch?v=Z4MuFOfx6JY
 
 ## Standalone Contact Form Builder to Build Universal WordPress Forms
- 
-MetForm now comes with its own **standalone form builder**, so you can create contact forms and other WordPress forms on any site, with any theme and any editor. If a project runs on the Block Editor, the Classic Editor or another setup, the standalone MetForm Builder gives you the same form-building power.
- 
-- **Visual Drag-and-Drop Editor:** Build forms on a live canvas. Drag fields in, rearrange them, and see every change in real time.
-- **Flexible Layouts:** Use containers with flexbox and grid layouts to place fields in rows, columns or multi-column designs.
-- **Responsive Controls:** Adjust styles separately for desktop, tablet and mobile, and show or hide any field per device.
+
+MetForm now comes with its own **standalone form builder**, so you can create contact forms and other WordPress forms on any site, with any theme and any editor, including the Block Editor and the Classic Editor.
+
+- **Visual Drag-and-Drop Editor:** Build forms on a live canvas and see every change in real time.
+- **Flexible Layouts:** Use flexbox and grid containers to place fields in rows, columns or multi-column designs.
+- **Responsive Controls:** Style desktop, tablet and mobile separately, and show or hide any field per device.
 - **All Core Fields Included:** Text, Email, Number, Telephone, Date, Time, Select, Checkbox, Radio, Switch, Range Slider, Rating, File Upload, Hidden Field, GDPR Consent, reCAPTCHA, Simple Captcha, Summary, Multi-step and more.
-- **Undo, Redo & Revisions:** Experiment freely. Step back with undo and redo, or restore an earlier saved revision of your form.
-- **Preview Before Publishing:** Open a private frontend preview, save forms as drafts, and publish only when they're ready.
-- **Convert Existing Elementor Forms:** Move a MetForm form built in Elementor to the standalone builder with the built-in converter, keeping its fields, layout and styles.
-- **Embed Anywhere:** Place your form on any page, post or widget area with a simple shortcode.
-- **Same Entries, Settings & Integrations:** Forms made in either builder share the same entries dashboard, notifications, spam protection and integrations.
- 
+- **Undo, Redo & Revisions:** Step back with undo and redo, or restore an earlier saved revision.
+- **Preview Before Publishing:** Open a private preview, save drafts, and publish when ready.
+- **Convert Existing Elementor Forms:** Move a MetForm form built in Elementor to the standalone builder, keeping its fields, layout and styles.
+- **Embed Anywhere:** Place your form on any page, post or widget area with a shortcode.
+- **Same Entries, Settings & Integrations:** Both builders share the same entries, notifications, spam protection and integrations.
+
  https://youtu.be/yEXqvdChh3w?si=3j9kP-S-rahxWzBc
- 
+
 Whether your team designs in Elementor or prefers a lightweight standalone workflow, MetForm gives you one form plugin for every WordPress site.
 
 ## Still The Best Elementor Contact Form Builder Plugin
 
-If you are already building forms in Elementor, you can **continue with Elementor exactly as before**. MetForm works right inside the Elementor editor, so you can design your forms with full access to Elementor's styling, layout and responsive controls. Every field is an Elementor widget, and your existing forms, entries and integrations keep working with no changes.
+If you are already building forms in Elementor, you can **continue with Elementor exactly as before**. MetForm works right inside the Elementor editor with full access to Elementor's styling, layout and responsive controls. Your existing forms, entries and integrations keep working with no changes.
 
-MetForm extends WordPress's capability to help you create a wide range of custom forms, such as volunteer applications, event forms, loan applications, restaurant reservations, calculation forms, admission forms, newsletter signups, data erasure requests, product orders, WooCommerce checkouts, subscription forms, patient forms, suggestion forms, and survey or post-survey forms.
+Create volunteer applications, event forms, loan applications, restaurant reservations, calculation forms, admission forms, newsletter signups, data erasure requests, product orders, WooCommerce checkouts, patient forms, and survey forms.
 
 ## USEFUL LINKS
 
-> [Explore the Features](https://wpmet.com/plugin/metform/features/?utm_source=org&utm_medium=readme) |  [Need Support?](http://wpmet.com/support-help/)| [Check Documentation](https://wpmet.com/doc/metform/?utm_source=org&utm_medium=readme) | [Video Tutorials](https://www.youtube.com/watch?v=zg1QIouKO_Q&list=PL3t2OjZ6gY8NoB_48DwWKUDRtBEuBOxSc&ab_channel=Wpmet)  | [Check Roadmap and Request a Feature](https://wpmet.com/plugin/metform/roadmaps#ideas) | [ Buy Pro ](https://wpmet.com/plugin/metform/pricing/?utm_source=org&utm_medium=readme) | [Privacy Policy](https://wpmet.com/privacy-policy/) 
+> [Explore the Features](https://wpmet.com/plugin/metform/features/?utm_source=org&utm_medium=readme) |  [Need Support?](http://wpmet.com/support-help/)| [Check Documentation](https://wpmet.com/doc/metform/?utm_source=org&utm_medium=readme) | [Video Tutorials](https://www.youtube.com/watch?v=zg1QIouKO_Q&list=PL3t2OjZ6gY8NoB_48DwWKUDRtBEuBOxSc&ab_channel=Wpmet)  | [Check Roadmap and Request a Feature](https://wpmet.com/plugin/metform/roadmaps#ideas) | [ Buy Pro ](https://wpmet.com/plugin/metform/pricing/?utm_source=org&utm_medium=readme) | [Privacy Policy](https://wpmet.com/privacy-policy/)
 
 ## WordPress Contact Form Builder with Calculation Form & Conditional Form Support
 
@@ -52,11 +52,11 @@ Our free contact form builder offers various field input styles to match your br
 
 https://www.youtube.com/watch?v=aDlbP9m_mf8
 
-A standout feature of MetForm is the option to create custom field groups and reuse them in any contact form with one click. The free version includes form templates for feedback forms, booking forms, and calculation forms.
+Create custom field groups and reuse them in any form with one click. The free version includes templates for feedback, booking, and calculation forms.
 
 ## Build Smart Conditional Form (PRO)
 
-Here comes our most unique field, "Conditional Logic." It allows users to select a category, ensuring that the given question appears only for that section; otherwise, it remains invisible.
+Show a question only when it applies. Conditional Logic displays fields based on what users select; otherwise, they stay hidden.
 
 [ **Conditional logic demo 1** ](https://products.wpmet.com/metform/pro-demos/conditional-form-1/?utm_source=org&utm_medium=readme) -  [ **Conditional logic demo 2** ](https://products.wpmet.com/metform/pro-demos/conditional-form-2/?utm_source=org&utm_medium=readme) - [ **Conditional logic demo 3** ](https://products.wpmet.com/metform/pro-demos/conditional-form-3/?utm_source=org&utm_medium=readme) -  [ **Conditional logic demo 4** ](https://products.wpmet.com/metform/pro-demos/conditional-form-4/?utm_source=org&utm_medium=readme)
 
@@ -64,11 +64,11 @@ https://youtu.be/s5IKNowcLi0?si=VvZz_YtAbZvieunL
 
 ## Create Multi-step Form (PRO)
 
-Divide long and lengthy forms into a step-by-step process to improve the user experience. By dividing the form into smaller, manageable sections, users are less likely to feel intimidated or abandon it midway. With MetForm, you can easily turn any WordPress form into a multi-step form in Elementor.
+Split long forms into smaller steps so users are less likely to abandon them midway. Turn any WordPress form into a multi-step form in a few clicks.
 
 https://www.youtube.com/watch?v=_C_k03SbT3I&feature=youtu.be
 
-**Calculation (PRO):** Help you to perform your calculations and display the results within seconds in your form.
+**Calculation (PRO):** Perform calculations and display results instantly in your form.
 
 [ **Calculation demo 1** ](https://products.wpmet.com/metform/pro-demos/calculation-form-1/?utm_source=org&utm_medium=readme) -  [ **Calculation demo 2** ](https://products.wpmet.com/metform/pro-demos/calculation-form-2/?utm_source=org&utm_medium=readme)
 
@@ -76,196 +76,196 @@ https://www.youtube.com/watch?v=20nsox2cZYc
 
 ## 44+ Form Templates – Contact Form Templates, Booking & Calculation Form Templates
 
-MetForm provides [a comprehensive library of pre-built templates designed](https://wpmet.com/plugin/metform/templates/?utm_source=org&utm_medium=readme) to help you deploy functional forms quickly without having to build them entirely from scratch. The collection covers a wide variety of common use cases, ranging from simple contact and newsletter signup layouts to more complex event registrations, job applications, and multi-step booking systems.
+MetForm provides [a comprehensive library of pre-built templates designed](https://wpmet.com/plugin/metform/templates/?utm_source=org&utm_medium=readme) to help you launch forms fast, from simple contact and newsletter signups to event registrations, job applications, and multi-step booking forms.
 
 ## 📊 Form Analytics – Track Every Contact Form's Performance
 
-MetForm Analytics gives you a complete performance dashboard for every form - conversion rate, traffic sources, top referrers, geographic breakdown, device and browser stats, and hourly submission patterns. No Google Analytics, no third-party scripts, no cookie complications, all data stays inside WordPress.
+MetForm Analytics gives you a performance dashboard for every form - conversion rate, traffic sources, top referrers, geography, devices, browsers, and hourly submission patterns. No Google Analytics, no third-party scripts, all data stays inside WordPress.
 
 https://youtu.be/q8LtRwg-zd4?si=mfrnXjgoAE95r_AL
 
-For quiz forms, get dedicated reporting with score distributions, pass/fail ratios, per-question difficulty analysis, and completion vs. abandonment rates, everything you need to improve your forms and maximize conversions.
+For quiz forms, get score distributions, pass/fail ratios, per-question difficulty, and completion vs. abandonment rates.
 
 ### Mobile-friendly and Responsive Form Builder
 
-Metform works with Elementor without any issue and responsiveness can be controlled by the Elementor page builder. With this custom form builder, your smart order form or any online form will look great on all resolutions and devices: mobile, tablet, and desktop.
+Control responsiveness for every device, so your order form or any online form looks great on mobile, tablet, and desktop.
 
 ### Embed Anywhere with Shortcodes
 
-You can use Metform anywhere to create an Elementor contact form. Also, you can use it with any editor with a built-in form shortcode. Utilizing the shortcode support for customization is easy.
+Use MetForm anywhere with a simple shortcode, in any editor.
 
 ### Manage WordPress Form Submissions
 
-Your online form submission data can be saved in admin. So, it will send data to the form admin and also send a confirmation email to form users.
+Save submission data in admin, notify the form admin, and send a confirmation email to form users.
 
 
 ### Schedule Forms
 
-Automate form availability by setting specific start and end dates. This controls exactly when forms are active for time-sensitive events like registrations or surveys without manual publishing.
+Set start and end dates so forms open and close automatically for time-sensitive registrations or surveys.
 
-### Convert Form to Post (PRO) 
+### Convert Form to Post (PRO)
 
-Map form fields to post titles, content, and custom post types, let visitors submit articles or reviews directly from the front end.
+Map form fields to post titles, content, and custom post types so visitors can submit articles or reviews from the front end.
 
 ### GDPR Compliant Form-Building
 
-Add mandatory consent checkboxes to meet privacy regulations and capture explicit user permission before storing any data.
+Add mandatory consent checkboxes to capture explicit user permission before storing any data.
 
 ### Quiz & Survey Forms Module  (PRO)
 
-Create interactive quizzes and detailed surveys. Assign point values to specific questions, calculate total scores, and display custom results based on user responses.
+Create interactive quizzes and surveys. Assign points, calculate total scores, and show custom results.
 
 
 ### Payment Forms with Stripe & PayPal (Pro)
- 
-Collect payments, donations and order fees directly in your form. Combine payment fields with calculation to build price quotes, cost calculators and order forms.
- 
+
+Collect payments, donations and order fees in your form. Combine with calculation for price quotes and order forms.
+
 ### Booking, Registration & Login Forms
- 
-Build booking, event registration, admission and job application forms from ready-made templates. With MetForm Pro, you can also create user login and registration forms that sign users in or create WordPress accounts on submission.
- 
+
+Build booking, event registration, admission and job application forms from templates. With MetForm Pro, create user login and registration forms too.
+
 ### Export Contact Form Entries as CSV (Pro)
- 
-Want to Export form entries as CSV? Yes, you can do that too with MetForm Pro. You can also export a single entry as a PDF.
+
+Export form entries as CSV, or a single entry as a PDF, with MetForm Pro.
 
 ### Free HubSpot Integration
 
-Connect MetForm with HubSpot to automatically sync every form submission directly to your CRM, zero manual data entry.
+Sync every form submission to HubSpot automatically, with zero manual data entry.
 
 ### Mailchimp Integration  (PRO)
 
-Send leads from any contact form straight to your Mailchimp list and grows your email subscribers on autopilot.
+Send leads from any form straight to your Mailchimp list and grow your subscribers on autopilot.
 
 ## ✨Top Features of MetForm — Elementor Form Builder
 
-- **Built for Elementor:** MetForm is supports  Elementor Builder. This means this contact form builder offers an Elementor-like intuitive drag-and-drop workflow and real-time preview of your customizations. And, this budget-friendly email building tool with impressive form-building functionality powered by Elementor Builder has no learning curve.
+- **Built for Elementor:** MetForm supports Elementor Builder with an intuitive drag-and-drop workflow and real-time preview, so there is no learning curve.
 
-So, beginners can easily create a query form to collect reporting and other forms like a contact form or booking form. Learn how to create a WordPress Booking form with MetForm 👇
+Beginners can easily create contact, query or booking forms. Learn how to create a WordPress Booking form with MetForm 👇
 
 https://youtu.be/K7YJmNn9nIY?si=vY3lBCRm8NkfLH60
 
-- **MetForm Fields**: Elementor Form Input Fields: From lead generation to survey forms, or any complex style forms, we have designed **44+ Elementor widgets** fields to build in your preferred style.
+- **MetForm Fields**: From lead generation to survey forms, build in your preferred style with **44+ Elementor widgets** fields.
 
 
-- **User Confirmation Email (PRO):** Send automatic confirmation emails to form submitters right after they register or complete your campaign.
+- **User Confirmation Email (PRO):** Send automatic confirmation emails to submitters right after they complete a form.
 
-- **Admin Notification Email:** Notify admin of successful order notifications after users or customers complete a form submission.
+- **Admin Notification Email:** Notify admins after every successful form submission.
 
-- **Saved Form Entries in the Admin Panel:** Save all the data that users give to fill up the form and display it in the admin panel.
+- **Saved Form Entries in the Admin Panel:** Store and view all submitted data in the admin panel.
 
-- **Export Form Entries as CSV (PRO):** Export all form submissions, contacts, and messages directly to Google Sheets with one integration.
+- **Export Form Entries as CSV (PRO):** Download all form submissions as a CSV file in one click.
 
-- **Export Form to Google Sheets:** The popular Elementor form creator MetForm allows you to export all your users’ personal contacts, databases, and messages on Google Sheets.
+- **Export Form to Google Sheets:** Send submissions, contacts, and messages to Google Sheets.
 
-- **Required Login to Submit the Form (PRO):** Mark required fields with a red star or error message to keep your contact form spam-free and complete.
+- **Required Login to Submit the Form (PRO):** Allow only logged-in users to submit the form.
 
-- **Capture User Browser Data (PRO):** Displays the user’s browser information like Web browser, Visited URL, Title, Visit Time, Visit Count, User Profile, etc.
+- **Capture User Browser Data (PRO):** Record browser, visited URL, page title, visit time, visit count, and user profile.
 
-- **Hide Form After Submission:** Hide your public Elementor form after the user fills all the necessary fields and hits the submit button.
+- **Hide Form After Submission:** Hide the form once a user submits it.
 
-- **Limit Total Entries (PRO):** Set a maximum submission limit on any form and display an error message automatically once the limit is reached with this Elementor Contact form builder.
+- **Limit Total Entries (PRO):** Set a maximum number of submissions and show a message once the limit is reached.
 
-- **Redirect After Successful Form Submission:** Redirect users to any URL immediately after a successful form submission, no code required with this Elementor form maker.
+- **Redirect After Successful Form Submission:** Send users to any URL after a successful submission, no code required.
 
-- **Validate Required Form Fields:** This multi-step Elementor contact form builder helps to validate required fields across every step of your multi-step form and show error messages instantly.
+- **Validate Required Form Fields:** Validate required fields across every step and show errors instantly.
 
-- **Form Submission via AJAX without Page Refreshes:** Our Elementor contact form maker permits you to submit your contact us simple form without loading your page via AJAX to make it more user-friendly and time-saving. Therefore, online visitors can fill up the form using AJAX without page loading.
+- **Form Submission via AJAX without Page Refreshes:** Submit forms without reloading the page.
 
-- **Supports Multi-column Layout:** Specify multiple-column layouts as many as you would like to display. Simply add the column in just one click with the multi-step form builder.
+- **Supports Multi-column Layout:** Add as many columns as you need in one click.
 
-- **Shortcode Support:** Add powerful features with a simple Shortcode without any knowledge of technical, complicated, and lengthy code. Now, it's easy to get Shortcode support for customization options.
+- **Shortcode Support:** Embed and customize forms with a simple shortcode, no code knowledge needed.
 
-- **Editable Successful Form Submission Message:** MetForm Elementor forms builder gives access to edit your successful form submission message so you can personalize your own message.
+- **Editable Successful Form Submission Message:** Personalize the success message users see after submitting.
 
-- **Translation Ready:** Our WordPress contact form builder plugin supports multiple languages which means you can easily translate a language into your language.
+- **Translation Ready:** Translate MetForm into your language.
 
-- **Top-notch User Support:** MetForm is enriched with docs, FAQs, tutorials, and blogs. You will find answers to your problems in these resources.  And, the support team is one call away from you.
+- **Top-notch User Support:** Get help from docs, FAQs, tutorials, blogs, and a responsive support team.
 
 ## MetForm Input fields
 
-- **Phone Number Input Field:** Let users select prefix country code from the dropdown.
+- **Phone Number Input Field:** Let users pick a country code from a dropdown.
 
-- **Image Select Input Field:** Upload images both vertically or horizontally to allow submitters to select one.
+- **Image Select Input Field:** Let users choose from images laid out vertically or horizontally.
 
-- **Toggle Select Input Field:** With our most powerful Toggle Select, you can activate one section from multiple sections at a time both vertically or horizontally. If you select one section as active, then another section will automatically get deactivated.
+- **Toggle Select Input Field:** Let users activate one option at a time, vertically or horizontally.
 
-- **Simple Repeater Input Field:** Create a group of fields to use in the future within one click.
+- **Simple Repeater Input Field:** Let users add more rows of the same field group.
 
 - **Google Map Location  Input Field:** Let users pinpoint their location in forms.
 
-- **Color Picker Input Field:** Design your form by choosing a color from the color picker.
+- **Color Picker Input Field:** Let users pick a color.
 
-- **Calculation Fields List:** Display automatically calculated values after users perform calculations among Form Fields.
+- **Calculation Fields List:** Display automatically calculated values from form fields.
 
-- **Payment Method  Input Field:** Select a payment method like Paypal or Stripe and make a user payment policy.
+- **Payment Method  Input Field:** Let users pay with PayPal or Stripe.
 
-- **Signature Input Field:** Get users’ realistic signatures on your form.
+- **Signature Input Field:** Get users' realistic signatures on your form.
 
 - **Like-Dislike  Input Field:** Allow users to react using like and dislike fields
 
 ## MetForm Contact Form Builder Also Includes
 
-- **REST API Support (PRO):** Get form submission data and submission notification to Third Party API URL or Webhook by integrating our Rest API very easily.
+- **REST API Support (PRO):** Send submission data and notifications to a third-party API URL or Webhook.
 
-- **WooCommerce checkout (PRO):** Shows you the add to cart product and checkout form on a single page, Also, MetForm enables you to complete orders and payments without leaving the page.
+- **WooCommerce checkout (PRO):** Show add-to-cart and checkout on a single page so users complete orders without leaving it.
 
-- **Auto Populate Field:** Show additional fields after someone fills up the form.
+- **Auto Populate Field:** Pre-fill fields from URL parameters or dynamic values.
 
 **Webhook  (PRO)**: Enable real-time data transfer and trigger instant actions based on form submission.
 
 https://youtu.be/g9P1pSDr65w?si=-Y_QGq7zwdOmkKxJ
 
-**Email Verification (Pro):** Send a verification link to confirm the submitter's email address before you act on the entry.
- 
+**Email Verification (Pro):** Send a verification link to confirm the submitter's email address.
+
 **User Login & Registration Forms (Pro):** Build custom login and sign-up forms that create WordPress user accounts.
- 
-**PDF Export (Pro):** Download any single entry as a PDF for records or sharing.
- 
-**Submission Rules & Submission Log (Pro):** Control who can submit and keep a log of every submission attempt for troubleshooting.
+
+**PDF Export (Pro):** Download any single entry as a PDF.
+
+**Submission Rules & Submission Log (Pro):** Control who can submit and log every submission attempt.
 
 ## **✨** MetForm Integrations
 
-**🔷** [MailChimp Integration (PRO)](https://wpmet.com/doc/integration/?utm_source=org&utm_medium=readme): Easily integrates MailChimp to create and manage a mailing list, automated mailing, newsletter, send leads, and many other options.
+**🔷** [MailChimp Integration (PRO)](https://wpmet.com/doc/integration/?utm_source=org&utm_medium=readme): Send leads to your mailing lists and automate newsletters.
 
-**🔷** [WordPress ZoHo CRM Integration (PRO)](https://wpmet.com/doc/zoho/?utm_source=org&utm_medium=readme): Manage customers’ relationships and speed up marketing and sales with the ZoHo integration of our Elementor form builder MetForm.
+**🔷** [WordPress ZoHo CRM Integration (PRO)](https://wpmet.com/doc/zoho/?utm_source=org&utm_medium=readme): Manage customer relationships and speed up sales with Zoho CRM.
 
-**🔷** [HubSpot Integration](https://wpmet.com/doc/hubspot-integration/?utm_source=org&utm_medium=readme): Store all the contacts inside your **HubSpot** account without having fear of losing them. As a result, you can easily manage your visitors’ or clients’ information.
+**🔷** [HubSpot Integration](https://wpmet.com/doc/hubspot-integration/?utm_source=org&utm_medium=readme): Store every contact in your **HubSpot** account and manage visitor and client information easily.
 
-**🔷** [Payment Method (PRO)](https://wpmet.com/doc/payment/?utm_source=org&utm_medium=readme): This WordPress form builder plugin integrates with payment gateways like **PayPal** and **Stripe** to give users a payment option in their Elementor contact form.
+**🔷** [Payment Method (PRO)](https://wpmet.com/doc/payment/?utm_source=org&utm_medium=readme): Accept payments through **PayPal** and **Stripe**.
 
-**🔷** [FluentCRM Integration (PRO)](https://wpmet.com/doc/integrate-fluentcrm-with-metform/?utm_source=org&utm_medium=readme): View all the embedding web form submission data inside FluentCRM and manage them for successful email marketing and growth hacking.
+**🔷** [FluentCRM Integration (PRO)](https://wpmet.com/doc/integrate-fluentcrm-with-metform/?utm_source=org&utm_medium=readme): View and manage form submissions inside FluentCRM for email marketing.
 
-**🔷** [HelpScout Integration (PRO)](https://wpmet.com/doc/helpscout-integration/?utm_source=org&utm_medium=readme): Build a successful bond and manage the relationship with the customers better than ever with the HelpScout form. This contact form's dynamic CRM integration lets you sort all contacts without any ticket or case number to save you time.
+**🔷** [HelpScout Integration (PRO)](https://wpmet.com/doc/helpscout-integration/?utm_source=org&utm_medium=readme): Manage customer relationships and sort contacts without ticket or case numbers.
 
-**🔷** [Twilio Integration (PRO)](https://wpmet.com/doc/twilio-sms-integration/?utm_source=org&utm_medium=readme): Connect with your clients, customers, or visitors via calls or messages with Twilio integration.
+**🔷** [Twilio Integration (PRO)](https://wpmet.com/doc/twilio-sms-integration/?utm_source=org&utm_medium=readme): Reach clients and visitors via calls or messages.
 
-**🔷** [ConvertKit Integration (PRO)](https://wpmet.com/doc/convertkit-integration/?utm_source=org&utm_medium=readme): Successfully manage all the newsletters by integrating with ConvertKit which is built on the simplest interface.
+**🔷** [ConvertKit Integration (PRO)](https://wpmet.com/doc/convertkit-integration/?utm_source=org&utm_medium=readme): Manage your newsletters with ConvertKit.
 
-**🔷** [ActiveCampaign Integration (PRO)](https://wpmet.com/doc/activecampaign/?utm_source=org&utm_medium=readme): Make a super easy contact list management with ActiveCampaign integration.
+**🔷** [ActiveCampaign Integration (PRO)](https://wpmet.com/doc/activecampaign/?utm_source=org&utm_medium=readme): Manage contact lists easily with ActiveCampaign.
 
-**🔷** [Aweber Integration (PRO)](https://wpmet.com/doc/aweber-integration/?utm_source=org&utm_medium=readme): Simply integrate with Aweber, the email marketing service provider, and build Aweber forms that let you keep in touch with your subscribers.
+**🔷** [Aweber Integration (PRO)](https://wpmet.com/doc/aweber-integration/?utm_source=org&utm_medium=readme): Build Aweber forms to stay in touch with your subscribers.
 
-**🔷** [GetResponse Integration (PRO)](https://wpmet.com/doc/getresponse-integration/?utm_source=org&utm_medium=readme): It is another newsletter integration like others to keep your email marketing list sorted.
+**🔷** [GetResponse Integration (PRO)](https://wpmet.com/doc/getresponse-integration/?utm_source=org&utm_medium=readme): Keep your email marketing list sorted.
 
-**🔷** [MailPoet Integration (PRO)](https://wpmet.com/doc/mailpoet-integration/?utm_source=org&utm_medium=readme): Connect your WordPress site with MailPoet to build your simple and easy contact us form with the easiest drag-and-drop feature.
+**🔷** [MailPoet Integration (PRO)](https://wpmet.com/doc/mailpoet-integration/?utm_source=org&utm_medium=readme): Add form submitters to your MailPoet lists.
 
-**🔷** [Zapier Integration (PRO)](https://wpmet.com/doc/zapier-integration/?utm_source=org&utm_medium=readme): Zapier integration in your forms allows you to connect with thousands of popular apps without any coding.
+**🔷** [Zapier Integration (PRO)](https://wpmet.com/doc/zapier-integration/?utm_source=org&utm_medium=readme): Connect your forms with thousands of apps without coding.
 
-**🔷** [Slack Integration (PRO)](https://wpmet.com/doc/slack-integration/?utm_source=org&utm_medium=readme): You can redirect all the Elementor form data to integrate with Slack and get the customer information faster.
+**🔷** [Slack Integration (PRO)](https://wpmet.com/doc/slack-integration/?utm_source=org&utm_medium=readme): Send form data to Slack and get customer information faster.
 
-**🔷** [Google reCAPTCHA](https://wpmet.com/doc/google-sheet-integration/?utm_source=org&utm_medium=readme) Integration: Metform Elementor form builder allows you to integrate Google reCAPTCHA to keep your site safe from unwanted spam and abusive traffic.
+**🔷** [Google reCAPTCHA](https://wpmet.com/doc/google-sheet-integration/?utm_source=org&utm_medium=readme) Integration: Keep your site safe from spam and abusive traffic.
 
-**🔷** [Map Integration (PRO)](https://wpmet.com/doc/map-integration-with-metform/?utm_source=org&utm_medium=readme): Add Google map API key with MetForm- contact form builder to know your customer locations.
+**🔷** [Map Integration (PRO)](https://wpmet.com/doc/map-integration-with-metform/?utm_source=org&utm_medium=readme): Add a Google Maps API key to capture customer locations.
 
-**🔷** [SureTriggers Integration (PRO)](https://wpmet.com/doc/suretriggers-integration/?utm_source=org&utm_medium=readme): Bring different websites, applications, software, and WordPress plugins under a single platform.
+**🔷** [SureTriggers Integration (PRO)](https://wpmet.com/doc/suretriggers-integration/?utm_source=org&utm_medium=readme): Connect websites, apps, and WordPress plugins on one platform.
 
-**🔷** [MailerLite Integration (PRO)](https://wpmet.com/doc/mailerlite-integration/?utm_source=org&utm_medium=readme): Streamline lead collection by syncing form submission data directly into your established MailerLite subscriber groups.
+**🔷** [MailerLite Integration (PRO)](https://wpmet.com/doc/mailerlite-integration/?utm_source=org&utm_medium=readme): Sync submissions directly into your MailerLite subscriber groups.
 
-**🔷 LeadSquared CRM Integration (Pro):** Send leads from your forms straight into LeadSquared.
- 
-**🔷Mailster Integration (Pro):** Add form submitters to your Mailster lists automatically.
- 
-**🔷Google Drive & Dropbox Integration (Pro):** Store uploaded files in your Google Drive or Dropbox account.
+**🔷 LeadSquared CRM Integration (Pro):** Send leads straight into LeadSquared.
+
+**🔷Mailster Integration (Pro):** Add submitters to your Mailster lists automatically.
+
+**🔷Google Drive & Dropbox Integration (Pro):** Store uploaded files in Google Drive or Dropbox.
 
 Learn [How to Install and Activate MetForm](https://www.youtube.com/watch?v=Ft1E1_FNtws&list=PL3t2OjZ6gY8NoB_48DwWKUDRtBEuBOxSc&index=13)
 
@@ -286,32 +286,39 @@ MetForm is a contact form builder by Wpmet, trusted by 3,000,000+ WordPress user
 
 ### 💥 OUR OTHER PLUGINS
 
-If you like using the MetForm form builder, then consider checking out our other products:
+If you like MetForm, check out our other products:
 
 ⭕ [ElementsKit](https://wpmet.com/plugin/elementskit/)  The most popular all-in-one addons for Elementor.
 
-⭕ [ShopEngine](https://wpmet.com/plugin/shopengine/)   It is an absolute WooCommerce Solution. You will have a great experience with this WooCommerce Builder for Elementor and Gutenberg.
+⭕ [ShopEngine](https://wpmet.com/plugin/shopengine/)   Complete WooCommerce builder for Elementor and Gutenberg.
 
-⭕ [Rox Appointment Booking](https://wpmet.com/plugin/rox-appointment-booking/)   It is an absolute WooCommerce Solution. You will have a great experience with this WooCommerce Builder for Elementor and Gutenberg.
+⭕ [Rox Appointment Booking](https://wpmet.com/plugin/rox-appointment-booking/)   Appointment booking and scheduling plugin for WordPress.
 
-⭕ [GetGenie Ai](https://getgenie.ai/)  GetGenie AI is an AI-powered Content & SEO Assistant. You can access it as a WordPress plugin and a SaaS model. The tool also offers a chatbot called [GenieChat](https://getgenie.ai/geniechat/) and an AI image generator named [Genie Image](https://getgenie.ai/genie-image/).
+⭕ [GetGenie Ai](https://getgenie.ai/)  AI-powered Content & SEO Assistant, with a chatbot called [GenieChat](https://getgenie.ai/geniechat/) and an AI image generator named [Genie Image](https://getgenie.ai/genie-image/).
 
-⭕ [Wp Social](https://wpmet.com/plugin/wp-social/)  Power your WordPress site by using WP Social. It will assist you in adding a Social Login, Social Counter, and Social Login to your website.
+⭕ [Wp Social](https://wpmet.com/plugin/wp-social/)  Add Social Login, Social Share, and Social Counter to your website.
 
-⭕ [GutenKit](https://wpmet.com/plugin/gutenkit/) It helps to transform Gutenberg block editor into a full-fledged page builder.
+⭕ [GutenKit](https://wpmet.com/plugin/gutenkit/) Turns the Gutenberg block editor into a full-fledged page builder.
 
-⭕ [PopupKit](https://wpmet.com/plugin/popupkit/) - PopupKit is a user-friendly WordPress popup builder with customizable blocks and templates.
+⭕ [PopupKit](https://wpmet.com/plugin/popupkit/) - User-friendly WordPress popup builder with customizable blocks and templates.
 
-⭕ [EmailKit](https://wpmet.com/plugin/emailkit/) - To craft stunning and responsive emails for WooCommerce and WordPress, EmailKit is the top email builder.
+⭕ [EmailKit](https://wpmet.com/plugin/emailkit/) - Craft responsive emails for WooCommerce and WordPress.
 
-⭕ [Wp Ultimate Review](https://wpmet.com/plugin/wp-ultimate-review/) - Check out the quick plugin, and manage and style customer reviews according to your preferences.
+⭕ [Wp Ultimate Review](https://wpmet.com/plugin/wp-ultimate-review/) - Manage and style customer reviews.
 
-⭕ [TableKit](https://wordpress.org/plugins/table-builder-block/) – Make fully-customizable multipurpose table & generate data table within Gutenberg block editor.
+⭕ [TableKit](https://wordpress.org/plugins/table-builder-block/) – Build customizable data tables in the Gutenberg block editor.
 
 **Visit**  [wpmet](https://wpmet.com/)  to learn more about how to get the best out of WordPress using our plugins.
 **Check out** [Tutorials, Tips & Tricks](https://wpmet.com/blog)! 👌
 
 == Changelog ==
+
+= Version: 4.3.6 // 2026-11-29 =
+- Improved: The reCAPTCHA widget help text is now clearer and translatable.
+- Fixed: Form messages and settings containing backticks or "${" no longer break form rendering.
+- Security: Fixed a Server-Side Request Forgery (SSRF) issue in the Select widget's remote CSV import.
+- Security: Payment status is now verified on the server, preventing entries from being marked as paid without a completed payment.
+- Security: Hardened JSON and message escaping in the form template.
 
 = Version: 4.3.5 // 2026-11-17 =
 - Added: Optional input icon for the Date and Time widgets, with icon picker, left/right position, and color, focus color, size, and spacing style controls.

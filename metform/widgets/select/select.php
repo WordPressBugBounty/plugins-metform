@@ -548,20 +548,197 @@ Class MetForm_Input_Select extends Widget_Base{
         $this->insert_pro_message();
 	}
 
-	protected function mf_parse_csv_to_array($url) {
-		$response = wp_remote_get($url);
-		if(!is_wp_error($response) && 200 === wp_remote_retrieve_response_code($response)) {
-			$body = wp_remote_retrieve_body($response);
-			$data = array_map('str_getcsv', explode("\n", $body));
-			// check if each array has 0 and 1 index
-			foreach($data as $key => $value) {
-				if(!isset($value[0]) || !isset($value[1])) {
-					unset($data[$key]);
+	/**
+	 * Maximum CSV payload size we are willing to read, in bytes.
+	 */
+	const MF_CSV_MAX_BYTES = 524288;
+
+	/**
+	 * Maximum number of option rows we build from a CSV.
+	 */
+	const MF_CSV_MAX_ROWS = 2000;
+
+	/**
+	 * Rejects URLs that resolve to a loopback, private or reserved address.
+	 *
+	 * wp_safe_remote_get() alone is not enough on our supported WordPress
+	 * versions: wp_http_validate_url() still permits link-local hosts such as
+	 * 169.254.169.254 on port 80, so the resolved IP is validated here too.
+	 *
+	 * @param string $url URL to check.
+	 * @return bool True when the URL is safe to request.
+	 */
+	protected function mf_is_safe_csv_url( $url ) {
+		$parts = wp_parse_url( $url );
+
+		if ( empty( $parts['host'] ) || empty( $parts['scheme'] ) ) {
+			return false;
+		}
+
+		if ( ! in_array( strtolower( $parts['scheme'] ), array( 'http', 'https' ), true ) ) {
+			return false;
+		}
+
+		if ( isset( $parts['port'] ) && ! in_array( (int) $parts['port'], array( 80, 443 ), true ) ) {
+			return false;
+		}
+
+		$host = trim( $parts['host'], '[]' );
+
+		// Resolve the host so that a public name pointing at an internal
+		// address is rejected as well.
+		$ips = array();
+
+		if ( filter_var( $host, FILTER_VALIDATE_IP ) ) {
+			$ips[] = $host;
+		} else {
+			$records = function_exists( 'dns_get_record' ) ? @dns_get_record( $host, DNS_A | DNS_AAAA ) : array(); // phpcs:ignore WordPress.PHP.NoSilencedErrors.Discouraged -- resolution failure is handled below.
+
+			if ( ! empty( $records ) && is_array( $records ) ) {
+				foreach ( $records as $record ) {
+					if ( ! empty( $record['ip'] ) ) {
+						$ips[] = $record['ip'];
+					} elseif ( ! empty( $record['ipv6'] ) ) {
+						$ips[] = $record['ipv6'];
+					}
+				}
+			} else {
+				$resolved = gethostbyname( $host );
+				if ( $resolved !== $host ) {
+					$ips[] = $resolved;
 				}
 			}
-			return $data;
 		}
-		return false;
+
+		if ( empty( $ips ) ) {
+			return false;
+		}
+
+		foreach ( $ips as $ip ) {
+			if ( ! filter_var( $ip, FILTER_VALIDATE_IP, FILTER_FLAG_NO_PRIV_RANGE | FILTER_FLAG_NO_RES_RANGE ) ) {
+				return false;
+			}
+		}
+
+		return true;
+	}
+
+	/**
+	 * Turns raw CSV text into an option array.
+	 *
+	 * @param string $body CSV text.
+	 * @return array|false
+	 */
+	protected function mf_csv_body_to_array( $body ) {
+		if ( ! is_string( $body ) || '' === trim( $body ) ) {
+			return false;
+		}
+
+		if ( strlen( $body ) > self::MF_CSV_MAX_BYTES ) {
+			$body = substr( $body, 0, self::MF_CSV_MAX_BYTES );
+		}
+
+		$lines = explode( "\n", $body );
+		$lines = array_slice( $lines, 0, self::MF_CSV_MAX_ROWS );
+		$data  = array_map( 'str_getcsv', $lines );
+
+		// check if each array has 0 and 1 index
+		foreach ( $data as $key => $value ) {
+			if ( ! isset( $value[0] ) || ! isset( $value[1] ) ) {
+				unset( $data[ $key ] );
+			}
+		}
+
+		return $data;
+	}
+
+	/**
+	 * Reads a CSV that lives in this site's media library straight from disk.
+	 *
+	 * Avoids issuing an HTTP request for a file we already own.
+	 *
+	 * @param string $url Attachment URL.
+	 * @return array|false
+	 */
+	protected function mf_parse_local_csv_to_array( $url ) {
+		$attachment_id = attachment_url_to_postid( $url );
+
+		if ( ! $attachment_id ) {
+			return false;
+		}
+
+		$path = get_attached_file( $attachment_id );
+
+		if ( empty( $path ) || ! is_readable( $path ) ) {
+			return false;
+		}
+
+		$size = filesize( $path );
+
+		if ( false === $size || $size > self::MF_CSV_MAX_BYTES ) {
+			return false;
+		}
+
+		$body = file_get_contents( $path ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents -- local attachment read, no HTTP involved.
+
+		return $this->mf_csv_body_to_array( $body );
+	}
+
+	/**
+	 * Fetches and parses a remote CSV.
+	 *
+	 * Only users who may already inject arbitrary markup are allowed to make
+	 * the site issue an outbound request, and the target is restricted to
+	 * public http(s) addresses on standard ports with redirects disabled.
+	 *
+	 * @param string $url CSV URL.
+	 * @return array|false
+	 */
+	protected function mf_parse_csv_to_array( $url ) {
+		if ( ! current_user_can( 'manage_options' ) && ! current_user_can( 'unfiltered_html' ) ) {
+			return false;
+		}
+
+		if ( ! $this->mf_is_safe_csv_url( $url ) ) {
+			return false;
+		}
+
+		$cache_key = 'mf_csv_' . md5( $url );
+		$cached    = get_transient( $cache_key );
+
+		if ( false !== $cached ) {
+			return is_array( $cached ) ? $cached : false;
+		}
+
+		$response = wp_safe_remote_get(
+			$url,
+			array(
+				'timeout'             => 5,
+				'redirection'         => 0,
+				'limit_response_size' => self::MF_CSV_MAX_BYTES,
+				'reject_unsafe_urls'  => true,
+			)
+		);
+
+		$data = false;
+
+		if ( ! is_wp_error( $response ) && 200 === wp_remote_retrieve_response_code( $response ) ) {
+			$content_type = wp_remote_retrieve_header( $response, 'content-type' );
+
+			if ( is_array( $content_type ) ) {
+				$content_type = reset( $content_type );
+			}
+
+			$content_type = strtolower( (string) $content_type );
+
+			if ( '' === $content_type || 0 === strpos( $content_type, 'text/' ) ) {
+				$data = $this->mf_csv_body_to_array( wp_remote_retrieve_body( $response ) );
+			}
+		}
+
+		set_transient( $cache_key, ( false === $data ? 'invalid' : $data ), 5 * MINUTE_IN_SECONDS );
+
+		return $data;
 	}
 
     protected function render($instance = []) {
@@ -619,16 +796,22 @@ Class MetForm_Input_Select extends Widget_Base{
 			endforeach;
             $mf_input_list = $mf_input_list_array;
 		} elseif($mf_input_data_type === 'csv') {
-			$csv_url = '';
-			if(!empty($mf_input_upload_csv['url'])) {
-				$csv_url = $mf_input_upload_csv['url'];
-			}
+			$local_url  = !empty($mf_input_upload_csv['url']) ? $mf_input_upload_csv['url'] : '';
+			$remote_url = !empty($mf_input_csv_url['url']) ? $mf_input_csv_url['url'] : '';
 
-			if(!empty($mf_input_csv_url['url'])) {
-				$csv_url = $mf_input_csv_url['url'];
-			}
+			// Fall back to whichever source is actually set when the stored
+			// setting is missing (older forms saved before this field existed).
+			$csv_type = !empty($mf_input_csv_type) ? $mf_input_csv_type : ( '' !== $remote_url ? 'url' : 'file' );
 
-			$data = !empty($csv_url) ? $this->mf_parse_csv_to_array($csv_url) : false;
+			$data = false;
+
+			if ( 'url' === $csv_type && '' !== $remote_url ) {
+				// Remote address: capability checked and host/port validated.
+				$data = $this->mf_parse_csv_to_array( $remote_url );
+			} elseif ( '' !== $local_url ) {
+				// Media library file: read from disk, no HTTP request needed.
+				$data = $this->mf_parse_local_csv_to_array( $local_url );
+			}
 			if(!empty($data)) {
 				foreach ($data as $key => $value) {
 					$mf_input_list_array[$key] = array();
@@ -663,15 +846,15 @@ Class MetForm_Input_Select extends Widget_Base{
                 name="<?php echo esc_attr($mf_input_name); ?>"
                 placeholder="<?php echo Util::esc_mflt_react_entity( $mf_input_placeholder, $render_on_editor, 'attr' ); ?>"
                 isSearchable=${false}
-                options=${<?php echo wp_json_encode($mf_input_list_array); ?>}
-                value=${parent.getValue("<?php echo esc_attr($mf_input_name); ?>") ? <?php echo wp_json_encode($mf_input_list); ?>.filter(item => item.value === parent.getValue("<?php echo esc_attr($mf_input_name); ?>"))[0] : <?php echo wp_json_encode( $mf_default_input_list ); ?>}
+                options=${<?php echo Util::esc_mflt_json($mf_input_list_array); ?>}
+                value=${parent.getValue("<?php echo esc_attr($mf_input_name); ?>") ? <?php echo Util::esc_mflt_json($mf_input_list); ?>.filter(item => item.value === parent.getValue("<?php echo esc_attr($mf_input_name); ?>"))[0] : <?php echo Util::esc_mflt_json( $mf_default_input_list ); ?>}
                 onChange=${(e)=> parent.handleSelect(e, "<?php echo esc_attr( $mf_input_name ); ?>")}
                 ref=${() => {
 				<?php if ( isset($quizData) && ($quizData['correctPoint'] != 0 || $quizData['incorrectPoint'] != 0) ) { ?>
 					!parent.state.answers["<?php echo esc_attr($mf_input_name); ?>"] && (
-					parent.state.answers["<?php echo esc_attr($mf_input_name); ?>"] = <?php echo wp_json_encode($quizData); ?>)
+					parent.state.answers["<?php echo esc_attr($mf_input_name); ?>"] = <?php echo Util::esc_mflt_json($quizData); ?>)
 				<?php } ?>
-                    register("<?php echo esc_attr($mf_input_name); ?>", parent.activateValidation(<?php echo wp_json_encode($configData); ?>));
+                    register("<?php echo esc_attr($mf_input_name); ?>", parent.activateValidation(<?php echo Util::esc_mflt_json($configData); ?>));
                     if ( parent.getValue("<?php echo esc_attr($mf_input_name); ?>") === '' && <?php echo (count($mf_default_input_list) > 0) ? 'true' : 'false'; ?> ) {
 				    parent.setValue( '<?php echo esc_attr($mf_input_name); ?>', '<?php echo (count($mf_default_input_list) > 0) ? esc_attr( $mf_default_input_list["value"] ) : ''; ?>', true );
                         parent.handleChange({

@@ -56,10 +56,16 @@ Class MetForm_Input_Recaptcha extends Widget_Base{
 		$this->add_control(
 			'mf_recaptcha_notice_info',
 			[
-				'label' => esc_html__( 'reCAPTCHA configure: ', 'metform' ),
 				'type' => Controls_Manager::RAW_HTML,
-				'raw' => Util::kses( 'Turn on recaptcha from form setting.<br>Then you have to must configure recaptcha site and secret key from MetForm -> Settings <a target="__blank" href="'.get_dashboard_url().'admin.php?page=metform-menu-settings#mf-general_options'.'">from here.</a><br><a target="__blank" href="https://wpmet.com/doc/recaptcha-integration/">See Documentation.</a>', 'metform-pro' ),
-				'content_classes' => 'mf-input-map-api-notice',
+				'raw' => Util::kses( sprintf(
+					/* translators: 1: opening settings link tag, 2: closing link tag, 3: opening documentation link tag, 4: line break. */
+					esc_html__( 'Add your reCAPTCHA site key and secret key %1$sfrom here%2$s (MetForm > Settings > General).%4$s%3$sSee documentation%2$s', 'metform' ),
+					'<a target="_blank" href="' . esc_url( admin_url( 'admin.php?page=metform-menu-settings#mf-general_options' ) ) . '">',
+					'</a>',
+					'<a target="_blank" href="https://wpmet.com/doc/recaptcha-integration/">',
+					'<br>'
+				) ),
+				'content_classes' => 'elementor-panel-alert elementor-panel-alert-info',
 			]
 		);
 
@@ -120,7 +126,7 @@ Class MetForm_Input_Recaptcha extends Widget_Base{
 		$is_edit_mode = 'metform-form' === get_post_type() && \Elementor\Plugin::$instance->editor->is_edit_mode();
 
 		$configData = [
-			'message' 		=> $errorMessage 	= isset($mf_input_validation_warning_message) ? !empty($mf_input_validation_warning_message) ? $mf_input_validation_warning_message : __("reCAPTCHA is required.", 'metform') : __("reCAPTCHA is required.", 'metform'),
+			'message' 		=> $errorMessage 	= Util::esc_mflt_message( $mf_input_validation_warning_message ?? '', __("reCAPTCHA is required.", 'metform') ),
 			'required'		=> true,
 		];
 
@@ -152,7 +158,7 @@ Class MetForm_Input_Recaptcha extends Widget_Base{
 							name="g-recaptcha-response"
 							className="mf-input mf-mobile-hidden"
 							value=${parent.getValue('g-recaptcha-response')}
-							ref=${el => parent.activateValidation(<?php echo wp_json_encode($configData); ?>, el)}
+							ref=${el => parent.activateValidation(<?php echo Util::esc_mflt_json($configData); ?>, el)}
 							/>
 
 						<${validation.ErrorMessage} errors=${validation.errors} name="g-recaptcha-response" as=${html`<span className="mf-error-message"></span>`} />

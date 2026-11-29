@@ -525,7 +525,7 @@ Class MetForm_Input_Gdpr_Consent extends Widget_Base{
 							<?php if ( !$is_edit_mode ): ?>
 								onInput=${ parent.handleOptin }
 								aria-invalid="${validation.errors['<?php echo esc_attr($mf_input_name); ?>'] ? 'true' : 'false'}"
-								ref=${ el => parent.activateValidation(<?php echo wp_json_encode($configData); ?>, el) }
+								ref=${ el => parent.activateValidation(<?php echo Util::esc_mflt_json($configData); ?>, el) }
 							<?php endif; ?>
 							/>
 						<span>

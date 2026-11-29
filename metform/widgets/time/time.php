@@ -239,7 +239,7 @@ Class MetForm_Input_Time extends Widget_Base{
 					name="<?php echo esc_attr( $mf_input_name ); ?>"
 					className="mf-input mf-date-input mf-time-input mf-left-parent <?php echo esc_attr( $class ); ?>"
 					placeholder="<?php echo Util::esc_mflt_react_entity( $mf_input_placeholder, $render_on_editor, 'attr' ); ?>"
-					options=${<?php echo wp_json_encode( $timeConfig ); ?>}
+					options=${<?php echo Util::esc_mflt_json( $timeConfig ); ?>}
 					value=${parent.getValue('<?php echo esc_attr( $mf_input_name ); ?>')}
 					onInput=${parent.handleDateTime}
 					aria-invalid="${validation.errors['<?php echo esc_attr( $mf_input_name ); ?>'] ? 'true' : 'false'}"
@@ -252,7 +252,7 @@ Class MetForm_Input_Time extends Widget_Base{
                 instance.input.nextSibling.classList.remove('value-found');
             }
         }
-        parent.activateValidation(<?php echo wp_json_encode($configData); ?>, instance.input);
+        parent.activateValidation(<?php echo Util::esc_mflt_json($configData); ?>, instance.input);
     }
 }
 onChange=${

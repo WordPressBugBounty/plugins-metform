@@ -511,6 +511,68 @@ class Util{
 	}
 
 	/**
+	 * Sanitize a widget setting that becomes a message or other plain-text value
+	 * in a config object handed to the frontend.
+	 *
+	 * Elementor settings come back as whatever was stored, so a tampered form
+	 * can hold an array or object where a string is expected. json_encode would
+	 * then emit a nested structure instead of a string, changing the shape the
+	 * JS reads. Anything that is not a scalar is replaced by the default.
+	 *
+	 * @since 4.3.6
+	 *
+	 * @param mixed  $value   Raw widget setting.
+	 * @param string $default Value to use when $value is unusable.
+	 *
+	 * @return string Sanitized single-line text.
+	 */
+	public static function esc_mflt_message( $value, $default = '' ) {
+		if ( is_bool( $value ) || is_null( $value ) || is_array( $value ) || is_object( $value ) ) {
+			return $default;
+		}
+
+		$value = sanitize_text_field( (string) $value );
+
+		return '' === trim( $value ) ? $default : $value;
+	}
+
+	/**
+	 * Encode a value as JSON for use INSIDE the html`...` template literal that
+	 * MetFormEl compiles with new Function().
+	 *
+	 * The result is spliced into the literal as a JavaScript object literal, so
+	 * it must survive two passes: the template literal resolves escape
+	 * sequences first, then JS parses what is left as code.
+	 *
+	 * wp_json_encode() escapes for the JSON grammar only. It leaves the
+	 * backtick and "${" untouched, so a widget setting such as a validation
+	 * message of `+alert(1)+` closes the literal and the rest runs as code.
+	 * Those two are rewritten as \u0060 and \u0024: inert while the literal is
+	 * parsed, and restored to "`" and "$" inside the resulting string, so the
+	 * decoded message, option label or config value is what the author saved.
+	 *
+	 * JSON_HEX_QUOT and JSON_HEX_APOS must NOT be used here. The literal would
+	 * turn their \u0022 back into a bare quote, ending the JS string early and
+	 * making the object literal a syntax error that breaks the whole form.
+	 * JSON_HEX_TAG also closes a stray </script, which HTML parses in a literal.
+	 *
+	 * @since 4.3.6
+	 *
+	 * @param mixed $data Value to encode.
+	 *
+	 * @return string Template-literal-safe JSON, or 'null' when encoding fails.
+	 */
+	public static function esc_mflt_json( $data ) {
+		$json = wp_json_encode( $data, JSON_HEX_TAG | JSON_HEX_AMP | JSON_UNESCAPED_SLASHES );
+
+		if ( false === $json ) {
+			return 'null';
+		}
+
+		return str_replace( array( '`', '$' ), array( '\u0060', '\u0024' ), $json );
+	}
+
+	/**
 	 * Escape backslashes, backticks, and interpolation markers in a template literal.
 	 *
 	 * @since 4.3.3
@@ -629,10 +691,7 @@ class Util{
 				}
 			}
 			// Encode CSS as data rather than concatenating JavaScript strings.
-			$replaceStyle = empty( $styleData ) ? '' : 'style=${' . wp_json_encode(
-				$styleData,
-				JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT
-			) . '}';
+			$replaceStyle = empty( $styleData ) ? '' : 'style=${' . self::esc_mflt_json( $styleData ) . '}';
 			if ( $replaceStyle && is_callable( $protect_expression ) ) {
 				$replaceStyle = call_user_func( $protect_expression, $replaceStyle );
 			}
@@ -672,9 +731,8 @@ class Util{
 	 *
 	 * @param mixed $form Numeric MetForm form ID.
 	 * @param mixed $widget_id Widget instance ID.
-	 * @param bool $is_trusted_source Deprecated; raw markup is never accepted.
 	 */
-	public static function render_form_content($form, $widget_id, $is_trusted_source = false){
+	public static function render_form_content($form, $widget_id){
 		if ( ! is_numeric( $form ) ) {
 			return '';
 		}

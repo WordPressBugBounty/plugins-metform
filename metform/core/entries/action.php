@@ -163,13 +163,21 @@ class Action
         $this->email_name = (isset($email_name[0]) ? $email_name[0] : null);
 
         // nonce check
-        if (!$this->mf_is_woo_exists()) {
-            if (!isset($form_data['form_nonce']) || !wp_verify_nonce($form_data['form_nonce'], 'form_nonce')) {
-                $this->response->status = 0;
-                $this->response->failure_type = 'security';
-                $this->response->error[] = esc_html__('Unauthorized submission.', 'metform');
-                return $this->response;
-            }
+        //
+        // SECURITY: the form nonce is verified on EVERY submission, whether or not
+        // WooCommerce is installed. Every rendered MetForm emits a 'form_nonce'
+        // field (see form-renderer.php / util.php) regardless of WooCommerce, so a
+        // genuine submit always carries it. Previously this check was skipped when
+        // WooCommerce was active, which left the unauthenticated insert endpoint
+        // with no request verification at all. The WooCommerce-specific nonce
+        // handling (mf_woo_nonce_check in metform-pro) only adjusts the 'wp_rest'
+        // nonce and does not affect this 'form_nonce', so verifying here is safe
+        // for the WooCommerce checkout flow.
+        if (!isset($form_data['form_nonce']) || !wp_verify_nonce($form_data['form_nonce'], 'form_nonce')) {
+            $this->response->status = 0;
+            $this->response->failure_type = 'security';
+            $this->response->error[] = esc_html__('Unauthorized submission.', 'metform');
+            return $this->response;
         }
 
 
@@ -501,7 +509,6 @@ class Action
         if (!empty($payment_method_check)) {
             // Check if this is a payment-first request (get payment config without storing entries)
             $is_payment_first = isset($form_data['mf_payment_first']) && $form_data['mf_payment_first'] == '1';
-            $is_payment_completed = isset($form_data['mf_payment_completed']) && $form_data['mf_payment_completed'] == '1';
 
             if (isset($payment_method_check[0]) && isset($this->form_data[$payment_method_check[0]])) {
                 $selected_payment_method = $this->form_data[$payment_method_check[0]];
@@ -509,7 +516,10 @@ class Action
         }
 
         $is_payment_first = isset($form_data['mf_payment_first']) && $form_data['mf_payment_first'] == '1';
-        $is_payment_completed = isset($form_data['mf_payment_completed']) && $form_data['mf_payment_completed'] == '1';
+        // SECURITY: never trust a client-supplied "payment completed" flag. Payment
+        // completion is determined server-side below, from the gateway-verified
+        // payment status stored on the payment-pending entry (see the store block).
+        // The request value mf_payment_completed is intentionally ignored.
         $payment_assistant_active = \MetForm\Utils\Util::is_plugin_active('metform-payment-assistant/metform-payment-assistant.php');
 
         // If payment-first request for Stripe or PayPal and the payment assistant is active
@@ -666,9 +676,18 @@ class Action
                     update_post_meta($this->entry_id, 'metform_entries_serial_no', $entry_serial_no);
                 }
 
-                // If payment was completed via payment-first flow, mark payment status as paid
-                if ($is_payment_completed && in_array($selected_payment_method, ['stripe', 'paypal'], true)) {
-                    update_post_meta($this->entry_id, $this->key_payment_status, 'paid');
+                // Payment completion is NEVER taken from the request. It is read back
+                // from the payment status that the gateway handler (Stripe/PayPal) wrote
+                // onto this same payment-pending entry after a server-side verification
+                // (Stripe PaymentIntent 'succeeded' => 'paid'; PayPal capture => 'success').
+                // An unauthenticated caller cannot forge these without a real, verified
+                // transaction tied to this entry id, so the only way to reach 'paid' here
+                // is a genuinely completed payment.
+                if ($is_valid_pending_entry && in_array($selected_payment_method, ['stripe', 'paypal'], true)) {
+                    $verified_status = get_post_meta($this->entry_id, $this->key_payment_status, true);
+                    if (in_array($verified_status, ['paid', 'success'], true)) {
+                        update_post_meta($this->entry_id, $this->key_payment_status, 'paid');
+                    }
                 }
             } else {
                 $this->entry_id = wp_insert_post($defaults);
@@ -774,6 +793,16 @@ class Action
         $this->response->data['message'] = isset($this->form_settings['success_message']) ? $this->form_settings['success_message'] : '';
 
         $paymet_method = $this->get_input_name_by_widget_type('mf-payment-method');
+
+        // Whether this entry's payment is already completed is read from the
+        // gateway-verified status stored on the entry, never from the request.
+        // In the payment-first (payment-assistant) flow the gateway has already
+        // written 'paid'/'success' before this submit runs; in the legacy
+        // redirect flow the status is still 'unpaid', so the gateway redirect
+        // below is (correctly) set up. A forged request value can no longer
+        // suppress the redirect or fake a completed payment.
+        $stored_payment_status = $this->entry_id ? get_post_meta($this->entry_id, $this->key_payment_status, true) : '';
+        $is_payment_completed = in_array($stored_payment_status, ['paid', 'success'], true);
 
         if (!$is_payment_completed && class_exists('\MetForm_Pro\Core\Integrations\Payment\Paypal') && isset($this->form_settings['mf_paypal']) && isset($this->form_settings['mf_paypal_email']) && ($this->form_settings['mf_paypal_email'] != '') && isset($paymet_method[0]) && ($paymet_method[0] != null)) {
             if (isset($this->form_data[$paymet_method[0]]) && $this->form_data[$paymet_method[0]] == 'paypal') {

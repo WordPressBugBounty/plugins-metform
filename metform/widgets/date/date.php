@@ -786,14 +786,14 @@ Class MetForm_Input_Date extends Widget_Base{
 					name="<?php echo esc_attr( $mf_input_name ); ?>"
 					className="mf-input mf-date-input mf-left-parent <?php echo esc_attr($mf_input_range_date == 'yes' ? 'mf-date-range' : ''); ?> <?php echo esc_attr( $class ); ?>"
 					placeholder="<?php echo Util::esc_mflt_react_entity( $mf_input_placeholder, $render_on_editor, 'attr' ); ?>"
-					options=${<?php echo wp_json_encode( $dateConfig ); ?>}
+					options=${<?php echo Util::esc_mflt_json( $dateConfig ); ?>}
 					value=${parent.getValue('<?php echo esc_attr( $mf_input_name ); ?>')}
 					onInput=${parent.handleDateTime}
 					aria-invalid="${validation.errors['<?php echo esc_attr( $mf_input_name ); ?>'] ? 'true' : 'false'}"
 					onReady=${(dates, dateStr, instance) => props.DateWidget(
 		instance,
 		'<?php echo esc_attr( $locale ) ?>',
-		<?php echo wp_json_encode($configData); ?>,
+		<?php echo Util::esc_mflt_json($configData); ?>,
 		register,
 		parent
 	)}

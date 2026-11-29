@@ -18,10 +18,22 @@ defined( 'ABSPATH' ) || exit;
 trait Common_Controls{
 
 	/**
-	 * Sanitize the field name before widgets extract() and render it.
+	 * Sanitize settings that widgets extract() and render straight into the
+	 * html`...` template MetFormEl compiles with new Function().
+	 *
+	 * Elementor returns whatever was stored, so a tampered form can hold an
+	 * array or object where a widget expects a string. Normalising here covers
+	 * every widget that uses this trait, instead of relying on each render().
+	 * The widget still supplies its own default text for an empty value.
 	 */
 	public function get_settings_for_display( $setting_key = null ) {
 		$settings = parent::get_settings_for_display( $setting_key );
+
+		if ( null === $setting_key && is_array( $settings ) && isset( $settings['mf_input_validation_warning_message'] ) ) {
+			$settings['mf_input_validation_warning_message'] = \MetForm\Utils\Util::esc_mflt_message( $settings['mf_input_validation_warning_message'] );
+		} elseif ( 'mf_input_validation_warning_message' === $setting_key ) {
+			$settings = \MetForm\Utils\Util::esc_mflt_message( $settings );
+		}
 
 		if ( null === $setting_key && is_array( $settings ) && isset( $settings['mf_input_name'] ) ) {
 			$name = \MetForm\Utils\Util::sanitize_input_name( $settings['mf_input_name'] );
