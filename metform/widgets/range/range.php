@@ -527,7 +527,7 @@ Class MetForm_Input_Range extends Widget_Base{
 
 		<div className="mf-input-wrapper">
 			<?php if ( 'yes' == $mf_input_label_status ): ?>
-				<label className="mf-input-label" htmlFor="mf-input-range-<?php echo esc_attr( $this->get_id() ); ?>">
+				<label className="mf-input-label" htmlFor="mf-input-range-<?php echo Util::esc_mflt_attr( $this->get_id() ); ?>">
 					<?php echo Util::esc_mflt_react_entity($mf_input_label, $render_on_editor ); ?>
 					<span className="mf-input-required-indicator"><?php echo esc_html( ($mf_input_required === 'yes') ? '*' : '' );?></span>
 				</label>
@@ -558,81 +558,81 @@ Class MetForm_Input_Range extends Widget_Base{
 				if ($mf_input_range_control == 'true') {
 			?>
 				<${props.InputRange}
-					maxValue=${<?php echo esc_attr(($mf_input_max_length_range != '') ? $mf_input_max_length_range : 100); ?>}
-					minValue=${<?php echo esc_attr(($mf_input_min_length_range != '') ? $mf_input_min_length_range : 0); ?>}
-					step=${<?php echo esc_attr($mf_input_steps_control);?>}
+					maxValue=${<?php echo Util::esc_mflt_number(($mf_input_max_length_range != '') ? $mf_input_max_length_range : 100); ?>}
+					minValue=${<?php echo Util::esc_mflt_number(($mf_input_min_length_range != '') ? $mf_input_min_length_range : 0); ?>}
+					step=${<?php echo Util::esc_mflt_number($mf_input_steps_control, 1);?>}
 					onChange=${(el) => {
-						parent.handleMultipileRangeChange(el, '<?php echo esc_attr($mf_input_name); ?>')
+						parent.handleMultipileRangeChange(el, '<?php echo Util::esc_mflt_attr($mf_input_name); ?>')
 					}}
 					value=${
-						parent.state.formData['<?php echo esc_attr($mf_input_name); ?>'] ? {min: parent.state.formData['<?php echo esc_attr($mf_input_name); ?>']['0'], max: parent.state.formData['<?php echo esc_attr($mf_input_name); ?>']['1']} : {min: 
+						parent.state.formData['<?php echo Util::esc_mflt_attr($mf_input_name); ?>'] ? {min: parent.state.formData['<?php echo Util::esc_mflt_attr($mf_input_name); ?>']['0'], max: parent.state.formData['<?php echo Util::esc_mflt_attr($mf_input_name); ?>']['1']} : {min: 
 						<?php if($default_value !== '') { ?>
-							<?php echo esc_attr(isset($multipile_value[1]) ? ($mf_input_min_length_range <= $multipile_value[0] ? $multipile_value[0] : $mf_input_min_length_range) : $multipile_value[0]) ?>
-							<?php } else { echo esc_attr(($mf_input_min_length_range != '') ? $mf_input_min_length_range : 0); } ?>, max: 
+							<?php echo Util::esc_mflt_number(isset($multipile_value[1]) ? ($mf_input_min_length_range <= $multipile_value[0] ? $multipile_value[0] : $mf_input_min_length_range) : $multipile_value[0]) ?>
+							<?php } else { echo Util::esc_mflt_number(($mf_input_min_length_range != '') ? $mf_input_min_length_range : 0); } ?>, max: 
 								<?php if($default_value !== '') { ?>
-							<?php echo esc_attr(isset($multipile_value[1]) ? ($mf_input_max_length_range <= $multipile_value[1] ? $mf_input_max_length_range : $multipile_value[1]) : 100) ?>
-						<?php } else { echo esc_attr(($mf_input_max_length_range != '') ? $mf_input_max_length_range : 100); } ?>
+							<?php echo Util::esc_mflt_number(isset($multipile_value[1]) ? ($mf_input_max_length_range <= $multipile_value[1] ? $mf_input_max_length_range : $multipile_value[1]) : 100) ?>
+						<?php } else { echo Util::esc_mflt_number(($mf_input_max_length_range != '') ? $mf_input_max_length_range : 100); } ?>
 						}
 					}
 					<?php if( (isset($mf_input_enable_range_prefix) && $mf_input_enable_range_prefix === 'yes') || (isset($mf_input_enable_range_suffix) && $mf_input_enable_range_suffix === 'yes') ): ?>
                     formatLabel=${ val => `<?php echo isset($mf_input_enable_range_prefix) && $mf_input_enable_range_prefix === 'yes' ? Util::esc_mflt_js($mf_input_range_prefix_text) . ' ' : ''; ?>${val}<?php echo isset($mf_input_enable_range_suffix) && $mf_input_enable_range_suffix === 'yes' ? ' ' . Util::esc_mflt_js($mf_input_range_suffix_text) : ''; ?>`}
                     <?php endif; ?>
 					ref=${input => {
-						register("<?php echo esc_attr($mf_input_name); ?>", parent.activateValidation(<?php echo Util::esc_mflt_json($configData); ?>));
+						register("<?php echo Util::esc_mflt_attr($mf_input_name); ?>", parent.activateValidation(<?php echo Util::esc_mflt_json($configData); ?>));
 
 						if (<?php echo ($default_value !== '') ? 'true' : 'false'; ?>) {
-							if (!parent.state.formData['<?php echo esc_attr($mf_input_name); ?>']) {
+							if (!parent.state.formData['<?php echo Util::esc_mflt_attr($mf_input_name); ?>']) {
 								parent.handleMultipileRangeChange({
-									min: <?php echo esc_attr(isset($multipile_value[0]) ? $multipile_value[0] : 0); ?>,
-									max: <?php echo esc_attr(isset($multipile_value[1]) ? $multipile_value[1] : 100); ?>
-								}, '<?php echo esc_attr($mf_input_name); ?>');
+									min: <?php echo Util::esc_mflt_number(isset($multipile_value[0]) ? $multipile_value[0] : 0); ?>,
+									max: <?php echo Util::esc_mflt_number(isset($multipile_value[1]) ? $multipile_value[1] : 100); ?>
+								}, '<?php echo Util::esc_mflt_attr($mf_input_name); ?>');
 							}
 						}
 					}}
-					name="<?php echo esc_attr($mf_input_name); ?>"
+					name="<?php echo Util::esc_mflt_attr($mf_input_name); ?>"
 					/>
 				<?php } else { ?>
 					<${props.InputRange}
-						maxValue=${<?php echo esc_attr(($mf_input_max_length_range != '') ? $mf_input_max_length_range : 100); ?>}
-						minValue=${<?php echo esc_attr(($mf_input_min_length_range != '') ? $mf_input_min_length_range : 0); ?>}
-						step=${<?php echo esc_attr($mf_input_steps_control ? $mf_input_steps_control : 1 );?>}
+						maxValue=${<?php echo Util::esc_mflt_number(($mf_input_max_length_range != '') ? $mf_input_max_length_range : 100); ?>}
+						minValue=${<?php echo Util::esc_mflt_number(($mf_input_min_length_range != '') ? $mf_input_min_length_range : 0); ?>}
+						step=${<?php echo Util::esc_mflt_number($mf_input_steps_control, 1);?>}
 						onChange=${(el) => {
-							parent.handleRangeChange(el, '<?php echo esc_attr($mf_input_name); ?>')
+							parent.handleRangeChange(el, '<?php echo Util::esc_mflt_attr($mf_input_name); ?>')
 						}}
 						value=${<?php 
 							if($default_value !== '') { ?>
-								isNaN(Number(parent.state.formData['<?php echo esc_attr($mf_input_name); ?>'])) ? <?php if ($mf_input_min_length_range <= $multipile_value[0]) {
-									echo $multipile_value[0] >= $mf_input_max_length_range ? esc_attr($mf_input_max_length_range) : esc_attr($multipile_value[0]);
+								isNaN(Number(parent.state.formData['<?php echo Util::esc_mflt_attr($mf_input_name); ?>'])) ? <?php if ($mf_input_min_length_range <= $multipile_value[0]) {
+									echo $multipile_value[0] >= $mf_input_max_length_range ? Util::esc_mflt_number($mf_input_max_length_range) : Util::esc_mflt_number($multipile_value[0]);
 								} else {
-									echo esc_attr($mf_input_min_length_range);
-								} ?> : (Number(parent.state.formData['<?php echo esc_attr($mf_input_name); ?>']) == 0 ? 0 : Number(parent.state.formData['<?php echo esc_attr($mf_input_name); ?>']))
+									echo Util::esc_mflt_number($mf_input_min_length_range);
+								} ?> : (Number(parent.state.formData['<?php echo Util::esc_mflt_attr($mf_input_name); ?>']) == 0 ? 0 : Number(parent.state.formData['<?php echo Util::esc_mflt_attr($mf_input_name); ?>']))
 							<?php } else { ?>
-								isNaN(Number(parent.state.formData['<?php echo esc_attr($mf_input_name); ?>'])) ? <?php echo esc_attr($mf_input_min_length_range); ?> : (Number(parent.state.formData['<?php echo esc_attr($mf_input_name); ?>']) == 0 ? 0 : Number(parent.state.formData['<?php echo esc_attr($mf_input_name); ?>']))
+								isNaN(Number(parent.state.formData['<?php echo Util::esc_mflt_attr($mf_input_name); ?>'])) ? <?php echo Util::esc_mflt_number($mf_input_min_length_range); ?> : (Number(parent.state.formData['<?php echo Util::esc_mflt_attr($mf_input_name); ?>']) == 0 ? 0 : Number(parent.state.formData['<?php echo Util::esc_mflt_attr($mf_input_name); ?>']))
 							<?php }
 						?>}
 						<?php if( (isset($mf_input_enable_range_prefix) && $mf_input_enable_range_prefix === 'yes') || (isset($mf_input_enable_range_suffix) && $mf_input_enable_range_suffix === 'yes') ): ?>
                         formatLabel=${ val => `<?php echo isset($mf_input_enable_range_prefix) && $mf_input_enable_range_prefix === 'yes' ? Util::esc_mflt_js($mf_input_range_prefix_text) . ' ' : ''; ?>${val}<?php echo isset($mf_input_enable_range_suffix) && $mf_input_enable_range_suffix === 'yes' ? ' ' . Util::esc_mflt_js($mf_input_range_suffix_text) : ''; ?>`}
                         <?php endif; ?>
 						ref=${ input => {
-							register("<?php echo esc_attr($mf_input_name); ?>", parent.activateValidation(<?php echo Util::esc_mflt_json($configData); ?>));
-							if ( parent.getValue("<?php echo esc_attr($mf_input_name); ?>") === '' && <?php echo ($default_value !== '') ? 'true' : 'false'; ?> ) {
+							register("<?php echo Util::esc_mflt_attr($mf_input_name); ?>", parent.activateValidation(<?php echo Util::esc_mflt_json($configData); ?>));
+							if ( parent.getValue("<?php echo Util::esc_mflt_attr($mf_input_name); ?>") === '' && <?php echo ($default_value !== '') ? 'true' : 'false'; ?> ) {
 								parent.handleChange({
 									target: {
-										name: '<?php echo esc_attr($mf_input_name); ?>',
-										value: '<?php echo esc_attr($default_value); ?>'
+										name: '<?php echo Util::esc_mflt_attr($mf_input_name); ?>',
+										value: '<?php echo Util::esc_mflt_attr($default_value); ?>'
 									}
 								});
-								parent.setValue( '<?php echo esc_attr($mf_input_name); ?>', '<?php echo esc_attr($default_value); ?>', true );
+								parent.setValue( '<?php echo Util::esc_mflt_attr($mf_input_name); ?>', '<?php echo Util::esc_mflt_attr($default_value); ?>', true );
 							}
 						} }
-						name="<?php echo esc_attr($mf_input_name); ?>" 
+						name="<?php echo Util::esc_mflt_attr($mf_input_name); ?>" 
 						/>
 				<?php } ?>
 			</div>
 			<?php if ( !$is_edit_mode ) : ?>
 				<${validation.ErrorMessage}
 					errors=${validation.errors}
-					name="<?php echo esc_attr( $mf_input_name ); ?>"
+					name="<?php echo Util::esc_mflt_attr( $mf_input_name ); ?>"
 					as=${html`<span className="mf-error-message"></span>`}
 					/>
 			<?php endif; ?>

@@ -492,8 +492,82 @@ class Util{
 	 * @return string Escaped attribute value safe for an HTML template literal.
 	 */
 	public static function esc_mflt_attr( $value ) {
-		$value = self::replace_mflt_characters( $value, true );
-		return esc_attr( $value );
+		if ( is_array( $value ) || is_object( $value ) ) {
+			$value = '';
+		}
+		$value = esc_attr( (string) $value );
+		// Backslash too: a trailing "\" would otherwise escape the quote that
+		// closes a JS string in ${...}. \ yields a literal backslash in
+		// both the template literal and a JS string, so the value is unchanged.
+		$value = str_replace( array( '\\', '`', '$' ), array( '\\u005C', '\\u0060', '\\u0024' ), $value );
+		return self::neutralize_quote_entities( $value );
+	}
+
+	/**
+	 * Escape a value as a double-quoted JavaScript string literal, quotes
+	 * included, for use as code inside ${...} in the html`...` template.
+	 *
+	 * Use this wherever a value used to be wrapped in '...' or "..." by hand:
+	 * json_encode() escapes the double quote and backslash but not the single
+	 * quote, so '<?php echo wp_json_encode( $v ); ?>' lets a value such as
+	 * '+alert(1)+' close the string. Emitting the whole literal here leaves no
+	 * hand-written quote for a value to close.
+	 *
+	 * @since 4.3.7
+	 *
+	 * @param mixed $value Value to encode. Non-scalars become an empty string.
+	 *
+	 * @return string JavaScript string literal, e.g. "abc".
+	 */
+	public static function esc_mflt_js_string( $value ) {
+		if ( ! is_scalar( $value ) ) {
+			$value = '';
+		}
+		return self::esc_mflt_json( (string) $value );
+	}
+
+	/**
+	 * Escape a value that is written as bare JavaScript code inside ${...}
+	 * (e.g. maxValue=${...}). Only a finite number can be emitted there;
+	 * anything else becomes $default.
+	 *
+	 * @since 4.3.7
+	 *
+	 * @param mixed     $value   Raw widget setting.
+	 * @param int|float $default Fallback when $value is not numeric.
+	 *
+	 * @return string Numeric JavaScript literal.
+	 */
+	public static function esc_mflt_number( $value, $default = 0 ) {
+		if ( is_bool( $value ) || ! is_numeric( $value ) ) {
+			$value = $default;
+		}
+		$value = 0 + $value;
+		if ( ! is_finite( (float) $value ) ) {
+			$value = 0;
+		}
+		return (string) $value;
+	}
+
+	/**
+	 * MetFormEl replaces these wptexturize entities with straight quotes on the
+	 * raw template text before new Function() compiles it, so a value holding
+	 * "&#8217;" would become a quote that closes a JS string. esc_attr() and
+	 * esc_js() keep existing entities as they are, so replace them with the
+	 * characters they stand for, which the template treats as plain text.
+	 *
+	 * @since 4.3.7
+	 *
+	 * @param string $value Escaped value.
+	 *
+	 * @return string Value without the entities MetFormEl decodes.
+	 */
+	public static function neutralize_quote_entities( $value ) {
+		return str_replace(
+			array( '&#8216;', '&#8217;', '&#8220;', '&#8221;', '&#8211;' ),
+			array( "\u{2018}", "\u{2019}", "\u{201C}", "\u{201D}", "\u{2013}" ),
+			(string) $value
+		);
 	}
 
 	/**
@@ -506,8 +580,11 @@ class Util{
 	 * @return string Escaped JavaScript value with template-literal characters neutralized.
 	 */
 	public static function esc_mflt_js( $value ) {
+		if ( ! is_scalar( $value ) ) {
+			$value = '';
+		}
 		$value = \esc_js( (string) $value );
-		return self::replace_mflt_characters( $value, true );
+		return self::neutralize_quote_entities( self::replace_mflt_characters( $value, true ) );
 	}
 
 	/**

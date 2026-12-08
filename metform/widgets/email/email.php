@@ -273,7 +273,7 @@ class MetForm_Input_Email extends widget_base
 
 		<div class="mf-input-wrapper">
 			<?php if ('yes' == $mf_input_label_status) : ?>
-				<label class="mf-input-label" for="mf-input-email-<?php echo esc_attr($this->get_id()); ?>">
+				<label class="mf-input-label" for="mf-input-email-<?php echo Util::esc_mflt_attr($this->get_id()); ?>">
 					<?php echo Util::esc_mflt_react_entity($mf_input_label, $render_on_editor); ?>
 					<span class="mf-input-required-indicator"><?php echo esc_html(($mf_input_required === 'yes') ? '*' : ''); ?></span>
 				</label>
@@ -282,13 +282,13 @@ class MetForm_Input_Email extends widget_base
 			<input 
 				type="email" 
 				<?php if ($default_value) echo 'disabled'; ?> 
-				defaultValue="<?php echo  esc_attr($default_value); ?>" 
-				class="mf-input <?php echo esc_attr($class); ?>" 
-				id="mf-input-email-<?php echo esc_attr($this->get_id()); ?>" 
-				name="<?php echo esc_attr($mf_input_name); ?>" 
+				defaultValue="<?php echo  Util::esc_mflt_attr($default_value); ?>" 
+				class="mf-input <?php echo Util::esc_mflt_attr($class); ?>" 
+				id="mf-input-email-<?php echo Util::esc_mflt_attr($this->get_id()); ?>" 
+				name="<?php echo Util::esc_mflt_attr($mf_input_name); ?>" 
 				placeholder="<?php echo Util::esc_mflt_react_entity( $mf_input_placeholder, $render_on_editor, 'attr' ); ?>"
 				<?php if (!$is_edit_mode) : ?> 
-				onBlur=${parent.handleChange} onFocus=${parent.handleChange} aria-invalid="${validation.errors['<?php echo esc_attr($mf_input_name); ?>'] ? 'true' : 'false' }" 
+				onBlur=${parent.handleChange} onFocus=${parent.handleChange} aria-invalid="${validation.errors['<?php echo Util::esc_mflt_attr($mf_input_name); ?>'] ? 'true' : 'false' }" 
 				ref=${el=> parent.activateValidation(<?php echo Util::esc_mflt_json($configData); ?>, el)}
 				<?php endif; ?>
 			/>
@@ -296,7 +296,7 @@ class MetForm_Input_Email extends widget_base
 			<?php if (!$is_edit_mode) : ?>
 			<${validation.ErrorMessage} 
 				errors=${validation.errors} 
-				name="<?php echo esc_attr($mf_input_name); ?>" 
+				name="<?php echo Util::esc_mflt_attr($mf_input_name); ?>" 
 				as=${html`<span className="mf-error-message"></span>`}
 			/>
 			<?php endif; ?>

@@ -834,33 +834,33 @@ Class MetForm_Input_Select extends Widget_Base{
 
 		<div className="mf-input-wrapper">
 			<?php if ( 'yes' == $mf_input_label_status ): ?>
-				<label className="mf-input-label" htmlFor="mf-input-select-<?php echo esc_attr( $this->get_id() ); ?>">
+				<label className="mf-input-label" htmlFor="mf-input-select-<?php echo Util::esc_mflt_attr( $this->get_id() ); ?>">
 					<?php echo Util::esc_mflt_react_entity($mf_input_label, $render_on_editor ); ?>
 					<span className="mf-input-required-indicator"><?php echo esc_html( ($mf_input_required === 'yes') ? '*' : '' );?></span>
 				</label>
             <?php endif; ?>
 
             <${props.Select}
-                className=${"mf-input mf-input-select <?php echo esc_attr($class); ?> " + ( validation.errors['<?php echo esc_attr($mf_input_name); ?>'] ? 'mf-invalid' : '' )}
+                className=${"mf-input mf-input-select <?php echo Util::esc_mflt_attr($class); ?> " + ( validation.errors['<?php echo Util::esc_mflt_attr($mf_input_name); ?>'] ? 'mf-invalid' : '' )}
                 classNamePrefix="mf_select"
-                name="<?php echo esc_attr($mf_input_name); ?>"
+                name="<?php echo Util::esc_mflt_attr($mf_input_name); ?>"
                 placeholder="<?php echo Util::esc_mflt_react_entity( $mf_input_placeholder, $render_on_editor, 'attr' ); ?>"
                 isSearchable=${false}
                 options=${<?php echo Util::esc_mflt_json($mf_input_list_array); ?>}
-                value=${parent.getValue("<?php echo esc_attr($mf_input_name); ?>") ? <?php echo Util::esc_mflt_json($mf_input_list); ?>.filter(item => item.value === parent.getValue("<?php echo esc_attr($mf_input_name); ?>"))[0] : <?php echo Util::esc_mflt_json( $mf_default_input_list ); ?>}
-                onChange=${(e)=> parent.handleSelect(e, "<?php echo esc_attr( $mf_input_name ); ?>")}
+                value=${parent.getValue("<?php echo Util::esc_mflt_attr($mf_input_name); ?>") ? <?php echo Util::esc_mflt_json($mf_input_list); ?>.filter(item => item.value === parent.getValue("<?php echo Util::esc_mflt_attr($mf_input_name); ?>"))[0] : <?php echo Util::esc_mflt_json( $mf_default_input_list ); ?>}
+                onChange=${(e)=> parent.handleSelect(e, "<?php echo Util::esc_mflt_attr( $mf_input_name ); ?>")}
                 ref=${() => {
 				<?php if ( isset($quizData) && ($quizData['correctPoint'] != 0 || $quizData['incorrectPoint'] != 0) ) { ?>
-					!parent.state.answers["<?php echo esc_attr($mf_input_name); ?>"] && (
-					parent.state.answers["<?php echo esc_attr($mf_input_name); ?>"] = <?php echo Util::esc_mflt_json($quizData); ?>)
+					!parent.state.answers["<?php echo Util::esc_mflt_attr($mf_input_name); ?>"] && (
+					parent.state.answers["<?php echo Util::esc_mflt_attr($mf_input_name); ?>"] = <?php echo Util::esc_mflt_json($quizData); ?>)
 				<?php } ?>
-                    register("<?php echo esc_attr($mf_input_name); ?>", parent.activateValidation(<?php echo Util::esc_mflt_json($configData); ?>));
-                    if ( parent.getValue("<?php echo esc_attr($mf_input_name); ?>") === '' && <?php echo (count($mf_default_input_list) > 0) ? 'true' : 'false'; ?> ) {
-				    parent.setValue( '<?php echo esc_attr($mf_input_name); ?>', '<?php echo (count($mf_default_input_list) > 0) ? esc_attr( $mf_default_input_list["value"] ) : ''; ?>', true );
+                    register("<?php echo Util::esc_mflt_attr($mf_input_name); ?>", parent.activateValidation(<?php echo Util::esc_mflt_json($configData); ?>));
+                    if ( parent.getValue("<?php echo Util::esc_mflt_attr($mf_input_name); ?>") === '' && <?php echo (count($mf_default_input_list) > 0) ? 'true' : 'false'; ?> ) {
+				    parent.setValue( '<?php echo Util::esc_mflt_attr($mf_input_name); ?>', <?php echo Util::esc_mflt_js_string( count( $mf_default_input_list ) > 0 ? $mf_default_input_list['value'] : '' ); ?>, true );
                         parent.handleChange({
                             target: {
-                                name: '<?php echo esc_attr($mf_input_name); ?>',
-                                value: '<?php echo (count($mf_default_input_list) > 0) ? esc_attr( $mf_default_input_list["value"] ) : ''; ?>'
+                                name: '<?php echo Util::esc_mflt_attr($mf_input_name); ?>',
+                                value: <?php echo Util::esc_mflt_js_string( count( $mf_default_input_list ) > 0 ? $mf_default_input_list['value'] : '' ); ?>
                             }
                         });
                     }
@@ -870,7 +870,7 @@ Class MetForm_Input_Select extends Widget_Base{
             <?php if ( !$is_edit_mode ) : ?>
 				<${validation.ErrorMessage}
 					errors=${validation.errors}
-					name="<?php echo esc_attr( $mf_input_name ); ?>"
+					name="<?php echo Util::esc_mflt_attr( $mf_input_name ); ?>"
 					as=${html`<span className="mf-error-message"></span>`}
 					/>
 			<?php endif; ?>

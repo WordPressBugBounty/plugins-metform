@@ -6,6 +6,7 @@ use MetForm\Base\Assets_Enqueue;
 use MetForm\Core\FormBuilder\Block_Registry;
 use MetForm\Core\FormBuilder\Document\Repository;
 use MetForm\Core\FormBuilder\Dynamic_Css\Style_Engine;
+use MetForm\Core\FormBuilder\Fonts\Font_Registry;
 use MetForm\Core\FormBuilder\Icons\Icon_Api_Compat;
 use MetForm\Core\FormBuilder\Icons\Icon_Library;
 use MetForm\Core\Forms\Action as Form_Action;
@@ -58,6 +59,13 @@ class Canvas {
 
 		if ( is_array( $document ) ) {
 			Style_Engine::instance()->enqueue_or_create_form_css( $post_id, $document );
+		}
+
+		// Any Font Library font can be picked on the canvas at any moment;
+		// browsers only download the faces text actually uses.
+		$font_css = Font_Registry::get_library_css();
+		if ( '' !== $font_css ) {
+			wp_add_inline_style( 'metform-builder-frontend', $font_css );
 		}
 
 		do_action( 'metform/form_builder/editor/enqueue_scripts', $post_id, $all_blocks );
@@ -178,6 +186,7 @@ class Canvas {
 				'iconsUrl'           => rest_url( 'wp/v2/icons' ),
 				'iconUploadUrl'      => rest_url( 'metform/v1/icons/custom' ),
 				'iconLibraryUrl'     => rest_url( 'metform/v1/icons' ),
+				'fonts'              => Font_Registry::get_editor_data(),
 				'iconLibraries'      => Icon_Library::describe_libraries(),
 			)
 		);

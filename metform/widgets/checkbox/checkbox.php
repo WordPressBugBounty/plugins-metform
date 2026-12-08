@@ -472,7 +472,7 @@ Class MetForm_Input_Checkbox extends Widget_Base{
 
 		<div class="mf-input-wrapper">
 			<?php if ( 'yes' == $mf_input_label_status ): ?>
-				<label class="mf-input-label" for="mf-input-checkbox-<?php echo esc_attr( $this->get_id() ); ?>">
+				<label class="mf-input-label" for="mf-input-checkbox-<?php echo Util::esc_mflt_attr( $this->get_id() ); ?>">
 					<?php echo Util::esc_mflt_react_entity($mf_input_label, $render_on_editor ); ?>
 					<span class="mf-input-required-indicator"><?php echo esc_html( ($mf_input_required === 'yes') ? '*' : '' );?></span>
 				</label>
@@ -483,9 +483,9 @@ Class MetForm_Input_Checkbox extends Widget_Base{
 					ref=${el => parent.handleCheckbox(el, 'onLoad')}
 				<?php endif; ?>
 					class="mf-checkbox multi-option-input-type"
-					id="mf-input-checkbox-<?php echo esc_attr($this->get_id()); ?>">
+					id="mf-input-checkbox-<?php echo Util::esc_mflt_attr($this->get_id()); ?>">
 				<?php foreach($mf_input_list as $indx => $option){ ?>
-					<div class="mf-checkbox-option <?php echo esc_attr($option['mf_input_option_status']); ?>">
+					<div class="mf-checkbox-option <?php echo Util::esc_mflt_attr($option['mf_input_option_status']); ?>">
 						<label>
 							<?php
 								if ( $mf_input_option_text_position == 'before' ):
@@ -493,21 +493,21 @@ Class MetForm_Input_Checkbox extends Widget_Base{
 								endif;
 							?>
 							<input type="checkbox"
-								class="mf-input mf-checkbox-input <?php echo esc_attr($class); ?>"
-								name="<?php echo esc_attr($mf_input_name); ?>"
-								value="<?php echo Util::esc_mflt_attr($option['mf_input_option_value']); ?>"
+								class="mf-input mf-checkbox-input <?php echo Util::esc_mflt_attr($class); ?>"
+								name="<?php echo Util::esc_mflt_attr($mf_input_name); ?>"
+								value=${<?php echo Util::esc_mflt_js_string( $option['mf_input_option_value'] ); ?>}
 								<?php if ( $is_edit_mode && $option['mf_input_option_selected'] === 'checked' ): ?>
 									checked
 								<?php endif; ?>
-								data-checked="<?php echo esc_attr($option['mf_input_option_selected']); ?>"
-								<?php echo esc_attr($option['mf_input_option_status'] === 'disabled' ? 'disabled' : ''); ?>
+								data-checked="<?php echo Util::esc_mflt_attr($option['mf_input_option_selected']); ?>"
+								<?php echo Util::esc_mflt_attr($option['mf_input_option_status'] === 'disabled' ? 'disabled' : ''); ?>
 								<?php if ( !$is_edit_mode ): ?>
 									onInput=${ el =>  parent.handleCheckbox(el.target, 'onClick') }
-									aria-invalid="${validation.errors['<?php echo esc_attr($mf_input_name); ?>'] ? 'true' : 'false'}"
+									aria-invalid="${validation.errors['<?php echo Util::esc_mflt_attr($mf_input_name); ?>'] ? 'true' : 'false'}"
 									ref=${el => {
 										<?php if ( isset($quizData) && ($quizData['correctPoint'] != 0 || $quizData['incorrectPoint'] != 0) ) { ?>
-										!parent.state.answers["<?php echo esc_attr($mf_input_name); ?>"] && (
-										parent.state.answers["<?php echo esc_attr($mf_input_name); ?>"] = <?php echo Util::esc_mflt_json($quizData); ?>)
+										!parent.state.answers["<?php echo Util::esc_mflt_attr($mf_input_name); ?>"] && (
+										parent.state.answers["<?php echo Util::esc_mflt_attr($mf_input_name); ?>"] = <?php echo Util::esc_mflt_json($quizData); ?>)
 										<?php } ?>
 										parent.activateValidation(<?php echo Util::esc_mflt_json($configData); ?>, el)}
 									}
@@ -526,12 +526,12 @@ Class MetForm_Input_Checkbox extends Widget_Base{
 				}
 				?>
 			</div>
-			<input type="hidden" name="<?php echo esc_attr( $mf_input_name ); ?>" value="" />
+			<input type="hidden" name="<?php echo Util::esc_mflt_attr( $mf_input_name ); ?>" value="" />
 
 			<?php if ( !$is_edit_mode ) : ?>
 				<${validation.ErrorMessage}
 					errors=${validation.errors}
-					name="<?php echo esc_attr( $mf_input_name ); ?>"
+					name="<?php echo Util::esc_mflt_attr( $mf_input_name ); ?>"
 					as=${html`<span className="mf-error-message"></span>`}
 					/>
 			<?php endif; ?>

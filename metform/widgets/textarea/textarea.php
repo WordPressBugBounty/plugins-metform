@@ -189,19 +189,19 @@ Class MetForm_Input_Textarea extends Widget_Base{
 
 		<div class="mf-input-wrapper">
 			<?php if ( 'yes' == $mf_input_label_status ): ?>
-				<label class="mf-input-label" for="mf-input-text-area-<?php echo esc_attr( $this->get_id() ); ?>">
+				<label class="mf-input-label" for="mf-input-text-area-<?php echo Util::esc_mflt_attr( $this->get_id() ); ?>">
 					<?php echo Util::esc_mflt_react_entity($mf_input_label, $render_on_editor ); ?>
 					<span class="mf-input-required-indicator"><?php echo esc_html( ($mf_input_required === 'yes') ? '*' : '' );?></span>
 				</label>
 			<?php endif; ?>
 
-			<textarea class="mf-input mf-textarea <?php echo esc_attr($class); ?>" id="mf-input-text-area-<?php echo esc_attr($this->get_id()); ?>"
-				name="<?php echo esc_attr($mf_input_name); ?>" 
+			<textarea class="mf-input mf-textarea <?php echo Util::esc_mflt_attr($class); ?>" id="mf-input-text-area-<?php echo Util::esc_mflt_attr($this->get_id()); ?>"
+				name="<?php echo Util::esc_mflt_attr($mf_input_name); ?>" 
 				placeholder="<?php echo Util::esc_mflt_react_entity( $mf_input_placeholder, $render_on_editor, 'attr' ); ?>"
 				cols="30" rows="10"
 				<?php if ( !$is_edit_mode ): ?>
 					onInput=${ parent.handleChange }
-					aria-invalid="${validation.errors['<?php echo esc_attr($mf_input_name); ?>'] ? 'true' : 'false'}"
+					aria-invalid="${validation.errors['<?php echo Util::esc_mflt_attr($mf_input_name); ?>'] ? 'true' : 'false'}"
 					ref=${ el => parent.activateValidation(<?php echo Util::esc_mflt_json($configData); ?>, el)}
 				<?php endif; ?>
 				></textarea>
@@ -209,7 +209,7 @@ Class MetForm_Input_Textarea extends Widget_Base{
 			<?php if ( !$is_edit_mode ) : ?>
 				<${validation.ErrorMessage}
 					errors=${validation.errors}
-					name="<?php echo esc_attr( $mf_input_name ); ?>"
+					name="<?php echo Util::esc_mflt_attr( $mf_input_name ); ?>"
 					as=${html`<span className="mf-error-message"></span>`}
 					/>
 			<?php endif; ?>

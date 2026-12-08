@@ -507,7 +507,7 @@ Class MetForm_Input_Multi_Select extends Widget_Base{
 
 		<div className="mf-input-wrapper">
 			<?php if ( 'yes' == $mf_input_label_status ): ?>
-				<label className="mf-input-label" htmlFor="mf-input-multi-select-<?php echo esc_attr( $this->get_id() ); ?>">
+				<label className="mf-input-label" htmlFor="mf-input-multi-select-<?php echo Util::esc_mflt_attr( $this->get_id() ); ?>">
 					<?php echo Util::esc_mflt_react_entity($mf_input_label, $render_on_editor ); ?>
 					<span className="mf-input-required-indicator"><?php echo esc_html( ($mf_input_required === 'yes') ? '*' : '' );?></span>
 				</label>
@@ -515,33 +515,33 @@ Class MetForm_Input_Multi_Select extends Widget_Base{
 
             <${props.Select}
                 isOptionDisabled=${option => option.mf_input_option_status === 'disabled'}
-                className=${"mf-input mf-input-multiselect <?php echo esc_attr($class); ?> " + ( validation.errors['<?php echo esc_attr($mf_input_name); ?>'] ? 'mf-invalid' : '' )}
+                className=${"mf-input mf-input-multiselect <?php echo Util::esc_mflt_attr($class); ?> " + ( validation.errors['<?php echo Util::esc_mflt_attr($mf_input_name); ?>'] ? 'mf-invalid' : '' )}
                 classNamePrefix="mf_multiselect"
-                value=${parent.getValue("<?php echo esc_attr($mf_input_name); ?>") && <?php echo Util::esc_mflt_json($mf_input_list); ?>.filter(item => {
-                    if(parent.state.formData['<?php echo esc_attr($mf_input_name); ?>'] && parent.state.formData['<?php echo esc_attr($mf_input_name); ?>'].indexOf(item.value) != -1 ){
+                value=${parent.getValue("<?php echo Util::esc_mflt_attr($mf_input_name); ?>") && <?php echo Util::esc_mflt_json($mf_input_list); ?>.filter(item => {
+                    if(parent.state.formData['<?php echo Util::esc_mflt_attr($mf_input_name); ?>'] && parent.state.formData['<?php echo Util::esc_mflt_attr($mf_input_name); ?>'].indexOf(item.value) != -1 ){
                         return item;
                     }
                 })}
-                name='<?php echo esc_attr($mf_input_name); ?>'
+                name='<?php echo Util::esc_mflt_attr($mf_input_name); ?>'
                 placeholder="<?php echo Util::esc_mflt_react_entity( $mf_input_placeholder, $render_on_editor, 'attr' ); ?>"
                 options=${<?php echo Util::esc_mflt_json($mf_input_list); ?>}
                 onChange=${(el) => {
-                    setValue("<?php echo esc_attr($mf_input_name); ?>", '');
+                    setValue("<?php echo Util::esc_mflt_attr($mf_input_name); ?>", '');
                     if(el != null){
-                        setValue("<?php echo esc_attr($mf_input_name); ?>", el, true);
+                        setValue("<?php echo Util::esc_mflt_attr($mf_input_name); ?>", el, true);
                     }
-                    parent.multiSelectChange(el, '<?php echo esc_attr($mf_input_name); ?>');
+                    parent.multiSelectChange(el, '<?php echo Util::esc_mflt_attr($mf_input_name); ?>');
                 }}
                 ref=${() => {
 				<?php if ( isset($quizData) && ($quizData['correctPoint'] != 0 || $quizData['incorrectPoint'] != 0) ) { ?>
-					!parent.state.answers["<?php echo esc_attr($mf_input_name); ?>"] && (
-					parent.state.answers["<?php echo esc_attr($mf_input_name); ?>"] = <?php echo Util::esc_mflt_json($quizData); ?>)
+					!parent.state.answers["<?php echo Util::esc_mflt_attr($mf_input_name); ?>"] && (
+					parent.state.answers["<?php echo Util::esc_mflt_attr($mf_input_name); ?>"] = <?php echo Util::esc_mflt_json($quizData); ?>)
 				<?php } ?>
-                    register("<?php echo esc_attr($mf_input_name); ?>", parent.activateValidation(<?php echo Util::esc_mflt_json($configData); ?>));
+                    register("<?php echo Util::esc_mflt_attr($mf_input_name); ?>", parent.activateValidation(<?php echo Util::esc_mflt_json($configData); ?>));
                     if(parent.state?.submitted !== true){
-                        if ( parent.getValue("<?php echo esc_attr($mf_input_name); ?>") === '' && <?php echo (count($mf_default_input_list) > 0) ? 'true' : 'false'; ?> ) {
-                            parent.setValue( '<?php echo esc_attr($mf_input_name); ?>', '<?php echo Util::esc_mflt_json($default_value); ?>');
-                            parent.multiSelectChange('<?php echo Util::esc_mflt_json($mf_default_input_list)?>', '<?php echo esc_attr($mf_input_name); ?>');
+                        if ( parent.getValue("<?php echo Util::esc_mflt_attr($mf_input_name); ?>") === '' && <?php echo (count($mf_default_input_list) > 0) ? 'true' : 'false'; ?> ) {
+                            parent.setValue( '<?php echo Util::esc_mflt_attr($mf_input_name); ?>', <?php echo Util::esc_mflt_js_string( wp_json_encode( $default_value ) ); ?>);
+                            parent.multiSelectChange(<?php echo Util::esc_mflt_js_string( wp_json_encode( $mf_default_input_list ) ); ?>, '<?php echo Util::esc_mflt_attr($mf_input_name); ?>');
                         }
                     }
                 }}
@@ -551,7 +551,7 @@ Class MetForm_Input_Multi_Select extends Widget_Base{
             <?php if ( !$is_edit_mode ) : ?>
 				<${validation.ErrorMessage}
 					errors=${validation.errors}
-					name="<?php echo esc_attr( $mf_input_name ); ?>"
+					name="<?php echo Util::esc_mflt_attr( $mf_input_name ); ?>"
 					as=${html`<span className="mf-error-message"></span>`}
 					/>
 			<?php endif; ?>

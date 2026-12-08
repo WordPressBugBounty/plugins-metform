@@ -24,6 +24,7 @@ Class Base extends \MetForm\Base\Common{
         $this->form = new Cpt();
         $this->api = new Api();
         Hooks::instance()->Init();
+        Duplicator::instance()->init();
         \MetForm\Base\Shortcode::instance();
 
         add_action('admin_footer', [$this, 'modal_view']);

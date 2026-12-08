@@ -227,6 +227,7 @@ class Hooks {
 ';
 				$trash_icon     = '<svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M15 5.66675L14.4093 15.4141C14.3666 16.1178 13.7834 16.6667 13.0783 16.6667H6.92164C6.21659 16.6667 5.6334 16.1178 5.59075 15.4141L5 5.66675" stroke="#A32D2D" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M4 5.66659H7.33333M7.33333 5.66659L8.16017 3.73731C8.26522 3.49219 8.50625 3.33325 8.77293 3.33325H11.2271C11.4937 3.33325 11.7348 3.49219 11.8398 3.73731L12.6667 5.66659M7.33333 5.66659H12.6667M16 5.66659H12.6667" stroke="#A32D2D" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M8.3335 13V9" stroke="#A32D2D" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M11.6665 13V9" stroke="#A32D2D" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 				$convert_icon   = '<svg width="17" height="17" viewBox="0 0 17 17" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12.2473 14.35C14.2682 13.0063 15.6001 10.7088 15.6001 8.10001C15.6001 3.95787 12.2423 0.600006 8.1001 0.600006C7.52726 0.600006 6.96943 0.664223 6.43343 0.785856M15.1834 14.35H12.2473V11.4333M3.93343 1.86296C1.92346 3.2084 0.600098 5.49966 0.600098 8.10001C0.600098 12.2422 3.95796 15.6 8.1001 15.6C8.67293 15.6 9.23076 15.5358 9.76676 15.4142M1.01676 1.86296H3.93343V4.76667" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" stroke="#585960"/></svg>';
+				$duplicate_icon = '<svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="6.5" y="6.5" width="10" height="10" rx="1.5" stroke="#585960" stroke-width="1.2" stroke-linejoin="round"/><path d="M13.5 6.5V4.5C13.5 3.94772 13.0523 3.5 12.5 3.5H4.5C3.94772 3.5 3.5 3.94772 3.5 4.5V12.5C3.5 13.0523 3.94772 13.5 4.5 13.5H6.5" stroke="#585960" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 
 				// Trashed forms can't be viewed, edited or re-trashed; offer Restore / Delete Permanently instead.
 				if (get_post_status($post_id) === 'trash') {
@@ -252,6 +253,9 @@ class Hooks {
 				} else {
 					$output .= '<a href="' . esc_url($edit_url) . '" class="mf-entry-action-btn mf-form-action-elementor" data-mf-tooltip="' . esc_attr__('Edit with Elementor', 'metform') . '">' . $elementor_icon . '</a>';
 					$output .= '<a href="#" class="mf-entry-action-btn mf-form-action-convert" data-metform-form-id="' . esc_attr($post_id) . '" data-metform-form-title="' . esc_attr(get_the_title($post_id)) . '" data-mf-tooltip="' . esc_attr__('Convert to Form Builder', 'metform') . '">' . $convert_icon . '</a>';
+				}
+				if (Builder::can_create_forms()) {
+					$output .= '<a href="' . esc_url(Duplicator::get_duplicate_url($post_id)) . '" class="mf-entry-action-btn mf-form-action-duplicate" data-mf-tooltip="' . esc_attr__('Duplicate', 'metform') . '">' . $duplicate_icon . '</a>';
 				}
 				if ($trash_url) {
 					$output .= '<a href="' . esc_url($trash_url) . '" class="mf-entry-action-btn mf-entry-action-trash" data-mf-tooltip="' . esc_attr__('Move to Trash', 'metform') . '" onclick="return confirm(\'' . esc_js(__('Move this form to trash?', 'metform')) . '\')">' . $trash_icon . '</a>';

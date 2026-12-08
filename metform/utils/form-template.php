@@ -49,6 +49,10 @@ class Form_Template {
 		$content = Util::esc_mflt( $content );
 		$content = strtr( $content, $this->bindings );
 
+		// MetFormEl turns these entities into straight quotes before compiling,
+		// which would let a stored value close a JS string or an attribute.
+		$content = Util::neutralize_quote_entities( $content );
+
 		// HTML parses closing script tags even inside a JS template literal.
 		return str_ireplace( '</script', '\\x3c/script', $content );
 	}

@@ -504,13 +504,13 @@ Class MetForm_Input_Gdpr_Consent extends Widget_Base{
 
 		<div class="mf-input-wrapper">
 			<?php if ( 'yes' == $mf_input_label_status ): ?>
-				<label class="mf-input-label" for="mf-input-gdpr-<?php echo esc_attr( $this->get_id() ); ?>">
+				<label class="mf-input-label" for="mf-input-gdpr-<?php echo Util::esc_mflt_attr( $this->get_id() ); ?>">
 					<?php echo Util::esc_mflt_react_entity( $mf_input_label, $render_on_editor ); ?>
 					<span class="mf-input-required-indicator"><?php echo esc_html( ($mf_input_required === 'yes') ? '*' : '' );?></span>
 				</label>
 			<?php endif; ?>
 
-			<div class="mf-checkbox multi-option-input-type" id="mf-input-gdpr-<?php echo esc_attr($this->get_id()); ?>">
+			<div class="mf-checkbox multi-option-input-type" id="mf-input-gdpr-<?php echo Util::esc_mflt_attr($this->get_id()); ?>">
 				<div class="mf-checkbox-option">
 					<label>
 						<?php
@@ -520,11 +520,11 @@ Class MetForm_Input_Gdpr_Consent extends Widget_Base{
 						?>
 						<input
 							type="checkbox"
-							class="mf-input mf-checkbox-input <?php echo esc_attr($class); ?>"
-							name="<?php echo esc_attr($mf_input_name); ?>"
+							class="mf-input mf-checkbox-input <?php echo Util::esc_mflt_attr($class); ?>"
+							name="<?php echo Util::esc_mflt_attr($mf_input_name); ?>"
 							<?php if ( !$is_edit_mode ): ?>
 								onInput=${ parent.handleOptin }
-								aria-invalid="${validation.errors['<?php echo esc_attr($mf_input_name); ?>'] ? 'true' : 'false'}"
+								aria-invalid="${validation.errors['<?php echo Util::esc_mflt_attr($mf_input_name); ?>'] ? 'true' : 'false'}"
 								ref=${ el => parent.activateValidation(<?php echo Util::esc_mflt_json($configData); ?>, el) }
 							<?php endif; ?>
 							/>
@@ -542,7 +542,7 @@ Class MetForm_Input_Gdpr_Consent extends Widget_Base{
 			<?php if ( !$is_edit_mode ): ?>
 				<${validation.ErrorMessage}
 					errors=${validation.errors}
-					name="<?php echo esc_attr( $mf_input_name ); ?>"
+					name="<?php echo Util::esc_mflt_attr( $mf_input_name ); ?>"
 					as=${html`<span className="mf-error-message"></span>`}
 					/>
 			<?php endif; ?>

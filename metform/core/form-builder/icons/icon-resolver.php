@@ -94,6 +94,11 @@ class Icon_Resolver {
 				return Icon_Library::render( $icon_raw );
 			}
 
+			// Font Awesome icons are registered on demand (see
+			// Font_Awesome_Icons): register this one now, so core sanitizes
+			// only the icons a page actually shows.
+			Font_Awesome_Icons::register_one( $icon_raw );
+
 			return (string) wp_get_icon(
 				Font_Awesome_Icons::qualified_name( $icon_raw ),
 				array(
@@ -129,7 +134,15 @@ class Icon_Resolver {
 			return '';
 		}
 
-		$qualified_name = sanitize_key( (string) $icon['collection'] ) . '/' . sanitize_key( (string) $icon['name'] );
+		$collection     = sanitize_key( (string) $icon['collection'] );
+		$qualified_name = $collection . '/' . sanitize_key( (string) $icon['name'] );
+
+		// A Font Awesome icon saved as an Icon API value is registered on
+		// demand too. Core (`core/…`) and custom (`metform-custom/…`) icons
+		// are still registered on `init`.
+		if ( Font_Awesome_Icons::COLLECTION === $collection ) {
+			Font_Awesome_Icons::register_one( sanitize_key( (string) $icon['name'] ) );
+		}
 
 		return (string) wp_get_icon( $qualified_name, array( 'class' => self::FILL_CLASS ) );
 	}

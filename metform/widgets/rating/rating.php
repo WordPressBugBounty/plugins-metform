@@ -333,30 +333,32 @@ Class MetForm_Input_Rating extends Widget_Base{
 
 		<div class="mf-input-wrapper">
 			<?php if ( 'yes' == $mf_input_label_status ): ?>
-				<label class="mf-input-label" for="mf-input-rating-<?php echo esc_attr( $this->get_id() ); ?>">
+				<label class="mf-input-label" for="mf-input-rating-<?php echo Util::esc_mflt_attr( $this->get_id() ); ?>">
 					<?php echo Util::esc_mflt_react_entity( $mf_input_label, $render_on_editor ); ?>
 					<span class="mf-input-required-indicator"><?php echo esc_html( ($mf_input_required === 'yes') ? '*' : '' );?></span>
 				</label>
 			<?php endif; ?>
             <div class="mf-ratings <?php Util::metform_content_renderer($isSelected); ?>">
                 <?php
+                    // The control allows 1-10; a stored non-number would loop forever.
+                    $mf_input_rating_number = is_numeric( $mf_input_rating_number ) ? max( 1, min( 10, (int) $mf_input_rating_number ) ) : 5;
                     for( $i = 1; $i <= $mf_input_rating_number; $i++ ):
                         $input_id = 'mf-rating-' . $this->get_id() .'-'. $i;
                     ?>
                         <input
                             type="radio"
-                            name="<?php echo esc_attr( $mf_input_name ); ?>"
-                            value="<?php echo esc_attr( $i ); ?>"
-                            id="<?php echo esc_attr( $input_id ); ?>"
+                            name="<?php echo Util::esc_mflt_attr( $mf_input_name ); ?>"
+                            value="<?php echo Util::esc_mflt_attr( $i ); ?>"
+                            id="<?php echo Util::esc_mflt_attr( $input_id ); ?>"
                             class="mf-input"
                             <?php if ( !$is_edit_mode ): ?>
                                 onClick=${parent.handleRating}
-                                aria-invalid="${validation.errors['<?php echo esc_attr($mf_input_name); ?>'] ? 'true' : 'false'}"
+                                aria-invalid="${validation.errors['<?php echo Util::esc_mflt_attr($mf_input_name); ?>'] ? 'true' : 'false'}"
                                 ref=${ el => parent.activateValidation(<?php echo Util::esc_mflt_json($configData); ?>, el) }
-                                defaultChecked=${<?php echo esc_attr( $i ); ?> == parent.getValue('<?php echo esc_attr( $mf_input_name ); ?>')}
+                                defaultChecked=${<?php echo Util::esc_mflt_number( $i ); ?> == parent.getValue('<?php echo Util::esc_mflt_attr( $mf_input_name ); ?>')}
                             <?php endif; ?>
                             />
-                        <label for="<?php echo esc_attr( $input_id ); ?>"
+                        <label for="<?php echo Util::esc_mflt_attr( $input_id ); ?>"
                             class="fa fa-star"></label>
                     <?php
                     endfor;
@@ -366,7 +368,7 @@ Class MetForm_Input_Rating extends Widget_Base{
             <?php if ( !$is_edit_mode ) : ?>
 				<${validation.ErrorMessage}
 					errors=${validation.errors}
-					name="<?php echo esc_attr( $mf_input_name ); ?>"
+					name="<?php echo Util::esc_mflt_attr( $mf_input_name ); ?>"
 					as=${html`<span className="mf-error-message"></span>`}
 					/>
             <?php endif; ?>

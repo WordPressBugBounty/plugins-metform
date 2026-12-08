@@ -497,18 +497,18 @@ Class MetForm_Input_Radio extends Widget_Base{
 
 		<div class="mf-input-wrapper">
 			<?php if ( 'yes' == $mf_input_label_status ): ?>
-				<label class="mf-input-label" for="mf-input-radio-<?php echo esc_attr( $this->get_id() ); ?>">
+				<label class="mf-input-label" for="mf-input-radio-<?php echo Util::esc_mflt_attr( $this->get_id() ); ?>">
 					<?php echo Util::esc_mflt_react_entity($mf_input_label, $render_on_editor ); ?>
 					<span class="mf-input-required-indicator"><?php echo esc_html( ($mf_input_required === 'yes') ? '*' : '' );?></span>
 				</label>
 			<?php endif; ?>
 
-			<div class="mf-radio multi-option-input-type" id="mf-input-radio-<?php echo esc_attr($this->get_id()); ?>">
+			<div class="mf-radio multi-option-input-type" id="mf-input-radio-<?php echo Util::esc_mflt_attr($this->get_id()); ?>">
 				<?php
 				foreach($mf_input_list as $option) {
 					$value = $option['mf_input_option_value'];
 					?>
-					<div class="mf-radio-option <?php echo esc_attr($option['mf_input_option_status']); ?>">
+					<div class="mf-radio-option <?php echo Util::esc_mflt_attr($option['mf_input_option_status']); ?>">
 						<label>
 							<?php
 								if ( $mf_input_option_text_position == 'before' ):
@@ -517,23 +517,23 @@ Class MetForm_Input_Radio extends Widget_Base{
 							?>
 							<input
 								type="radio"
-								class="mf-input mf-radio-input <?php echo esc_attr($class); ?>"
-								name="<?php echo esc_attr($mf_input_name); ?>"
-								value="<?php echo Util::esc_mflt_attr($option['mf_input_option_value']); ?>"
+								class="mf-input mf-radio-input <?php echo Util::esc_mflt_attr($class); ?>"
+								name="<?php echo Util::esc_mflt_attr($mf_input_name); ?>"
+								value=${<?php echo Util::esc_mflt_js_string( $option['mf_input_option_value'] ); ?>}
 								data-checked="<?php echo Util::esc_mflt_attr($option['mf_input_option_selected']); ?>"
-								<?php echo esc_attr( $option['mf_input_option_status'] === 'disabled' ? 'disabled' : '' ); ?>
+								<?php echo Util::esc_mflt_attr( $option['mf_input_option_status'] === 'disabled' ? 'disabled' : '' ); ?>
 								<?php if ( !$is_edit_mode ): ?>
 									onChange=${ parent.handleChange }
-									aria-invalid="${validation.errors['<?php echo esc_attr($mf_input_name); ?>'] ? 'true' : 'false'}"
+									aria-invalid="${validation.errors['<?php echo Util::esc_mflt_attr($mf_input_name); ?>'] ? 'true' : 'false'}"
 									ref=${el =>{
 										<?php if ( isset($quizData) && ($quizData['correctPoint'] != 0 || $quizData['incorrectPoint'] != 0) ) { ?>
-										!parent.state.answers["<?php echo esc_attr($mf_input_name); ?>"] && (
-										parent.state.answers["<?php echo esc_attr($mf_input_name); ?>"] = <?php echo Util::esc_mflt_json($quizData); ?>)
+										!parent.state.answers["<?php echo Util::esc_mflt_attr($mf_input_name); ?>"] && (
+										parent.state.answers["<?php echo Util::esc_mflt_attr($mf_input_name); ?>"] = <?php echo Util::esc_mflt_json($quizData); ?>)
 										<?php } ?>
 										parent.handleRadioDefault(el);
 										parent.activateValidation(<?php echo Util::esc_mflt_json($configData); ?>, el)
 									}}
-									checked=${'<?php echo esc_attr( $value ); ?>' === parent.getValue('<?php echo esc_attr( $mf_input_name ); ?>')}
+									checked=${<?php echo Util::esc_mflt_js_string( $value ); ?> === parent.getValue('<?php echo Util::esc_mflt_attr( $mf_input_name ); ?>')}
 								<?php endif; ?>
 								/>
 							<span>
@@ -553,12 +553,12 @@ Class MetForm_Input_Radio extends Widget_Base{
 			<?php if ( !$is_edit_mode ) : ?>
 				<${validation.ErrorMessage}
 					errors=${validation.errors}
-					name="<?php echo esc_attr( $mf_input_name ); ?>"
+					name="<?php echo Util::esc_mflt_attr( $mf_input_name ); ?>"
 					as=${html`<span className="mf-error-message"></span>`}
 					/>
 			<?php endif; ?>
 			<?php echo ('' !== trim($mf_input_help_text) ? sprintf('<span class="mf-input-help"> %s </span>', Util::esc_mflt_react_entity(trim($mf_input_help_text), $render_on_editor)) : ''); ?>
-			<input type="hidden" name="<?php echo esc_attr( $mf_input_name ); ?>" value="" />
+			<input type="hidden" name="<?php echo Util::esc_mflt_attr( $mf_input_name ); ?>" value="" />
 		</div>
 
 		<?php

@@ -2,8 +2,8 @@
 Contributors: Roxnor, Ataurr, aion11
 Tags: form builder, Elementor form, contact form builder, Multi step form, custom form
 Requires at least: 6.0
-Tested up to: 7.1
-Stable tag: 4.3.6
+Tested up to: 7.2
+Stable tag: 4.3.8
 Requires PHP: 7.4
 License: GPLv3
 License URI: https://www.gnu.org/licenses/gpl-3.0.txt
@@ -25,7 +25,7 @@ MetForm now comes with its own **standalone form builder**, so you can create co
 - **Visual Drag-and-Drop Editor:** Build forms on a live canvas and see every change in real time.
 - **Flexible Layouts:** Use flexbox and grid containers to place fields in rows, columns or multi-column designs.
 - **Responsive Controls:** Style desktop, tablet and mobile separately, and show or hide any field per device.
-- **All Core Fields Included:** Text, Email, Number, Telephone, Date, Time, Select, Checkbox, Radio, Switch, Range Slider, Rating, File Upload, Hidden Field, GDPR Consent, reCAPTCHA, Simple Captcha, Summary, Multi-step and more.
+- **All Core Fields Included:** Text, Email, Number, Telephone, Date, Time, Select, Checkbox, Radio, Switch, Range Slider, Rating, File Upload, Hidden Field, GDPR Consent, reCAPTCHA, Simple Captcha, Summary, Multi step forms and more.
 - **Undo, Redo & Revisions:** Step back with undo and redo, or restore an earlier saved revision.
 - **Preview Before Publishing:** Open a private preview, save drafts, and publish when ready.
 - **Convert Existing Elementor Forms:** Move a MetForm form built in Elementor to the standalone builder, keeping its fields, layout and styles.
@@ -62,9 +62,9 @@ Show a question only when it applies. Conditional Logic displays fields based on
 
 https://youtu.be/s5IKNowcLi0?si=VvZz_YtAbZvieunL
 
-## Create Multi-step Form (PRO)
+## Create Multi Step Form (PRO)
 
-Split long forms into smaller steps so users are less likely to abandon them midway. Turn any WordPress form into a multi-step form in a few clicks.
+Split long forms into smaller steps so users are less likely to abandon them midway. Turn any WordPress form into a multi step form in a few clicks.
 
 https://www.youtube.com/watch?v=_C_k03SbT3I&feature=youtu.be
 
@@ -312,6 +312,22 @@ If you like MetForm, check out our other products:
 **Check out** [Tutorials, Tips & Tricks](https://wpmet.com/blog)! 👌
 
 == Changelog ==
+
+= Version: 4.3.8 // 2026-12-08 =
+- Added: Duplicate forms from the Forms list, including fields, settings and integration selections.
+- Added: Typography settings in the form builder with site fonts and Google Fonts.
+- Added: Option to host Google Fonts locally and choose which font weights to load.
+- Improved: Faster font loading and better keyboard navigation in typography settings.
+- Improved: Notices for missing fonts and only supported font weights are shown.
+- Fixed: Font names containing numbers now load correctly.
+- Fixed: Updated the outdated Google Fonts list.
+
+= Version: 4.3.7 // 2026-12-07 =
+- Added: Keyboard navigation in the form builder block picker.
+- Improved: Faster form loading by registering icons on demand.
+- Fixed: Multi step form step names no longer show HTML entities for special characters.
+- Security: Fixed a stored XSS issue in form widget settings reported via WPScan.
+- Security: Hardened escaping of multi step form step titles and icons.
 
 = Version: 4.3.6 // 2026-11-29 =
 - Improved: The reCAPTCHA widget help text is now clearer and translatable.

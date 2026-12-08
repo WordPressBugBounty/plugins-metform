@@ -159,4 +159,24 @@ final class Css_File_Cache {
 			wp_delete_file( $location['path'] );
 		}
 	}
+
+	/**
+	 * Removes every form's generated CSS file, so each is rebuilt on its
+	 * next page view (e.g. after a font the files reference changed).
+	 *
+	 * @since 4.4.0
+	 *
+	 * @return void
+	 */
+	public function delete_all(): void {
+		$location = $this->get_location( 0 );
+		if ( ! $location || ! is_dir( $location['directory'] ) ) {
+			return;
+		}
+		foreach ( (array) glob( trailingslashit( $location['directory'] ) . 'form-*.css' ) as $path ) {
+			if ( is_string( $path ) && is_file( $path ) ) {
+				wp_delete_file( $path );
+			}
+		}
+	}
 }

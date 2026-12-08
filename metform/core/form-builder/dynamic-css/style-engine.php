@@ -10,6 +10,7 @@
 namespace MetForm\Core\FormBuilder\Dynamic_Css;
 
 use MetForm\Core\FormBuilder\Block_Registry;
+use MetForm\Core\FormBuilder\Fonts\Font_Registry;
 use MetForm\Traits\Singleton;
 
 defined( 'ABSPATH' ) || exit;
@@ -223,7 +224,10 @@ final class Style_Engine {
 	 *              to disk.
 	 */
 	public function save_form_css( int $form_id, array $document ): bool {
-		return Css_File_Cache::instance()->write( $form_id, $this->build_document_css( $form_id, $document ) );
+		// @font-face rules for the Font Library fonts this form uses (theme
+		// fonts are printed by core) come first, as @font-face should.
+		$css = Font_Registry::get_document_css( $document ) . $this->build_document_css( $form_id, $document );
+		return Css_File_Cache::instance()->write( $form_id, $css );
 	}
 
 	/**

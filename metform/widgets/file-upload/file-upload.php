@@ -520,7 +520,7 @@ Class MetForm_Input_File_Upload extends Widget_base{
 
 		<div className="mf-input-wrapper">
 			<?php if ( 'yes' == $mf_input_label_status ): ?>
-				<label className="mf-input-label" htmlFor="mf-input-file-upload-<?php echo esc_attr( $this->get_id() ); ?>">
+				<label className="mf-input-label" htmlFor="mf-input-file-upload-<?php echo Util::esc_mflt_attr( $this->get_id() ); ?>">
 					<?php echo Util::esc_mflt_react_entity($mf_input_label, $render_on_editor ); ?>
 					<span className="mf-input-required-indicator"><?php echo esc_html( ($mf_input_required === 'yes') ? '*' : '' );?></span>
 				</label>
@@ -529,38 +529,40 @@ Class MetForm_Input_File_Upload extends Widget_base{
 			<div className="mf-file-upload-container multi-option-input-type">
 				<input
 					type="file"
-					className="mf-input mf-input-file-upload <?php echo esc_attr($class); ?>"
-					id="mf-input-file-upload-<?php echo esc_attr($this->get_id()); ?>" 
-					name="<?php echo esc_attr($mf_input_name); ?>" 
-					<?php echo esc_attr( $mf_input_multiple_file === 'multiple' ? 'multiple' : '' ) ?>
-					accept="<?php echo esc_attr($accept != null ? $accept : '');?>"
+					className="mf-input mf-input-file-upload <?php echo Util::esc_mflt_attr($class); ?>"
+					id="mf-input-file-upload-<?php echo Util::esc_mflt_attr($this->get_id()); ?>" 
+					name="<?php echo Util::esc_mflt_attr($mf_input_name); ?>" 
+					<?php echo Util::esc_mflt_attr( $mf_input_multiple_file === 'multiple' ? 'multiple' : '' ) ?>
+					accept="<?php echo Util::esc_mflt_attr($accept != null ? $accept : '');?>"
 					onInput=${ parent.handleFileUpload }
-					aria-invalid="${validation.errors['<?php echo esc_attr($mf_input_name); ?>'] ? 'true' : 'false'}"
+					aria-invalid="${validation.errors['<?php echo Util::esc_mflt_attr($mf_input_name); ?>'] ? 'true' : 'false'}"
 					ref=${ el => parent.activateValidation(<?php echo Util::esc_mflt_json($configData); ?>, el) }
 					/>
-				<label htmlFor="mf-input-file-upload-<?php echo esc_attr($this->get_id()); ?>" className="mf-input-file-upload-label metform-btn">
+				<label htmlFor="mf-input-file-upload-<?php echo Util::esc_mflt_attr($this->get_id()); ?>" className="mf-input-file-upload-label metform-btn">
 					<?php 
 						echo wp_kses('<span>'. Util::esc_mflt_react_entity( $mf_input_choose_file, $render_on_editor ) .'</span>', Util::get_kses_array());
 
+						ob_start();
 						Icons_Manager::render_icon( $settings['mf_input_file_upload_icon'], [ 'aria-hidden' => 'true' ] );
+						echo Util::esc_mflt( ob_get_clean() ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Icons_Manager markup, template-literal escaped.
 					?>
 				</label>
 				<div className="mf-file-name">
 					${
-						(parent.state.formData['<?php echo esc_attr($mf_input_name); ?>'] || []).length > 0
-						? parent.state.formData['<?php echo esc_attr($mf_input_name); ?>'].map((file, idx) => html`
+						(parent.state.formData['<?php echo Util::esc_mflt_attr($mf_input_name); ?>'] || []).length > 0
+						? parent.state.formData['<?php echo Util::esc_mflt_attr($mf_input_name); ?>'].map((file, idx) => html`
 							<span className="mf-file-name-item" key=${idx}>
 								<span>${file.name}</span>
 								<span 
 									className="mf-file-remove" 
-									onClick=${() => parent.removeUploadedFile('<?php echo esc_attr($mf_input_name); ?>', idx)}
+									onClick=${() => parent.removeUploadedFile('<?php echo Util::esc_mflt_attr($mf_input_name); ?>', idx)}
 									title="Remove"
 								>
 									<label class="mf-file-cross">×</label>
 								</span>
 							</span>
 						`)
-						: html`<span>${parent.getFileLabel('<?php echo esc_attr($mf_input_name); ?>', '<?php echo esc_html(Util::esc_mflt_js($mf_input_no_file)); ?>')}</span>`
+						: html`<span>${parent.getFileLabel('<?php echo Util::esc_mflt_attr($mf_input_name); ?>', '<?php echo esc_html(Util::esc_mflt_js($mf_input_no_file)); ?>')}</span>`
 					}
 				</div>
 				
@@ -569,7 +571,7 @@ Class MetForm_Input_File_Upload extends Widget_base{
 			<?php if ( !$is_edit_mode ) : ?>
 				<${validation.ErrorMessage}
 					errors=${validation.errors}
-					name="<?php echo esc_attr( $mf_input_name ); ?>"
+					name="<?php echo Util::esc_mflt_attr( $mf_input_name ); ?>"
 					as=${html`<span className="mf-error-message"></span>`}
 					/>
 			<?php endif; ?>

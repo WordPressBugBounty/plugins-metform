@@ -1141,7 +1141,9 @@ trait Common_Controls{
 		}
 		ob_start();
 		\Elementor\Icons_Manager::render_icon( $settings['mf_input_icon'], [ 'aria-hidden' => 'true' ] );
-		return '<span className="mf-input-icon" aria-hidden="true">' . ob_get_clean() . '</span>';
+		// The icon markup carries setting values and is echoed into the form
+		// template, so escape the template-literal metacharacters in it.
+		return '<span className="mf-input-icon" aria-hidden="true">' . \MetForm\Utils\Util::esc_mflt( ob_get_clean() ) . '</span>';
 	}
 
 	public function input_get_params_controls() {

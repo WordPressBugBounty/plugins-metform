@@ -228,7 +228,7 @@ Class MetForm_Input_Time extends Widget_Base{
 
 		<div className="mf-input-wrapper">
 			<?php if ( 'yes' == $mf_input_label_status ): ?>
-				<label className="mf-input-label" htmlFor="mf-input-time-<?php echo esc_attr( $this->get_id() ); ?>">
+				<label className="mf-input-label" htmlFor="mf-input-time-<?php echo Util::esc_mflt_attr( $this->get_id() ); ?>">
 					<?php echo Util::esc_mflt_react_entity( $mf_input_label, $render_on_editor ); ?>
 					<span className="mf-input-required-indicator"><?php echo esc_html( ($mf_input_required === 'yes') ? '*' : '' );?></span>
 				</label>
@@ -236,13 +236,13 @@ Class MetForm_Input_Time extends Widget_Base{
 
 			<?php if ( $input_icon ) : ?><div className="mf-input-icon-wrap"><?php endif; ?>
 			<${props.Flatpickr}
-					name="<?php echo esc_attr( $mf_input_name ); ?>"
-					className="mf-input mf-date-input mf-time-input mf-left-parent <?php echo esc_attr( $class ); ?>"
+					name="<?php echo Util::esc_mflt_attr( $mf_input_name ); ?>"
+					className="mf-input mf-date-input mf-time-input mf-left-parent <?php echo Util::esc_mflt_attr( $class ); ?>"
 					placeholder="<?php echo Util::esc_mflt_react_entity( $mf_input_placeholder, $render_on_editor, 'attr' ); ?>"
 					options=${<?php echo Util::esc_mflt_json( $timeConfig ); ?>}
-					value=${parent.getValue('<?php echo esc_attr( $mf_input_name ); ?>')}
+					value=${parent.getValue('<?php echo Util::esc_mflt_attr( $mf_input_name ); ?>')}
 					onInput=${parent.handleDateTime}
-					aria-invalid="${validation.errors['<?php echo esc_attr( $mf_input_name ); ?>'] ? 'true' : 'false'}"
+					aria-invalid="${validation.errors['<?php echo Util::esc_mflt_attr( $mf_input_name ); ?>'] ? 'true' : 'false'}"
 					onReady=${
     ( dates, dateStr, instance ) => {
         if( instance.input.nextSibling ) {
@@ -273,7 +273,7 @@ onChange=${
 			<?php if ( !$is_edit_mode ) : ?>
 				<${validation.ErrorMessage}
 					errors=${validation.errors}
-					name="<?php echo esc_attr( $mf_input_name ); ?>"
+					name="<?php echo Util::esc_mflt_attr( $mf_input_name ); ?>"
 					as=${html`<span className="mf-error-message"></span>`}
 					/>
 			<?php endif; ?>

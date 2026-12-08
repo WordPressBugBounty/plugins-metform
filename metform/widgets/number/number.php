@@ -195,7 +195,7 @@ Class MetForm_Input_Number extends Widget_Base{
 
 		<div class="mf-input-wrapper">
 			<?php if ( 'yes' == $mf_input_label_status ): ?>
-				<label class="mf-input-label" for="mf-input-number-<?php echo esc_attr( $this->get_id() ); ?>">
+				<label class="mf-input-label" for="mf-input-number-<?php echo Util::esc_mflt_attr( $this->get_id() ); ?>">
 					<?php echo Util::esc_mflt_react_entity( $mf_input_label, $render_on_editor ); ?>
 					<span class="mf-input-required-indicator"><?php echo esc_html( ($mf_input_required === 'yes') ? '*' : '' );?></span>
 				</label>
@@ -204,19 +204,19 @@ Class MetForm_Input_Number extends Widget_Base{
 			<input
 				type="number"
 				step="any"
-				class="mf-input <?php echo esc_attr($class); ?>"
-				id="mf-input-mobile-<?php echo esc_attr($this->get_id()); ?>"
+				class="mf-input <?php echo Util::esc_mflt_attr($class); ?>"
+				id="mf-input-mobile-<?php echo Util::esc_mflt_attr($this->get_id()); ?>"
 				<?php if ( $has_default_number ): ?>
 				data-mf-default-number-sync="true"
 				<?php endif; ?>
-				name="<?php echo esc_attr($mf_input_name); ?>"
+				name="<?php echo Util::esc_mflt_attr($mf_input_name); ?>"
 				placeholder="<?php echo Util::esc_mflt_react_entity( $mf_input_placeholder, $render_on_editor, 'attr' ); ?>"
 				<?php if ( $has_default_number ): ?>
-				defaultValue="<?php echo esc_attr($mf_input_default_value); ?>"
+				defaultValue="<?php echo Util::esc_mflt_attr($mf_input_default_value); ?>"
 				<?php endif; ?>
 				<?php if ( !$is_edit_mode ): ?>
 					onInput=${parent.handleChange}
-					aria-invalid="${validation.errors['<?php echo esc_attr($mf_input_name); ?>'] ? 'true' : 'false'}"
+					aria-invalid="${validation.errors['<?php echo Util::esc_mflt_attr($mf_input_name); ?>'] ? 'true' : 'false'}"
 					ref=${el => parent.activateValidation(<?php echo Util::esc_mflt_json($configData); ?>, el)}
 				<?php endif; ?>
 				/>
@@ -224,7 +224,7 @@ Class MetForm_Input_Number extends Widget_Base{
 			<?php if ( !$is_edit_mode ): ?>
 				<${validation.ErrorMessage}
 					errors=${validation.errors}
-					name="<?php echo esc_attr( $mf_input_name ); ?>"
+					name="<?php echo Util::esc_mflt_attr( $mf_input_name ); ?>"
 					as=${html`<span className="mf-error-message"></span>`}
 					/>
 			<?php endif; ?>

@@ -601,7 +601,7 @@ Class MetForm_Input_Switch extends Widget_Base{
 
 		<div class="mf-input-wrapper">
 			<?php if ( 'yes' == $mf_input_label_status ): ?>
-				<label class="mf-input-label" for="mf-input-switch-<?php echo esc_attr( $this->get_id() ); ?>">
+				<label class="mf-input-label" for="mf-input-switch-<?php echo Util::esc_mflt_attr( $this->get_id() ); ?>">
 					<?php echo Util::esc_mflt_react_entity($mf_input_label, $render_on_editor ); ?>
 					<span class="mf-input-required-indicator"><?php echo esc_html( ($mf_input_required === 'yes') ? '*' : '' );?></span>
 				</label>
@@ -609,25 +609,25 @@ Class MetForm_Input_Switch extends Widget_Base{
 
 			<span class="mf-input-switch-control mf-input-switch">
 				<input type="checkbox"
-					name="<?php echo esc_attr($mf_input_name); ?>"
+					name="<?php echo Util::esc_mflt_attr($mf_input_name); ?>"
 					value="<?php echo trim(Util::esc_mflt_react_entity($switch_text_disable, $render_on_editor, 'attr' )); ?>"
-					class="mf-input mf-input-control mf-input-switch-box <?php echo esc_attr($class); ?>" id="mf-input-switch-<?php echo esc_attr($this->get_id()); ?>"
+					class="mf-input mf-input-control mf-input-switch-box <?php echo Util::esc_mflt_attr($class); ?>" id="mf-input-switch-<?php echo Util::esc_mflt_attr($this->get_id()); ?>"
 					<?php if ( !$is_edit_mode ): ?>
 						onInput=${ parent.handleSwitch }
-						aria-invalid="${validation.errors['<?php echo esc_attr($mf_input_name); ?>'] ? 'true' : 'false'}"
+						aria-invalid="${validation.errors['<?php echo Util::esc_mflt_attr($mf_input_name); ?>'] ? 'true' : 'false'}"
 						ref=${el => parent.activateValidation(<?php echo Util::esc_mflt_json($configData); ?>, el)}
 					<?php endif; ?>
 					/>
 				<label
 					data-enable="<?php echo trim(Util::esc_mflt_react_entity($switch_text_enable, $render_on_editor, 'attr' )); ?>"
 					data-disable="<?php echo trim(Util::esc_mflt_react_entity($switch_text_disable, $render_on_editor, 'attr' )); ?>"
-					class="mf-input-control-label" for="mf-input-switch-<?php echo esc_attr($this->get_id()); ?>"></label>
+					class="mf-input-control-label" for="mf-input-switch-<?php echo Util::esc_mflt_attr($this->get_id()); ?>"></label>
 			</span>
 
 			<?php if ( !$is_edit_mode ) : ?>
 				<${validation.ErrorMessage}
 					errors=${validation.errors}
-					name="<?php echo esc_attr( $mf_input_name ); ?>"
+					name="<?php echo Util::esc_mflt_attr( $mf_input_name ); ?>"
 					as=${html`<span className="mf-error-message"></span>`}
 					/>
 			<?php endif; ?>

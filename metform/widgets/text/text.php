@@ -189,7 +189,7 @@ Class MetForm_Input_Text extends Widget_Base{
 
 		<div class="mf-input-wrapper">
 			<?php if ( 'yes' == $mf_input_label_status ): ?>
-				<label class="mf-input-label" for="mf-input-text-<?php echo esc_attr( $this->get_id() ); ?>">
+				<label class="mf-input-label" for="mf-input-text-<?php echo Util::esc_mflt_attr( $this->get_id() ); ?>">
 					<?php echo Util::esc_mflt_react_entity( $mf_input_label, $render_on_editor ); ?>
 					<span class="mf-input-required-indicator"><?php echo esc_html( ($mf_input_required === 'yes') ? '*' : '' );?></span>
 				</label>
@@ -197,18 +197,18 @@ Class MetForm_Input_Text extends Widget_Base{
 
 			<input
 				type="text"
-				class="mf-input <?php echo esc_attr($class); ?>"
-				id="mf-input-text-<?php echo esc_attr( $this->get_id() ); ?>"
-				name="<?php echo esc_attr( $mf_input_name ); ?>"
+				class="mf-input <?php echo Util::esc_mflt_attr($class); ?>"
+				id="mf-input-text-<?php echo Util::esc_mflt_attr( $this->get_id() ); ?>"
+				name="<?php echo Util::esc_mflt_attr( $mf_input_name ); ?>"
 				placeholder="<?php echo Util::esc_mflt_react_entity( $mf_input_placeholder, $render_on_editor, 'attr' ); ?>"
 				<?php if ( !$is_edit_mode ): ?>
 					onInput=${parent.handleChange}
 					onBlur=${parent.handleChange}
-					aria-invalid="${validation.errors['<?php echo esc_attr($mf_input_name); ?>'] ? 'true' : 'false'}"
+					aria-invalid="${validation.errors['<?php echo Util::esc_mflt_attr($mf_input_name); ?>'] ? 'true' : 'false'}"
 					ref=${el =>{
 						<?php if ( isset($quizData) && ($quizData['correctPoint'] != 0 || $quizData['incorrectPoint'] != 0) ) { ?>
-						!parent.state.answers["<?php echo esc_attr($mf_input_name); ?>"] && (
-						parent.state.answers["<?php echo esc_attr($mf_input_name); ?>"] = <?php echo Util::esc_mflt_json($quizData) ?>)
+						!parent.state.answers["<?php echo Util::esc_mflt_attr($mf_input_name); ?>"] && (
+						parent.state.answers["<?php echo Util::esc_mflt_attr($mf_input_name); ?>"] = <?php echo Util::esc_mflt_json($quizData) ?>)
 						<?php } ?>
 						parent.activateValidation(<?php echo Util::esc_mflt_json($configData); ?>, el)
 					}}
@@ -218,7 +218,7 @@ Class MetForm_Input_Text extends Widget_Base{
 			<?php if ( !$is_edit_mode ) : ?>
 				<${validation.ErrorMessage}
 					errors=${validation.errors}
-					name="<?php echo esc_attr( $mf_input_name ); ?>"
+					name="<?php echo Util::esc_mflt_attr( $mf_input_name ); ?>"
 					as=${html`<span className="mf-error-message"></span>`}
 					/>
 			<?php endif; ?>

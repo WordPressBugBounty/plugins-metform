@@ -159,15 +159,15 @@ Class MetForm_Input_Button extends Widget_Base{
 			]
 		);
 		?>
-		<div class="mf-btn-wraper <?php echo esc_attr($class); ?>" data-mf-form-conditional-logic-requirement="<?php echo esc_attr(isset($settings['mf_conditional_logic_form_and_or_operators']) ? $settings['mf_conditional_logic_form_and_or_operators'] : ''); ?>">
+		<div class="mf-btn-wraper <?php echo Util::esc_mflt_attr($class); ?>" data-mf-form-conditional-logic-requirement="<?php echo Util::esc_mflt_attr(isset($settings['mf_conditional_logic_form_and_or_operators']) ? $settings['mf_conditional_logic_form_and_or_operators'] : ''); ?>">
 			<?php if($icon_align == 'right'): ?>
 				<button <?php echo wp_kses($this->get_render_attribute_string( 'button' ), []); ?>>
 					<span><?php echo Util::esc_mflt_react_entity($btn_text, $render_on_editor ); ?></span>
-					<?php if($settings['mf_btn_icon']['value'] != ''): ?><?php Icons_Manager::render_icon( $settings['mf_btn_icon'], [ 'aria-hidden' => 'true' ] ); ?><?php endif; ?>
+					<?php if($settings['mf_btn_icon']['value'] != ''): ?><?php ob_start(); Icons_Manager::render_icon( $settings['mf_btn_icon'], [ 'aria-hidden' => 'true' ] ); echo Util::esc_mflt( ob_get_clean() ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Icons_Manager markup, template-literal escaped. ?><?php endif; ?>
 				</button>
 			<?php elseif ($icon_align == 'left') : ?>
 				<button <?php echo wp_kses($this->get_render_attribute_string( 'button' ), []); ?>>
-					<?php if($settings['mf_btn_icon']['value'] != ''): ?><?php Icons_Manager::render_icon( $settings['mf_btn_icon'], [ 'aria-hidden' => 'true' ] ); ?><?php endif; ?>
+					<?php if($settings['mf_btn_icon']['value'] != ''): ?><?php ob_start(); Icons_Manager::render_icon( $settings['mf_btn_icon'], [ 'aria-hidden' => 'true' ] ); echo Util::esc_mflt( ob_get_clean() ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Icons_Manager markup, template-literal escaped. ?><?php endif; ?>
 					<span><?php echo Util::esc_mflt_react_entity($btn_text, $render_on_editor ); ?></span>
 				</button>
 			<?php else : ?>

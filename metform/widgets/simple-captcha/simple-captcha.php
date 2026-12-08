@@ -412,13 +412,13 @@ Class MetForm_Input_Simple_Captcha extends Widget_Base{
 
 		<div class="mf-input-wrapper">
 			<?php if ( 'yes' == $mf_input_label_status ): ?>
-				<label class="mf-input-label" for="mf-input-captcha-<?php echo esc_attr( $this->get_id() ); ?>">
+				<label class="mf-input-label" for="mf-input-captcha-<?php echo Util::esc_mflt_attr( $this->get_id() ); ?>">
 					<?php echo Util::esc_mflt_react_entity($mf_input_label, $render_on_editor ); ?>
 					<span class="mf-input-required-indicator"><?php echo esc_html__( '*', 'metform' );?></span>
 				</label>
 			<?php endif; ?>
 
-			<div class="mf-captcha-input-wrapper <?php echo esc_attr('mf-captcha-'.$mf_input_input_captcha_display); ?>">
+			<div class="mf-captcha-input-wrapper <?php echo Util::esc_mflt_attr('mf-captcha-'.$mf_input_input_captcha_display); ?>">
 				<img
 					src=<?php Util::metform_content_renderer($img_src);?>
 					alt="CAPTCHA" height="50px"
@@ -429,7 +429,7 @@ Class MetForm_Input_Simple_Captcha extends Widget_Base{
 				
 				<i  class="mf-refresh-captcha"
 					<?php if ( !$is_edit_mode ): ?>
-						data-path=${ parent.state.captcha_path = '<?php echo esc_attr( $path ); ?>' }
+						data-path=${ parent.state.captcha_path = '<?php echo Util::esc_mflt_attr( $path ); ?>' }
 						onClick=${ parent.refreshCaptcha }
 					<?php endif; ?>
 					></i>
@@ -437,7 +437,7 @@ Class MetForm_Input_Simple_Captcha extends Widget_Base{
 				<input type="text"
 					name="mf-captcha-challenge"
 					class="mf-input mf-captcha-input"
-					id="mf-input-captcha-<?php echo esc_attr($this->get_id()); ?>"
+					id="mf-input-captcha-<?php echo Util::esc_mflt_attr($this->get_id()); ?>"
 					placeholder="<?php esc_html_e('Entry captcha from the picture', 'metform')?>"
 					<?php if ( !$is_edit_mode ): ?>
 						onInput=${ parent.handleChange }

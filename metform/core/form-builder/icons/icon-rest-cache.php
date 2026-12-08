@@ -68,7 +68,7 @@ class Icon_Rest_Cache {
 	 * @since 4.3.0
 	 * @var string
 	 */
-	private const ROUTE_PATTERN = '#^/wp/v2/icon(?:s|-collections)(?:/|$)#';
+	public const ROUTE_PATTERN ='#^/wp/v2/icon(?:s|-collections)(?:/|$)#';
 
 	/**
 	 * Registers the caching hooks.

@@ -525,6 +525,41 @@ final class Css_Value_Formatter {
 	}
 
 	/**
+	 * Sanitizes a CSS `font-family` stack, re-quoting every family name.
+	 *
+	 * sanitize_css_value() strips quotes, which breaks names with a
+	 * numeric word (`Source Sans 3`, `Baloo 2`): unquoted, the browser
+	 * drops the whole declaration. Generic families and preset variables
+	 * (`var(--wp--preset--font-family--x)`) stay unquoted; anything else
+	 * that isn't a plain name is dropped. Mirrored by `sanitizeFontFamily()`
+	 * in src/form-builder/utils/style/php.js.
+	 *
+	 * @since 4.4.0
+	 *
+	 * @param mixed $value E.g. `Lora, serif` or `"Source Sans 3", sans-serif`.
+	 * @return string E.g. `"Lora", serif`.
+	 */
+	public static function sanitize_font_family( $value ): string {
+		$generic = array( 'serif', 'sans-serif', 'monospace', 'cursive', 'fantasy', 'system-ui', 'ui-serif', 'ui-sans-serif', 'ui-monospace', 'ui-rounded', 'emoji', 'math', 'fangsong', 'inherit', 'initial', 'unset' );
+		$value   = preg_replace( '/\/\*.*?\*\//s', '', (string) $value );
+		$out     = array();
+		foreach ( explode( ',', (string) $value ) as $part ) {
+			$name = trim( str_replace( array( '"', "'", '\\' ), '', $part ) );
+			if ( '' === $name ) {
+				continue;
+			}
+			if ( in_array( strtolower( $name ), $generic, true ) ) {
+				$out[] = strtolower( $name );
+			} elseif ( preg_match( '/^var\(--[A-Za-z0-9_-]+\)$/', $name ) ) {
+				$out[] = $name;
+			} elseif ( preg_match( '/^[\p{L}\p{N} _.-]+$/u', $name ) ) {
+				$out[] = '"' . $name . '"';
+			}
+		}
+		return implode( ', ', $out );
+	}
+
+	/**
 	 * Same as sanitize_css_value(), but also strips parentheses so the
 	 * result is safe to use unquoted inside a wrapper like `url(...)` or a
 	 * gradient function.
@@ -703,7 +738,7 @@ final class Css_Value_Formatter {
 	 */
 	public static function fill_typography( string $template, $value ): string {
 		$v   = is_array( $value ) ? $value : array();
-		$out = str_replace( '{{FONT_FAMILY}}', self::sanitize_css_value( $v['fontFamily'] ?? '' ), $template );
+		$out = str_replace( '{{FONT_FAMILY}}', self::sanitize_font_family( $v['fontFamily'] ?? '' ), $template );
 		$out = str_replace( '{{FONT_SIZE}}', self::with_unit( $v['fontSize'] ?? null, 'px' ), $out );
 		$out = str_replace( '{{FONT_WEIGHT}}', self::sanitize_css_value( $v['fontWeight'] ?? '' ), $out );
 		$out = str_replace( '{{FONT_STYLE}}', self::sanitize_css_value( $v['fontStyle'] ?? '' ), $out );

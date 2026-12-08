@@ -103,7 +103,7 @@ Class MetForm_Input_Summary extends Widget_Base{
 
 		<div class="mf-input-wrapper">
 			<?php if ( 'yes' == $mf_input_label_status ): ?>
-				<label class="mf-input-label mf-summary-wrapper-label" for="mf-input-text-<?php echo esc_attr( $this->get_id() ); ?>">
+				<label class="mf-input-label mf-summary-wrapper-label" for="mf-input-text-<?php echo Util::esc_mflt_attr( $this->get_id() ); ?>">
 					<?php echo Util::esc_mflt_react_entity($mf_input_label, $render_on_editor ); ?>
 				</label>
 			<?php endif; ?>
