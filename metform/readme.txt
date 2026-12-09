@@ -3,7 +3,7 @@ Contributors: Roxnor, Ataurr, aion11
 Tags: form builder, Elementor form, contact form builder, Multi step form, custom form
 Requires at least: 6.0
 Tested up to: 7.2
-Stable tag: 4.3.8
+Stable tag: 4.3.9
 Requires PHP: 7.4
 License: GPLv3
 License URI: https://www.gnu.org/licenses/gpl-3.0.txt
@@ -312,6 +312,9 @@ If you like MetForm, check out our other products:
 **Check out** [Tutorials, Tips & Tricks](https://wpmet.com/blog)! 👌
 
 == Changelog ==
+
+= Version: 4.3.9 // 2026-12-09 =
+- Fixed: An issue with form duplication initialization.
 
 = Version: 4.3.8 // 2026-12-08 =
 - Added: Duplicate forms from the Forms list, including fields, settings and integration selections.
