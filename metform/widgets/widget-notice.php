@@ -4,11 +4,15 @@ defined( 'ABSPATH' ) || exit;
 
 trait Widget_Notice{
     /**
-     * Adding Go Pro message to all widgets
+     * Adding Go Pro message -- only on the main MetForm (Form) widget,
+     * not on every input widget.
      */
     public function insert_pro_message()
     {
-        
+        if ( 'metform' !== $this->get_name() ) {
+            return;
+        }
+
         if(!class_exists('\MetForm_Pro\Plugin')){
             $this->start_controls_section(
                 'ekit_section_pro',

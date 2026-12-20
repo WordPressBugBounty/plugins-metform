@@ -48,7 +48,8 @@ class Access {
 	 * @return bool True when the Pro plugin is active.
 	 */
 	public static function has_pro() {
-		return class_exists( '\MetForm_Pro\Base\Package' );
+		return class_exists( '\MetForm\Utils\Util' )
+			&& 'free' !== \MetForm\Utils\Util::get_package_type();
 	}
 
 	/**
@@ -59,7 +60,14 @@ class Access {
 	 * @return bool True when quiz forms may be created.
 	 */
 	public static function has_quiz() {
-		return class_exists( '\MetForm_Pro\Core\Features\Quiz\Integration' );
+		/**
+		 * Filters whether quiz forms can be created from the template library.
+		 *
+		 * @since 4.3.5
+		 *
+		 * @param bool $available Default false; MetForm Pro enables it.
+		 */
+		return (bool) apply_filters( 'metform/template_library/quiz_available', false );
 	}
 
 	/**
@@ -90,7 +98,7 @@ class Access {
 	 * @return string Either `pro` or `free`.
 	 */
 	public static function get_package() {
-		return ( self::has_pro() && self::has_licence() ) ? self::PACKAGE_PRO : self::PACKAGE_FREE;
+		return self::has_licence() ? self::PACKAGE_PRO : self::PACKAGE_FREE;
 	}
 
 	/**
@@ -102,11 +110,20 @@ class Access {
 	 * @return bool True when the current site may import the template.
 	 */
 	public static function can_import( $package ) {
-		if ( self::PACKAGE_PRO !== strtolower( (string) $package ) ) {
-			return true;
-		}
+		/**
+		 * Filters whether a remote template of the given package may be imported.
+		 *
+		 * Free has no tier logic of its own; MetForm Pro hooks this filter with
+		 * its licence check.
+		 *
+		 * @since 4.3.5
+		 *
+		 * @param bool   $allowed Default: true for free-package templates, false for Pro-package ones.
+		 * @param string $package Package slug declared by the remote template.
+		 */
+		$package = strtolower( (string) $package );
 
-		return self::PACKAGE_PRO === self::get_package();
+		return (bool) apply_filters( 'metform/template_library/import_allowed', self::PACKAGE_PRO !== $package, $package );
 	}
 
 	/**

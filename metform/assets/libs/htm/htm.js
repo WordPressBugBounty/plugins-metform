@@ -1,3 +1,9 @@
+/*!
+ * htm v3.x - Hyperscript Tagged Markup (UMD build, reformatted)
+ * https://github.com/developit/htm
+ * Copyright 2018 Google Inc. - Licensed under the Apache License, Version 2.0
+ * http://www.apache.org/licenses/LICENSE-2.0
+ */
 ! ( function() {
 	var n = function( t, e, s, u ) {
 			var r; e[0] = 0; for ( var h = 1; h < e.length; h++ ) {

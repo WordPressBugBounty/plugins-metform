@@ -209,7 +209,7 @@ if( !class_exists('\Wpmet\Libs\Apps') ) {
             add_submenu_page( 
                 $this->parent_menu_slug, 
                 $this->submenu_name, 
-                '<span style="color: #2fbf17; font-weight: bold">' . $this->submenu_name . '</span>', 
+                esc_html( $this->submenu_name ),
                 'manage_options', 
                 $this->text_domain . $this->menu_slug, 
                 [$this, 'wpmet_apps_renderer'] 

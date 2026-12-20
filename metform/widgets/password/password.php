@@ -1,11 +1,14 @@
 <?php
-namespace Elementor;
+namespace MetForm\Widgets\Password;
 
 use MetForm\Utils\Util;
+use Elementor\Widget_Base;
+use Elementor\Plugin;
+use Elementor\Controls_Manager;
 
 defined( 'ABSPATH' ) || exit;
 
-Class MetForm_Input_Password extends Widget_Base{
+class Password extends Widget_Base{
 
 	use \MetForm\Traits\Common_Controls;
 	use \MetForm\Traits\Conditional_Controls;

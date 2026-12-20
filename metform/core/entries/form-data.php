@@ -130,30 +130,6 @@ class Form_Data
         return $results;
     }
 
-    protected static function criteriaMet($conditional_value, $conditional_operator, $conditional_field_value)
-    {
-        switch ($conditional_operator) {
-            case '<':
-                return $conditional_value < $conditional_field_value;
-            case '<=':
-                return $conditional_value <= $conditional_field_value;
-            case '>':
-                return $conditional_value > $conditional_field_value;
-            case '>=':
-                return $conditional_value >= $conditional_field_value;
-            case '==':
-                return $conditional_value == $conditional_field_value;
-            case '!=':
-                return $conditional_value != $conditional_field_value;
-            case 'empty':
-                return empty($conditional_value);
-            case 'not-empty':
-                return !empty($conditional_value);
-            default:
-                return false;
-        }
-    }
-
     public static function format_form_data($form_id, $form_data)
     {
         $map_data = static::get_form_data($form_id);
@@ -168,26 +144,8 @@ class Form_Data
                     continue;
                 }
 
-                $conditions = isset($map_data[$key]["mf_conditional_logic_form_list"]) ? $map_data[$key]["mf_conditional_logic_form_list"] : [];
-                $no_of_condition = count($conditions);
-                $checking_result = array();
-                $condition_match_criteria = !empty($map_data[$key]["mf_conditional_logic_form_and_or_operators"]) ? $map_data[$key]["mf_conditional_logic_form_and_or_operators"] : '';
-
-                list($map_data, $form_data, $checking_result) = self::condition_criteria_match($map_data, $key, $conditions, $form_data, $checking_result);
-
-                if (!empty($map_data[$key]["mf_conditional_logic_form_enable"]) && $map_data[$key]["mf_conditional_logic_form_enable"] == "yes" && $no_of_condition > 0) {
-                    $condition_action = !empty($map_data[$key]["mf_conditional_logic_form_action"]) ? $map_data[$key]["mf_conditional_logic_form_action"] : 'show';
-
-                    if ($condition_match_criteria == "or") {
-                        $is_validated = in_array(true, $checking_result, true);
-                    } else {
-                        $is_validated = !in_array(false, $checking_result, true);
-                    }
-
-                    $should_hide = ($condition_action === 'hide') ? $is_validated : !$is_validated;
-                    if ($should_hide) {
-                        continue;
-                    }
+                if (!static::is_field_visible($map_data, $key, $form_data)) {
+                    continue;
                 }
 
                 $entry_row_correct_class = '';
@@ -394,26 +352,8 @@ class Form_Data
 
                  
 
-                        $conditions = isset($map_data[$key]["mf_conditional_logic_form_list"]) ? $map_data[$key]["mf_conditional_logic_form_list"] : [];
-                        $no_of_condition = count($conditions);
-                        $checking_result = array();
-                        $condition_match_criteria = !empty($map_data[$key]["mf_conditional_logic_form_and_or_operators"]) ? $map_data[$key]["mf_conditional_logic_form_and_or_operators"] : '';
-
-                        list($map_data, $form_data, $checking_result) = self::condition_criteria_match($map_data, $key, $conditions, $form_data, $checking_result);
-
-                        if (!empty($map_data[$key]["mf_conditional_logic_form_enable"]) && $map_data[$key]["mf_conditional_logic_form_enable"] == "yes" && $no_of_condition > 0) {
-                            $condition_action = !empty($map_data[$key]["mf_conditional_logic_form_action"]) ? $map_data[$key]["mf_conditional_logic_form_action"] : 'show';
-
-                            if ($condition_match_criteria == "or") {
-                                $is_validated = in_array(true, $checking_result, true);
-                            } else {
-                                $is_validated = !in_array(false, $checking_result, true);
-                            }
-
-                            $should_hide = ($condition_action === 'hide') ? $is_validated : !$is_validated;
-                            if ($should_hide) {
-                                continue;
-                            }
+                        if (!static::is_field_visible($map_data, $key, $form_data)) {
+                            continue;
                         }
 
                         echo "<tr bgcolor='#EAF2FA'>";
@@ -578,77 +518,36 @@ class Form_Data
     }
 
     /**
-     * @param mixed $map_data
-     * @param int|string $key
-     * @param mixed $conditions
-     * @param $form_data
-     * @param array $checking_result
-     * @return array
+     * Whether a field's value is shown in the entry view and notification mail.
+     *
+     * MetForm has no conditional logic of its own, so every field is visible
+     * unless an extension decides otherwise through the filter.
+     *
+     * @param array      $map_data  Field settings keyed by field name.
+     * @param int|string $key       The field being checked.
+     * @param array      $form_data Submitted values keyed by field name.
+     * @return bool
      */
-    public static function condition_criteria_match($map_data, $key, $conditions, $form_data, $checking_result)
+    protected static function is_field_visible($map_data, $key, $form_data)
     {
-        if (!empty($map_data[$key]["mf_conditional_logic_form_enable"]) && $map_data[$key]["mf_conditional_logic_form_enable"] == "yes") {
-
-            foreach ($conditions as $condition_key => $condition) {
-
-                $conditional_field_name = !empty($condition["mf_conditional_logic_form_if"]) ? $condition["mf_conditional_logic_form_if"] : '';
-
-                $conditional_operator = !empty($condition["mf_conditional_logic_form_comparison_operators"]) ? $condition["mf_conditional_logic_form_comparison_operators"] : 'not-empty';
-
-                // operator value not-empty hole backend theke data ase na tai not-empty default vabe dewa hoise..
-                // if condition logic change after submission previous entries condition also change.
-
-                $conditional_field_value = !empty($condition["mf_conditional_logic_form_value"]) ? $condition["mf_conditional_logic_form_value"] : '';
-
-                // Resolve dynamic reference in conditional field value if it matches [field-name] pattern
-                if (is_string($conditional_field_value) && preg_match('/^\[([^\]]+)\]$/', $conditional_field_value, $matches)) {
-                    $ref_key = $matches[1];
-                    if (array_key_exists($ref_key, $form_data)) {
-                        $ref_val = $form_data[$ref_key];
-                        if (is_array($ref_val)) {
-                            $conditional_field_value = implode(',', array_map('strval', $ref_val));
-                        } elseif (is_scalar($ref_val) || is_null($ref_val)) {
-                            $conditional_field_value = (string) $ref_val;
-                        } else {
-                            $conditional_field_value = '';
-                        }
-                    } else {
-                        $conditional_field_value = '';
-                    }
-                }
-
-                $conditional_value_data = !empty($form_data[$conditional_field_name]) ? $form_data[$conditional_field_name] : '';
-                $condition_value_array = explode(",", $conditional_value_data);
-
-                $is_switch = false;
-                if (isset($map_data[$conditional_field_name]['widgetType']) && $map_data[$conditional_field_name]['widgetType'] === 'mf-switch') {
-                    $is_switch = true;
-                } else {
-                    foreach ($map_data as $field) {
-                        if (isset($field['mf_input_name']) && $field['mf_input_name'] === $conditional_field_name && isset($field['widgetType']) && $field['widgetType'] === 'mf-switch') {
-                            $is_switch = true;
-                            break;
-                        }
-                    }
-                }
-
-                if ($is_switch && in_array($conditional_operator, ['==', '!='])) {
-                    $lower_array = array_map('strtolower', $condition_value_array);
-                    $condition_value_index = array_search(strtolower($conditional_field_value), $lower_array);
-                    $conditional_value = isset($condition_value_array[$condition_value_index]) ? $condition_value_array[$condition_value_index] : "";
-
-                    if (strcasecmp($conditional_value, $conditional_field_value) === 0) {
-                        $conditional_field_value = $conditional_value;
-                    }
-                } else {
-                    $condition_value_index = array_search($conditional_field_value, $condition_value_array);
-                    $conditional_value = isset($condition_value_array[$condition_value_index]) ? $condition_value_array[$condition_value_index] : "";
-                }
-
-                $criteria_match = static::criteriaMet($conditional_value, $conditional_operator, $conditional_field_value);
-                array_push($checking_result, $criteria_match);
-            }
-        }
-        return array($map_data, $form_data, $checking_result);
+        /**
+         * Filters whether a submitted field counts as visible.
+         *
+         * @since 4.3.4
+         *
+         * @param bool       $visible   Default true.
+         * @param array      $field     The field's settings.
+         * @param int|string $key       The field name.
+         * @param array      $form_data Submitted values keyed by field name.
+         * @param array      $map_data  Every field's settings keyed by field name.
+         */
+        return (bool) apply_filters(
+            'metform/entries/form_data/field_is_visible',
+            true,
+            isset($map_data[$key]) ? $map_data[$key] : [],
+            $key,
+            is_array($form_data) ? $form_data : [],
+            $map_data
+        );
     }
 }

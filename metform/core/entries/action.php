@@ -248,32 +248,18 @@ class Action
                 return $this->response;
             }
 
-            session_start();
+            // Challenge issued by GET metform/v1/captcha (see Captcha); the
+            // stored answer is consumed here whatever the outcome.
+            $captcha_result = Captcha::verify(is_scalar($form_data['mf-captcha-challenge']) ? (string) $form_data['mf-captcha-challenge'] : '');
 
-            if(!empty($_SERVER['REQUEST_TIME'])){
-                $time = sanitize_text_field(wp_unslash($_SERVER['REQUEST_TIME']));
-            }
-
-            $timeout_duration = 1800;
-
-            if (
-                isset($_SESSION['LAST_ACTIVITY']) && ($time - $_SESSION['LAST_ACTIVITY']) > $timeout_duration
-            ) {
-                session_unset();
-                session_destroy();
-                session_start();
-            }
-
-            $_SESSION['LAST_ACTIVITY'] = $time;
-
-            if (!isset($_SESSION['mf_captcha_text'])) {
+            if ('expired' === $captcha_result) {
                 $this->response->status = 0;
                 $this->response->failure_type = 'captcha';
                 $this->response->error = [ esc_html__('Time out of this captcha. Please reload or choose another one.', 'metform') ];
                 return $this->response;
             }
 
-            if (isset($form_data['mf-captcha-challenge']) && isset($_SESSION['mf_captcha_text']) && ($form_data['mf-captcha-challenge'] == $_SESSION['mf_captcha_text'])) {
+            if (true === $captcha_result) {
                 $this->response->status = 1;
                 //$this->response->data['captcha'] = esc_html__('Captcha is verified.', 'metform');
             } else {

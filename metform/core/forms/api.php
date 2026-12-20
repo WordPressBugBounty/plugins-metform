@@ -16,6 +16,18 @@ class Api extends \MetForm\Base\Api
         $this->param = "/(?P<id>\w+)";
     }
 
+    /**
+     * No forms/* endpoint is called by logged-out visitors, so every route
+     * (including get_builder) requires manage_options via
+     * Base\Api::permission_check().
+     *
+     * @return string[]
+     */
+    protected function public_actions()
+    {
+        return [];
+    }
+
     public function post_update()
     {
         

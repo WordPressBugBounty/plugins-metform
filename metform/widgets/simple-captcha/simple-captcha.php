@@ -1,11 +1,15 @@
 <?php
-namespace Elementor;
+namespace MetForm\Widgets\Simple_Captcha;
 
 use MetForm\Utils\Util;
+use Elementor\Widget_Base;
+use Elementor\Plugin;
+use Elementor\Controls_Manager;
+use Elementor\Group_Control_Typography;
 
 defined( 'ABSPATH' ) || exit;
 
-Class MetForm_Input_Simple_Captcha extends Widget_Base{
+class Simple_Captcha extends Widget_Base{
 	use \MetForm\Widgets\Widget_Notice;
 	use \MetForm\Traits\Common_Controls;
     
@@ -406,8 +410,13 @@ Class MetForm_Input_Simple_Captcha extends Widget_Base{
 			'required'		=> true,
 		];
 
-		$path = plugin_dir_url( __FILE__ ) . 'generate-captcha.php?';
-		$img_src = !$is_edit_mode ? '${ parent.state.captcha_img || "'. esc_url( $path ) .'" }' : '"'. esc_url( $path ) .'"';
+		// REST route metform/v1/captcha (see \MetForm\Core\Entries\Captcha); the URL
+		// ends in an empty `t=` so the frontend can append a cache-buster.
+		$path = \MetForm\Core\Entries\Captcha::url();
+		// JS string literal for the htm template (JSON-encoded, so `&` in
+		// plain-permalink URLs is not HTML-entity-mangled inside JS).
+		$path_js = wp_json_encode( esc_url_raw( $path ), JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_UNESCAPED_SLASHES );
+		$img_src = !$is_edit_mode ? '${ parent.state.captcha_img || '. $path_js .' }' : '"'. esc_url( $path ) .'"';
 		?>
 
 		<div class="mf-input-wrapper">
@@ -429,7 +438,7 @@ Class MetForm_Input_Simple_Captcha extends Widget_Base{
 				
 				<i  class="mf-refresh-captcha"
 					<?php if ( !$is_edit_mode ): ?>
-						data-path=${ parent.state.captcha_path = '<?php echo Util::esc_mflt_attr( $path ); ?>' }
+						data-path=${ parent.state.captcha_path = <?php Util::metform_content_renderer( $path_js ); ?> }
 						onClick=${ parent.refreshCaptcha }
 					<?php endif; ?>
 					></i>

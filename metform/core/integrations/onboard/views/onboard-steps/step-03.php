@@ -15,7 +15,7 @@ echo esc_html__('Take your website to the next level', 'metform'); ?></strong></
         $getgenie = $pluginStatus->get_status( 'getgenie/getgenie.php' );
         $shopengine = $pluginStatus->get_status( 'shopengine/shopengine.php' );
         $metform = $pluginStatus->get_status( 'metform/metform.php' );
-        $emailkit = $pluginStatus->get_status( 'emailkit/EmailKit.php' );
+        $rox_slider = $pluginStatus->get_status( 'rox-slider/rox-slider.php' );
         $popupkit = $pluginStatus->get_status( 'popup-builder-block/popup-builder-block.php' );
         $dynamic_cpt = $pluginStatus->get_status( 'rox-dynamic-cpt-fields-engine/rox-dynamic-cpt-fields-engine.php' );
         $appointment_booking = $pluginStatus->get_status( 'rox-appointment-booking/rox-appointment-booking.php' );
@@ -94,6 +94,23 @@ echo esc_html__('Take your website to the next level', 'metform'); ?></strong></
                 </label>
             </div>
         </div>
+        <div class="attr-col-lg-3">
+            <div class="mf-onboard-single-plugin <?php echo esc_attr( $rox_slider['status'] == 'activated' ? 'activated' : '' ); ?>">
+                <label>
+                    <div class="mf-onboard-single-plugin--header">
+                        <h3>Slider Builder</h3>
+                    </div>
+                    <?php if($rox_slider['status'] !== 'activated') : ?>
+                        <div class="mf-onboard-single-plugin--checkbox-wrapper">
+                            <input type="checkbox" class="mf-onboard-single-plugin--input" value="rox-slider/rox-slider.php" name="our_plugins[]">
+                        </div>
+                    <?php endif; ?>
+                    <p class="mf-onboard-single-plugin--description">
+                        <?php echo esc_html__( 'Design hero sliders, carousels, image sliders, and slideshows, all from one visual builder.', 'metform' ); ?>
+                    </p>
+                </label>
+            </div>
+        </div>
         <!-- Gutenberg plugins -->
         <div class="attr-col-lg-3">
             <div class="mf-onboard-single-plugin <?php echo esc_attr( $gutenkit['status'] == 'activated' ? 'activated' : '' ); ?>">
@@ -125,23 +142,6 @@ echo esc_html__('Take your website to the next level', 'metform'); ?></strong></
                     <?php endif; ?>
                     <p class="mf-onboard-single-plugin--description">
                         <?php echo esc_html__( 'Design popups that convert, right in your WordPress dashboard.', 'metform' ); ?>
-                    </p>
-                </label>
-            </div>
-        </div>
-        <div class="attr-col-lg-3">
-            <div class="mf-onboard-single-plugin <?php echo esc_attr( $emailkit['status'] == 'activated' ? 'activated' : '' ); ?>">
-                <label>
-                    <div class="mf-onboard-single-plugin--header">
-                        <h3>Email Customizer</h3>
-                    </div>
-                    <?php if($emailkit['status'] !== 'activated') : ?>
-                        <div class="mf-onboard-single-plugin--checkbox-wrapper">
-                            <input type="checkbox" class="mf-onboard-single-plugin--input" value="emailkit/EmailKit.php" name="our_plugins[]">
-                        </div>
-                    <?php endif; ?>
-                    <p class="mf-onboard-single-plugin--description">
-                        <?php echo esc_html__( 'Drag-and-drop email builder for WooCommerce & WordPress.', 'metform' ); ?>
                     </p>
                 </label>
             </div>

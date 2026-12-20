@@ -1,11 +1,18 @@
 <?php
-namespace Elementor;
+namespace MetForm\Widgets\File_Upload;
 
 use MetForm\Utils\Util;
+use Elementor\Widget_Base;
+use Elementor\Plugin;
+use Elementor\Controls_Manager;
+use Elementor\Group_Control_Background;
+use Elementor\Group_Control_Typography;
+use Elementor\Group_Control_Border;
+use Elementor\Icons_Manager;
 
 defined( 'ABSPATH' ) || exit;
 
-Class MetForm_Input_File_Upload extends Widget_base{
+class File_Upload extends Widget_Base{
 
 	use \MetForm\Traits\Common_Controls;
 	use \MetForm\Traits\Conditional_Controls;

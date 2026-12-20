@@ -1,3 +1,8 @@
+/*!
+ * cute-alert (adapted for MetForm)
+ * https://github.com/gustavosmanc/cute-alert
+ * Copyright (c) 2021 gustavosmanc - MIT License (see LICENSE in this directory)
+ */
 // Alert box design by Igor Ferrão de Souza: https://www.linkedin.com/in/igor-ferr%C3%A3o-de-souza-4122407b/
 
 const cuteAlert = ({

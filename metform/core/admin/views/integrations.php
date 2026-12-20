@@ -6,7 +6,10 @@ include __DIR__ . "/icons.php";
 
 $pro_exists = class_exists('\MetForm_Pro\Base\Package');
 
-$aweber_btn_text = $code ? __('Re Connect Aweber', 'metform') : __('Connect Aweber', 'metform');
+// AWeber access token, stored by the AWeber OAuth callback (MetForm Pro).
+$code = get_option( 'met_form_aweber_mail_access_token_key' );
+
+$aweber_btn_text = $code ?__('Re Connect Aweber', 'metform') : __('Connect Aweber', 'metform');
 $aweber_connect_url = "https://api.wpmet.com/public/aweber-auth/auth.php?redirect_url=". get_admin_url() . "admin.php?page=metform-menu-settings&state=" . wp_create_nonce() . "&section_id=mf-newsletter_integration";
 
 $news_letter_integrations = array(

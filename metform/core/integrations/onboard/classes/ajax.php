@@ -93,7 +93,7 @@ class Ajax {
 			'shopengine/shopengine.php' => esc_html__('WooCommerce Builder Activated', 'metform'),
 			'getgenie/getgenie.php' => esc_html__('AI Content & SEO Tool Activated', 'metform'),
 			'metform/metform.php' => esc_html__('Form Builder Activated', 'metform'),
-			'emailkit/EmailKit.php' => esc_html__('Email Customizer Activated', 'metform'),
+			'rox-slider/rox-slider.php' => esc_html__('Slider Builder Activated', 'metform'),
 			'gutenkit-blocks-addon/gutenkit-blocks-addon.php' => esc_html__('Page Builder Blocks Activated', 'metform'),
 			'popup-builder-block/popup-builder-block.php' => esc_html__('Popup Builder Activated', 'metform')
 		];

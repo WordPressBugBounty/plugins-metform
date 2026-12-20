@@ -1,9 +1,9 @@
 === MetForm - Contact Form, Survey, Quiz, Conditional Forms, Form Templates & Custom Form Builder for Elementor ===
 Contributors: Roxnor, Ataurr, aion11
 Tags: form builder, Elementor form, contact form builder, Multi step form, custom form
-Requires at least: 6.0
+Requires at least: 6.6
 Tested up to: 7.2
-Stable tag: 4.3.9
+Stable tag: 4.4.0
 Requires PHP: 7.4
 License: GPLv3
 License URI: https://www.gnu.org/licenses/gpl-3.0.txt
@@ -138,48 +138,23 @@ Send leads from any form straight to your Mailchimp list and grow your subscribe
 
 ## ✨Top Features of MetForm — Elementor Form Builder
 
-- **Built for Elementor:** MetForm supports Elementor Builder with an intuitive drag-and-drop workflow and real-time preview, so there is no learning curve.
+– **Built for Elementor:** Drag-and-drop editing with real-time preview, so there is no learning curve.
 
-Beginners can easily create contact, query or booking forms. Learn how to create a WordPress Booking form with MetForm 👇
+– **40+ Form Fields:** From lead generation to survey forms, with MetForm Pro.
 
-https://youtu.be/K7YJmNn9nIY?si=vY3lBCRm8NkfLH60
+– **Notifications & Entries:** Email the admin after every submission and view all entries in the admin panel.
 
-- **MetForm Fields**: From lead generation to survey forms, build in your preferred style with **44+ Elementor widgets** fields.
+– **User Confirmation Email (PRO):** Send submitters an automatic confirmation email.
 
+– **Export Entries (PRO):** Download entries as CSV, a single entry as PDF, or send them to Google Sheets.
 
-- **User Confirmation Email (PRO):** Send automatic confirmation emails to submitters right after they complete a form.
+– **Submission Control:** Hide the form after submission, redirect to any URL, and edit the success message. Required login and entry limits need MetForm Pro.
 
-- **Admin Notification Email:** Notify admins after every successful form submission.
+– **Capture User Browser Data (PRO):** Record browser, visited URL, page title, visit time and visit count.
 
-- **Saved Form Entries in the Admin Panel:** Store and view all submitted data in the admin panel.
+– **AJAX Submission & Validation:** Submit without a page reload and show required-field errors instantly.
 
-- **Export Form Entries as CSV (PRO):** Download all form submissions as a CSV file in one click.
-
-- **Export Form to Google Sheets:** Send submissions, contacts, and messages to Google Sheets.
-
-- **Required Login to Submit the Form (PRO):** Allow only logged-in users to submit the form.
-
-- **Capture User Browser Data (PRO):** Record browser, visited URL, page title, visit time, visit count, and user profile.
-
-- **Hide Form After Submission:** Hide the form once a user submits it.
-
-- **Limit Total Entries (PRO):** Set a maximum number of submissions and show a message once the limit is reached.
-
-- **Redirect After Successful Form Submission:** Send users to any URL after a successful submission, no code required.
-
-- **Validate Required Form Fields:** Validate required fields across every step and show errors instantly.
-
-- **Form Submission via AJAX without Page Refreshes:** Submit forms without reloading the page.
-
-- **Supports Multi-column Layout:** Add as many columns as you need in one click.
-
-- **Shortcode Support:** Embed and customize forms with a simple shortcode, no code knowledge needed.
-
-- **Editable Successful Form Submission Message:** Personalize the success message users see after submitting.
-
-- **Translation Ready:** Translate MetForm into your language.
-
-- **Top-notch User Support:** Get help from docs, FAQs, tutorials, blogs, and a responsive support team.
+– **Multi-column Layouts, Shortcodes & Translation Ready.**
 
 ## MetForm Input fields
 
@@ -225,49 +200,7 @@ https://youtu.be/g9P1pSDr65w?si=-Y_QGq7zwdOmkKxJ
 
 ## **✨** MetForm Integrations
 
-**🔷** [MailChimp Integration (PRO)](https://wpmet.com/doc/integration/?utm_source=org&utm_medium=readme): Send leads to your mailing lists and automate newsletters.
-
-**🔷** [WordPress ZoHo CRM Integration (PRO)](https://wpmet.com/doc/zoho/?utm_source=org&utm_medium=readme): Manage customer relationships and speed up sales with Zoho CRM.
-
-**🔷** [HubSpot Integration](https://wpmet.com/doc/hubspot-integration/?utm_source=org&utm_medium=readme): Store every contact in your **HubSpot** account and manage visitor and client information easily.
-
-**🔷** [Payment Method (PRO)](https://wpmet.com/doc/payment/?utm_source=org&utm_medium=readme): Accept payments through **PayPal** and **Stripe**.
-
-**🔷** [FluentCRM Integration (PRO)](https://wpmet.com/doc/integrate-fluentcrm-with-metform/?utm_source=org&utm_medium=readme): View and manage form submissions inside FluentCRM for email marketing.
-
-**🔷** [HelpScout Integration (PRO)](https://wpmet.com/doc/helpscout-integration/?utm_source=org&utm_medium=readme): Manage customer relationships and sort contacts without ticket or case numbers.
-
-**🔷** [Twilio Integration (PRO)](https://wpmet.com/doc/twilio-sms-integration/?utm_source=org&utm_medium=readme): Reach clients and visitors via calls or messages.
-
-**🔷** [ConvertKit Integration (PRO)](https://wpmet.com/doc/convertkit-integration/?utm_source=org&utm_medium=readme): Manage your newsletters with ConvertKit.
-
-**🔷** [ActiveCampaign Integration (PRO)](https://wpmet.com/doc/activecampaign/?utm_source=org&utm_medium=readme): Manage contact lists easily with ActiveCampaign.
-
-**🔷** [Aweber Integration (PRO)](https://wpmet.com/doc/aweber-integration/?utm_source=org&utm_medium=readme): Build Aweber forms to stay in touch with your subscribers.
-
-**🔷** [GetResponse Integration (PRO)](https://wpmet.com/doc/getresponse-integration/?utm_source=org&utm_medium=readme): Keep your email marketing list sorted.
-
-**🔷** [MailPoet Integration (PRO)](https://wpmet.com/doc/mailpoet-integration/?utm_source=org&utm_medium=readme): Add form submitters to your MailPoet lists.
-
-**🔷** [Zapier Integration (PRO)](https://wpmet.com/doc/zapier-integration/?utm_source=org&utm_medium=readme): Connect your forms with thousands of apps without coding.
-
-**🔷** [Slack Integration (PRO)](https://wpmet.com/doc/slack-integration/?utm_source=org&utm_medium=readme): Send form data to Slack and get customer information faster.
-
-**🔷** [Google reCAPTCHA](https://wpmet.com/doc/google-sheet-integration/?utm_source=org&utm_medium=readme) Integration: Keep your site safe from spam and abusive traffic.
-
-**🔷** [Map Integration (PRO)](https://wpmet.com/doc/map-integration-with-metform/?utm_source=org&utm_medium=readme): Add a Google Maps API key to capture customer locations.
-
-**🔷** [SureTriggers Integration (PRO)](https://wpmet.com/doc/suretriggers-integration/?utm_source=org&utm_medium=readme): Connect websites, apps, and WordPress plugins on one platform.
-
-**🔷** [MailerLite Integration (PRO)](https://wpmet.com/doc/mailerlite-integration/?utm_source=org&utm_medium=readme): Sync submissions directly into your MailerLite subscriber groups.
-
-**🔷 LeadSquared CRM Integration (Pro):** Send leads straight into LeadSquared.
-
-**🔷Mailster Integration (Pro):** Add submitters to your Mailster lists automatically.
-
-**🔷Google Drive & Dropbox Integration (Pro):** Store uploaded files in Google Drive or Dropbox.
-
-Learn [How to Install and Activate MetForm](https://www.youtube.com/watch?v=Ft1E1_FNtws&list=PL3t2OjZ6gY8NoB_48DwWKUDRtBEuBOxSc&index=13)
+[AWeber](https://wpmet.com/doc/aweber-integration/?utm_source=org&utm_medium=readme), [ActiveCampaign](https://wpmet.com/doc/activecampaign/?utm_source=org&utm_medium=readme), [ConvertKit](https://wpmet.com/doc/convertkit-integration/?utm_source=org&utm_medium=readme), [GetResponse](https://wpmet.com/doc/getresponse-integration/?utm_source=org&utm_medium=readme), [MailerLite](https://wpmet.com/doc/mailerlite-integration/?utm_source=org&utm_medium=readme), [MailPoet](https://wpmet.com/doc/mailpoet-integration/?utm_source=org&utm_medium=readme), Mailster, [Zoho CRM](https://wpmet.com/doc/zoho/?utm_source=org&utm_medium=readme), [FluentCRM](https://wpmet.com/doc/integrate-fluentcrm-with-metform/?utm_source=org&utm_medium=readme), [Help Scout](https://wpmet.com/doc/helpscout-integration/?utm_source=org&utm_medium=readme), LeadSquared, [Twilio](https://wpmet.com/doc/twilio-sms-integration/?utm_source=org&utm_medium=readme), [Slack](https://wpmet.com/doc/slack-integration/?utm_source=org&utm_medium=readme), [Zapier](https://wpmet.com/doc/zapier-integration/?utm_source=org&utm_medium=readme), [SureTriggers](https://wpmet.com/doc/suretriggers-integration/?utm_source=org&utm_medium=readme), Google Sheets, Google Drive, Dropbox, [Google Maps](https://wpmet.com/doc/map-integration-with-metform/?utm_source=org&utm_medium=readme), and [PayPal and Stripe payments](https://wpmet.com/doc/payment/?utm_source=org&utm_medium=readme)
 
 **👉We don’t collect or store any personal data** outside of your WordPress installation. For more visit our [privacy policy page.](https://wpmet.com/privacy-policy/?utm_source=org&utm_medium=readme)
 
@@ -283,6 +216,52 @@ MetForm is a contact form builder by Wpmet, trusted by 3,000,000+ WordPress user
 🌐 Follow us on [Instagram](https://www.instagram.com/wpmetcom?igsh=MXBueWl2aGg1M2dmbQ==)
 🌐 Connect on [LinkedIn](https://www.linkedin.com/company/wpmet/)
 👉 Rate us on [WordPress](https://wordpress.org/support/plugin/metform/reviews/#new-post)
+
+## External Services
+MetForm connects to the external services listed below. Each entry says what is sent and when. Form entries stay in your own WordPress database unless you turn on an integration that sends them elsewhere.
+ 
+**Wpmet API (api.wpmet.com and account.wpmet.com)**, operated by Wpmet, the plugin author. [Terms and Conditions](https://wpmet.com/terms-and-conditions/) · [Privacy Policy](https://wpmet.com/privacy-policy/)
+ 
+* **Email subscription:** when you enter your email during onboarding, or click "Confirm & Apply" on the MetForm welcome notice, your email address and the plugin slug are sent to `https://api.wpmet.com/public/plugin-subscribe`. If you did not enter an email during onboarding, "Confirm & Apply" sends the site's admin email address.
+* **Diagnostic data:** only if you enable "Share diagnostic data and plugin usage details" during onboarding. When your onboarding choices are saved, the following is sent to `https://account.wpmet.com/sync/api/diagnostic-data`: site URL, total number of users, installed themes and plugins (name, version and active status), PHP version, database client version, web server name, PHP memory limit and maximum execution time, and site language.
+* **Deactivation feedback:** only when you click "Submit & Deactivate" in the deactivation dialog. The following is sent to `https://api.wpmet.com/public/plugin-unsubscribe/`: the reason and message you entered, your subscribed email (if any), site URL, MetForm version, license type (free/pro), days since install, multisite status, and WordPress, PHP and Elementor versions. "Skip & Deactivate" sends nothing.
+* **Template library:** when you open the form template library or import a template, a request is sent to `https://api.wpmet.com/metform/wp-json/mf-layout/v1/layout-manager-api` with the plugin package type (free/pro) and, for an import, the template ID. If MetForm Pro is activated with a license, requests from your site also include the license key and site URL. Your browser requests the template list directly, so your IP address is visible to Wpmet.
+* **Dashboard news, stories and offers:** only if you enable "Share diagnostic data and plugin usage details" during onboarding (or the matching option on the MetForm "Get Help" page). MetForm then downloads static JSON files from `https://api.wpmet.com/public/jhanda/` and `https://api.wpmet.com/public/stories/`. No site data is sent with these requests, and the content is filtered on your site.
+* **HubSpot connection:** when you click "Click Here To Connect Your HubSpot Account", your browser is sent to `https://api.wpmet.com/public/hubspot-auth` with the address of your MetForm settings page and a security token, so that HubSpot can return you to your site. After that, your HubSpot refresh token is sent to `https://api.wpmet.com/public/hubspot-auth/refresh-token.php` when you load your HubSpot forms or fields in the form settings and the access token has expired.
+* **AWeber connection:** only with MetForm Pro. When you click the AWeber connect button, your browser is sent to `https://api.wpmet.com/public/aweber-auth/auth.php` with the address of your MetForm settings page and a security token, so that AWeber can return you to your site.
+ 
+**HubSpot**, operated by HubSpot, Inc. [Terms of Service](https://legal.hubspot.com/terms-of-service) · [Privacy Policy](https://legal.hubspot.com/privacy-policy)
+ 
+* Only when you connect your HubSpot account and enable HubSpot for a form. Your access token is used to fetch your HubSpot forms and fields from `https://api.hubapi.com/`. When a visitor submits the form, their email, first name, last name and phone number are sent to `https://api.hubapi.com/` to create a contact. If you enabled HubSpot Forms, the fields you mapped are also sent to `https://api.hsforms.com/`.
+ 
+**Google reCAPTCHA**, operated by Google. [Terms of Service](https://policies.google.com/terms) · [Privacy Policy](https://policies.google.com/privacy)
+ 
+* Only when you add the reCAPTCHA field to a form. On pages that show the form, the reCAPTCHA script is loaded from `https://www.google.com/recaptcha/` or `https://google.com/recaptcha/`, which shares the visitor's IP address and browser information with Google. When the form is submitted, the reCAPTCHA response and your secret key are sent to `https://www.google.com/recaptcha/api/siteverify`. With reCAPTCHA v2, the visitor's IP address is sent as well.
+ 
+**Google Maps**, operated by Google. [Terms of Service](https://cloud.google.com/maps-platform/terms) · [Privacy Policy](https://policies.google.com/privacy)
+ 
+* Only when you save a Google Maps API key and use the Map Location field, which requires MetForm Pro. The map script is loaded from `https://maps.googleapis.com/` with your API key, which shares the visitor's IP address and the locations they search for with Google.
+ 
+**Google Fonts**, operated by Google. [Terms of Service](https://policies.google.com/terms) · [Privacy Policy](https://policies.google.com/privacy)
+ 
+* MetForm's admin styles load the Roboto font from `https://fonts.googleapis.com/`, which shares the IP address of the logged-in user with Google. This happens on wp-admin pages only, not on the front end of your site.
+* When you install a Google Font from the form builder's typography settings, your site downloads the font files from Google once and stores them in `wp-content/fonts`. Visitors are always served this local copy, so the front end of your site never contacts Google Fonts.
+ 
+**Help Scout**, operated by Help Scout. [Terms of Service](https://www.helpscout.com/company/legal/terms-of-service/) · [Privacy Policy](https://www.helpscout.com/company/legal/privacy/)
+ 
+* Only when you connect Help Scout in the MetForm settings, which requires MetForm Pro. Your Help Scout App ID and App Secret are sent to `https://api.helpscout.net/` to get an access token and fetch your mailboxes.
+ 
+**YouTube**, operated by Google. [Terms of Service](https://www.youtube.com/t/terms) · [Privacy Policy](https://policies.google.com/privacy)
+ 
+* Tutorial videos are embedded from `https://www.youtube.com/`. The onboarding video loads only when you click play. The overview video on the MetForm "Get Help" page loads when you open that page.
+ 
+**WordPress.org**, operated by the WordPress.org project. [Privacy Policy](https://wordpress.org/about/privacy/)
+ 
+* Some plugin icons in the MetForm admin area are loaded from `https://ps.w.org/`, which shares the IP address of the logged-in user with WordPress.org. No site data is sent.
+ 
+**Remote CSV files**, at a URL you choose
+ 
+* Only when you set a Select field to load its options from a CSV file URL. Your site downloads that file from the URL you entered. No form or site data is sent.
 
 ### 💥 OUR OTHER PLUGINS
 
@@ -312,6 +291,28 @@ If you like MetForm, check out our other products:
 **Check out** [Tutorials, Tips & Tricks](https://wpmet.com/blog)! 👌
 
 == Changelog ==
+
+= Version: 4.4.0 // 2026-12-20 =
+- Added: Optional setting to delete all forms, entries and uploads when the plugin is uninstalled.
+- Added: Admin notice when MetForm Pro is outdated and needs an update.
+- Changed: Conditional logic is now provided by MetForm Pro.
+- Changed: The Analytics page shows a MetForm Pro upgrade card instead of a sample dashboard.
+- Changed: MetForm Builder is now the default builder when creating a new form and is listed before Elementor.
+- Improved: Simple Captcha now works with page caching (no PHP sessions).
+- Improved: The captcha refresh button now works in Form Builder forms.
+- Improved: HubSpot is now the default tab in Settings > CRM & Marketing.
+- Improved: Replaced the bundled Bootstrap 3.3.7 script with a lightweight modal and tab script.
+- Improved: The "Go Pro" notice now appears only on the Form widget.
+- Tweak: The MetForm admin menu now requires the manage_options capability.
+- Tweak: Requires WordPress 6.6 and PHP 7.4 or newer.
+- Fixed: The success message now appears when "Hide form after submission" is on.
+- Fixed: Admin notices from WordPress and other plugins were hidden on MetForm screens.
+- Fixed: MetForm forms no longer appear in the llms.txt file generated by Rank Math.
+- Removed: Unused jsPDF library.
+- Security: REST API endpoints now require administrator access unless visitors use them.
+- Security: Settings are sanitized per field, and saving them requires administrator access.
+- Security: OAuth callbacks and redirects are now handled on the server.
+- Security: Added direct-access protection to the remaining PHP files.
 
 = Version: 4.3.9 // 2026-12-09 =
 - Fixed: An issue with form duplication initialization.

@@ -5,55 +5,24 @@ namespace MetForm\Core\Admin\Views;
 use MetForm\Core\Admin\Base;
 use MetForm\Plugin;
 use MetForm\Utils\Util;
-use MetForm_Pro\Base\Package;
-use MetForm_Pro\Core\Integrations\Payment\Paypal;
-use MetForm_Pro\Core\Integrations\Payment\Stripe;
-use MetForm_Pro\Core\Integrations\Google_Sheet\WF_Google_Sheet;
-use MetForm_Pro\Core\Integrations\Google_Sheet\Google_Access_Token;
-use MetForm_Pro\Core\Integrations\Dropbox\Dropbox_Access_Token;
 defined('ABSPATH') || exit;
 
 $settings = Base::instance()->get_settings_option();
 $admin_images_url = Plugin::instance()->plugin_url() . 'build/assets/images/admin/';
 
-$is_metform_pro_active = class_exists(Package::class);
-$is_analytics_enabled = !empty($settings['mf_enable_form_analytics']);
 
-// Hide the Form Analytics settings when the user is on a Pro tier that should
-// have analytics (mid/top) but the Pro analytics implementation
-// (MetForm_Pro\Core\Analytics\Base) is missing (e.g. an older Pro build).
-$hide_analytics_settings = $is_metform_pro_active
-	&& (Util::is_mid_tier() || Util::is_top_tier())
-	&& ! class_exists('\MetForm_Pro\Core\Analytics\Base');
+/**
+ * Filters whether the Form Analytics settings tab is hidden.
+ *
+ * @param bool $hide Default false.
+ */
+$hide_analytics_settings = (bool) apply_filters('metform/settings/analytics/hide', false);
 
 include __DIR__ . "/icons.php";
 include __DIR__ . "/integrations.php";
+include __DIR__ . "/settings-helpers.php";
 
 
-
-if (!function_exists('mf_dummy_simple_input')) {
-	/**
-	 * Renders a simple input field with a label, placeholder and description
-	 *
-	 * @param string $label The label for the input field
-	 * @param string $placeholder The placeholder text for the input field
-	 * @param string $description The description for the input field
-	 */
-	function mf_dummy_simple_input($label = 'Label', $placeholder = 'Placeholder', $description = 'Description')
-	{
-?>
-		<div class="mf-setting-input-group">
-			<label class="mf-setting-label mf-setting-input-heading"><?php echo esc_html($label); ?></label>
-			<div class="mf-setting-disabled-input-wrapper">
-				<input disabled type="text" class="mf-setting-input attr-form-control mf-setting-disabled-input" placeholder="<?php echo esc_attr($placeholder); ?>">
-			</div>
-			<p class="description">
-				<?php echo esc_html($description); ?>
-			</p>
-		</div>
-	<?php
-	}
-}
 
 function mf_pro_freemium_badge($isPro = false)
 {
@@ -64,32 +33,23 @@ function mf_pro_freemium_badge($isPro = false)
 	}
 }
 
+/*
+ * Back-compat (deprecated): short-prefixed names kept as thin wrappers for one
+ * release so older MetForm Pro / third-party callers keep working.
+ */
+if (!function_exists('mf_dummy_simple_input')) {
+	/** @deprecated Use metform_dummy_settings_simple_input(). */
+	function mf_dummy_simple_input($label = 'Label', $placeholder = 'Placeholder', $description = 'Description')
+	{
+		metform_dummy_settings_simple_input($label, $placeholder, $description);
+	}
+}
+
 if (!function_exists('mf_dummy_checkbox_input')) {
-	/**
-	 * Renders a simple checkbox input field with a label and description
-	 *
-	 * @param string $label The label for the checkbox field
-	 * @param string $description The description for the checkbox field
-	 */
+	/** @deprecated Use metform_dummy_settings_checkbox_input(). */
 	function mf_dummy_checkbox_input($label = 'Label', $description = 'Description')
 	{
-	?>
-		<div class="attr-row" style="margin: 0 -10px;">
-			<div class="attr-col-lg-12">
-				<div class="mf-setting-input-group">
-					<label class="mf-setting-label mf-setting-switch mf-setting-input-heading">
-						<div class="mf-setting-disabled-input-wrapper">
-							<input disabled type="checkbox" class="attr-form-control" />
-							<span><?php echo esc_html($label); ?></span>
-						</div>
-					</label>
-				</div>
-			</div>
-		</div>
-		<p class="description ts-tf">
-			<?php echo esc_html($description); ?>
-		</p>
-<?php
+		metform_dummy_settings_checkbox_input($label, $description);
 	}
 }
 ?>
@@ -584,77 +544,37 @@ if (!function_exists('mf_dummy_checkbox_input')) {
 											</div>
 										</div>
 									</div>
-									<?php if (class_exists(Package::class) && class_exists('\MetForm_Pro\Core\Integrations\Dropbox\Dropbox_Access_Token')  && (Util::is_mid_tier() || Util::is_top_tier())) : ?>
-										<div class="mf-dropbox-tab list-item">
-											<div class="tab-header">
-												<h4 class="list-item-header"><?php esc_attr_e('Dropbox Settings', 'metform') ?></h4>
-											</div>
-
-											<div class="attr-row">
-												<div class="attr-col-lg-12" style="padding: 0px;">
-													<div class="mf-dropbox-settings-wrapper">
-														<div class="attr-row">
-															<div class="attr-col-lg-6">
-																<div class="mf-setting-input-group">
-																	<label class="mf-setting-label"><?php esc_html_e('App ID:', 'metform'); ?>
-																	</label>
-																	<input type="text" name="mf_dropbox_app_id" value="<?php echo esc_attr((isset($settings['mf_dropbox_app_id'])) ? $settings['mf_dropbox_app_id'] : ''); ?>" class="mf-setting-input attr-form-control mf-dropbox-app-id" placeholder="<?php esc_html_e('Insert App ID', 'metform'); ?>">
-																	<p class="description">
-																		<?php esc_html_e('Create App ID from Dropbox developers panel. ', 'metform'); ?><a target="__blank" class="mf-setting-btn-link" href="<?php echo esc_url('https://www.dropbox.com/developers'); ?>"><?php esc_html_e('Create from here', 'metform'); ?></a>
-																	</p>
-																</div>
-															</div>
-															<div class="attr-col-lg-6">
-																<div class="mf-setting-input-group">
-																	<label class="mf-setting-label"><?php esc_html_e('App Secret:', 'metform'); ?>
-																	</label>
-																	<input type="text" name="mf_dropbox_app_secret" value="<?php echo esc_attr((isset($settings['mf_dropbox_app_secret'])) ? $settings['mf_dropbox_app_secret'] : ''); ?>" class="mf-setting-input attr-form-control mf-dropbox-secret-key" placeholder="<?php esc_html_e('Insert app secret', 'metform'); ?>">
-																	<p class="description">
-																		<?php esc_html_e('Create Dropbox App secret from Dropbox developers panel. ', 'metform'); ?><a target="__blank" class="mf-setting-btn-link" href="<?php echo esc_url('https://www.dropbox.com/developers'); ?>"><?php esc_html_e('Create from here', 'metform'); ?></a>
-																	</p>
-																</div>
-															</div>
+									<div class="other-tab list-item">
+										<div class="tab-header">
+											<h4 class="list-item-header"><?php esc_html_e('Uninstall', 'metform') ?></h4>
+										</div>
+										<div class="tab-pane">
+											<div class="info-list">
+												<div class="attr-row">
+													<div class="attr-col-lg-12" style="padding: 0px;">
+														<div class="mf-setting-input-group">
+															<label class="mf-setting-label mf-setting-switch">
+																<input type="checkbox" name="mf_delete_data_on_uninstall" value="1" class="attr-form-control" <?php echo esc_attr((isset($settings['mf_delete_data_on_uninstall'])) ? 'Checked' : ''); ?> />
+																<span><?php esc_html_e('Delete All Forms, Entries and Uploads When MetForm Is Uninstalled', 'metform'); ?></span>
+															</label>
 														</div>
 													</div>
 												</div>
+												<p class="description">
+													<?php echo wp_kses_post(__('MetForm settings are always removed on uninstall. If <strong>enabled</strong>, all forms, entries and uploaded files are permanently deleted too. This cannot be undone.', 'metform')); ?>
+												</p>
 											</div>
-											<?php 
-											$dropbox = new Dropbox_Access_Token();
-											$dropbox_connected = get_option('mf_dropbox_access_token');
-											
-											if ($dropbox_connected) : ?>
-												<div style="display: flex; align-items: center; gap: 10px; margin-top: 20px;">
-													<a href="<?php echo esc_url(add_query_arg('mf_dropbox_disconnect', '1', admin_url('admin.php?page=metform-menu-settings'))); ?>" class="mf-admin-setting mf-admin-setting-dropbox" onclick="return confirm('<?php esc_attr_e('Are you sure you want to disconnect Dropbox?', 'metform'); ?>');">
-														<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M8.33333 1.06335C8.02867 1.02161 7.717 1 7.4 1C3.86538 1 1 3.68629 1 7C1 10.3137 3.86538 13 7.4 13C7.717 13 8.02867 12.9784 8.33333 12.9367" stroke="rgba(13, 20, 39, 1)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path><path d="M11.3335 5.33333L13.0002 6.99999L11.3335 8.66666M6.3335 6.99999H12.5943" stroke="rgba(13, 20, 39, 1)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg> <?php esc_html_e('Disconnect Dropbox', 'metform'); ?>
-													</a>
-												</div>
-											<?php else : ?>
-												<ol class="xs_social_ol">
-													<li><span class="pointer">1</span><?php echo esc_html__('Check how to create App/Project On Dropbox developer account', 'metform') ?> - <a class="mf-setting-btn-link" href="https://wpmet.com/doc/dropbox-file-upload/" target="_blank">Documentation</a></li>
-													<li><span class="pointer">2</span><?php echo esc_html__('Must add the following URL to the "Valid OAuth redirect URIs" field:', 'metform') ?> <strong style="font-weight:500;"><?php echo esc_url(admin_url('admin.php?page=metform-menu-settings')) ?></strong></li>
-													<li><span class="pointer">3</span><?php echo esc_html__('After getting the App ID & App Secret, put those information', 'metform') ?></li>
-													<li><span class="pointer">4</span><?php echo esc_html__('Click on "Save Changes"', 'metform') ?></li>
-													<li><span class="pointer">5</span><?php echo esc_html__('Click on "Connect Your Dropbox Account"', 'metform') ?></li>
-												</ol>
-												<a class="mf-admin-setting mf-admin-setting-dropbox" href="<?php echo esc_url($dropbox->get_code()); ?>">
-													<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 14 14" fill="none">
-													<path d="M7.08663 6.21467L7.21077 6.09053C8.39799 4.90326 10.3229 4.90326 11.5101 6.09053C12.6974 7.27775 12.6974 9.20267 11.5101 10.3899L9.79041 12.1096C8.60319 13.2969 6.67827 13.2969 5.49102 12.1096C4.30378 10.9224 4.30378 8.99747 5.49102 7.81025L5.76963 7.53167" stroke="rgba(13, 20, 39, 1)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
-													<path d="M11.8312 6.46841L12.1097 6.18983C13.297 5.00257 13.297 3.07768 12.1097 1.89043C10.9225 0.70319 8.99759 0.70319 7.81037 1.89043L6.09065 3.61019C4.90338 4.79743 4.90338 6.72233 6.09065 7.90955C7.27787 9.09683 9.20279 9.09683 10.39 7.90955L10.5141 7.78541" stroke="rgba(13, 20, 39, 1)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
-													<path d="M1.00049 4.60008L2.80049 5.20008M1.60049 7.90008L2.80049 7.00008M2.50049 2.20007L3.40049 3.40007" stroke="rgba(13, 20, 39, 1)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
-												</svg>
-													<?php esc_attr_e('Connect Your Dropbox Account', 'metform'); ?>
-												</a>
-											<?php endif; ?>
 										</div>
-									<?php else :
+									</div>
+<?php if ( has_action( 'metform/settings/slot/dropbox' ) ) :
+	/** MetForm Pro renders the real settings for this section. @param array $settings */
+	do_action( 'metform/settings/slot/dropbox', $settings );
+else :
+
 
 										$dropbox_alert_heading = esc_html__('Dropbox is a premium feature—Get MetForm Pro to use it!', 'metform');
 										$dropbox_alert_description = esc_html__('Get full access to premium features by upgrading today.', 'metform');
 
-										if (class_exists(Package::class) && (!Util::is_mid_tier() || !Util::is_top_tier())){
-											$dropbox_alert_heading = esc_html__('Dropbox Is Exclusive To Mid Tiers!', 'metform');
-											$dropbox_alert_description = esc_html__('Get access by upgrading to MetForm Professional Plan.', 'metform');
-										}
 									?>
 									<div class="mf-pro-missing-wrapper" id="mf-dropbox-tab">
 										<div class="mf-pro-missing">
@@ -677,12 +597,12 @@ if (!function_exists('mf_dummy_checkbox_input')) {
 												<div class="attr-row">
 													<div class="attr-col-lg-6">
 														<?php
-														mf_dummy_simple_input(esc_html__('API:', 'metform'), esc_html__('Insert Dropbox API key', 'metform'), esc_html__('Create Dropbox APP ID from Dropbox developers panel', 'metform'));
+														metform_dummy_settings_simple_input(esc_html__('API:', 'metform'), esc_html__('Insert Dropbox API key', 'metform'), esc_html__('Create Dropbox APP ID from Dropbox developers panel', 'metform'));
 														?>
 													</div>
 													<div class="attr-col-lg-6">
 														<?php
-														mf_dummy_simple_input(esc_html__('API:', 'metform'), esc_html__('Insert Dropbox API key', 'metform'), esc_html__('Create Dropbox APP Secrate from Dropbox developers panel', 'metform'));
+														metform_dummy_settings_simple_input(esc_html__('API:', 'metform'), esc_html__('Insert Dropbox API key', 'metform'), esc_html__('Create Dropbox APP Secrate from Dropbox developers panel', 'metform'));
 														?>
 													</div>
 												</div>
@@ -701,31 +621,17 @@ if (!function_exists('mf_dummy_checkbox_input')) {
 											</div>
 										</div>
 									</div>
-									<?php endif;?>
+<?php endif; ?>
 
-									<?php if (class_exists(Package::class) && (Util::is_old_pro_user() || Util::is_mid_tier() || Util::is_top_tier() || Util::is_using_settings_option('mf_google_map_api_key'))) : ?>
-										<div class="map-tab list-item">
-											<div class="tab-header">
-												<h4 class="list-item-header"><?php esc_html_e('Map', 'metform') ?></h4>
-											</div>
-											<div class="mf-setting-input-group">
-												<label class="mf-setting-label"><?php esc_html_e('API:', 'metform'); ?>
-												</label>
-												<input type="text" name="mf_google_map_api_key" value="<?php echo esc_attr((isset($settings['mf_google_map_api_key'])) ? $settings['mf_google_map_api_key'] : ''); ?>" class="mf-setting-input attr-form-control mf-google-map-api-key" placeholder="<?php esc_html_e('Insert map API key', 'metform'); ?>">
-												<p class="description">
-													<?php esc_html_e('Create Google map API key from Google developer console. ', 'metform'); ?><a target="__blank" class="mf-setting-btn-link" href="<?php echo esc_url('https://console.cloud.google.com/google/maps-apis/'); ?>"><?php esc_html_e('Create from here', 'metform'); ?></a>
-												</p>
-											</div>
-										</div>
-									<?php else :
+<?php if ( has_action( 'metform/settings/slot/maps' ) ) :
+	/** MetForm Pro renders the real settings for this section. @param array $settings */
+	do_action( 'metform/settings/slot/maps', $settings );
+else :
+
 
 										$map_alert_heading = esc_html__('Map is a premium feature—Get MetForm Pro to use it!', 'metform');
 										$map_alert_description = esc_html__('Get full access to premium features by upgrading today.', 'metform');
 
-										if (class_exists(Package::class) && (!Util::is_old_pro_user() && !Util::is_mid_tier() && !Util::is_top_tier())){
-											$map_alert_heading = esc_html__('Maps Are Exclusive To Higher Tiers!', 'metform');
-											$map_alert_description = esc_html__('Get access by upgrading to MetForm Professional Plan.', 'metform');
-										}
 									?>
 										<div class="mf-pro-missing-wrapper" id="mf-map-tab">
 											<div class="mf-pro-missing">
@@ -748,55 +654,19 @@ if (!function_exists('mf_dummy_checkbox_input')) {
 													<div class="attr-row">
 														<div class="attr-col-lg-12">
 															<?php
-															mf_dummy_simple_input(__('API:', 'metform'), __('Insert map API key', 'metform'), __('Create Google map API key from google developer console', 'metform'));
+															metform_dummy_settings_simple_input(__('API:', 'metform'), __('Insert map API key', 'metform'), __('Create Google map API key from google developer console', 'metform'));
 															?>
 														</div>
 													</div>
 												</div>
 											</div>
 										</div>
-									<?php endif; ?>
-									<?php if (class_exists(Package::class)) : ?>
-										<div class="other-tab list-item">
-											<div class="tab-header">
-												<h4 class="list-item-header"><?php esc_html_e('Smart Form Settings', 'metform') ?></h4>
-											</div>
-											<div class="tab-pane" id="mf-other-tab">
-												<div class="info-list">
-													<div class="attr-row">
-														<div class="attr-col-lg-12" style="padding: 0px;">
-															<div class="mf-setting-input-group">
-																<label class="mf-setting-label mf-setting-switch">
-																	<input type="checkbox" name="mf_save_progress" value="1" class="attr-form-control" <?php echo esc_attr((isset($settings['mf_save_progress'])) ? 'Checked' : ''); ?> />
-																	<span><?php esc_html_e('Save Form Progress ?', 'metform'); ?></span>
-																</label>
-															</div>
-														</div>
-													</div>
-													<p class="description">
-														<?php esc_html_e('Turn this feature on if you want partial submissions to be saved for a form so that the user can complete the form submission later. ', 'metform'); ?>
-														<span class="description-highlight"><?php esc_html_e('Please note ', 'metform') ?></span> <br> <?php esc_html_e('that the submissions will be saved for 2 hours, after which the form submissions will be reset. ', 'metform'); ?>
-													</p>
-												</div>
-												<div class="info-list">
-													<div class="attr-row">
-														<div class="attr-col-lg-12" style="padding: 0px;">
-															<div class="mf-setting-input-group">
-																<label class="mf-setting-label mf-setting-switch">
-																	<input type="checkbox" name="mf_field_name_show" value="1" class="attr-form-control" <?php echo esc_attr((isset($settings['mf_field_name_show'])) ? 'Checked' : ''); ?> />
-																	<span><?php esc_html_e('Display Input Field Name Alongside Value ', 'metform'); ?></span>
-
-																</label>
-															</div>
-														</div>
-													</div>
-													<p class="description">
-														<?php esc_html_e('Turn this feature on if you want the input field title to be shown along with the value. By default, only the value is displayed. This feature works for', 'metform'); ?> <br> <?php esc_html_e('widgets like radio buttons, multi-select, select, image select, toggle select, checkboxes, and simple repeater.', 'metform'); ?>
-													</p>
-												</div>
-											</div>
-										</div>
-									<?php else : ?>
+<?php endif; ?>
+<?php if ( has_action( 'metform/settings/slot/smart_form' ) ) :
+	/** MetForm Pro renders the real settings for this section. @param array $settings */
+	do_action( 'metform/settings/slot/smart_form', $settings );
+else :
+?>
 										<div class="mf-pro-missing-wrapper">
 											<div class="mf-pro-missing">
 												<div class="list-item">
@@ -819,7 +689,7 @@ if (!function_exists('mf_dummy_checkbox_input')) {
 
 													<div class="info-list">
 														<?php
-															mf_dummy_checkbox_input(
+															metform_dummy_settings_checkbox_input(
 																__('Save Form Progress ?', 'metform'),
 																__('Turn this feature on if you want partial submissions to be saved for a form so that the user can complete the form submission later. Please note that the submissions will be saved for 2 hours, after which the form submissions will be reset.', 'metform')
 															);
@@ -828,7 +698,7 @@ if (!function_exists('mf_dummy_checkbox_input')) {
 
 													<div class="info-list">
 														<?php
-															mf_dummy_checkbox_input(
+															metform_dummy_settings_checkbox_input(
 																__('Display Input Field Name Alongside Value', 'metform'),
 																__('Turn this feature on if you want the input field title to be shown along with the value. By default, only the value is displayed. This feature works for widgets like radio buttons, multi-select, select, image select, toggle select, checkboxes, and simple repeater.', 'metform')
 															);
@@ -837,7 +707,7 @@ if (!function_exists('mf_dummy_checkbox_input')) {
 												</div>
 											</div>
 										</div>
-									<?php endif; ?>
+<?php endif; ?>
 
 									<div class="mf-setting-header">
 										<button type="submit" name="submit" id="mf-general-submit" class="mf-settings-form-submit-btn mf-admin-setting-btn active">
@@ -874,47 +744,14 @@ if (!function_exists('mf_dummy_checkbox_input')) {
 
 										<div class="attr-form-group-wrap">
 											<div class="attr-tab-content" id="nav-tabContent">
-												<?php if (class_exists(Paypal::class) && (Util::is_old_pro_user() || Util::is_mid_tier() || Util::is_top_tier() || Util::is_using_settings_option('mf_paypal_email'))) : ?>
-													<div class="attr-tab-pane attr-fade attr-active attr-in" id="mf-paypal-tab" role="tabpanel" aria-labelledby="mf-paypal-tab-label">
-														<div class="attr-row" style="margin: 0 -10px;">
-															<div class="attr-col-lg-12">
-																<div class="mf-setting-input-group">
-																	<label class="mf-setting-label mf-setting-input-heading"><?php esc_html_e('Paypal email:', 'metform'); ?></label>
-																	<input type="email" name="mf_paypal_email" value="<?php echo esc_attr((isset($settings['mf_paypal_email'])) ? $settings['mf_paypal_email'] : ''); ?>" class="mf-setting-input mf-paypal-email attr-form-control" placeholder="<?php esc_html_e('Paypal email', 'metform'); ?>">
-																	<p class="description">
-																		<?php esc_html_e('Enter here your paypal email. ', 'metform'); ?><a class="mf-setting-btn-link" target="__blank" href="<?php echo esc_url('https://www.paypal.com/'); ?>"><?php esc_html_e('Create from here', 'metform'); ?></a>
-																	</p>
-																</div>
+<?php if ( has_action( 'metform/settings/slot/paypal' ) ) :
+	/** MetForm Pro renders the real settings for this section. @param array $settings */
+	do_action( 'metform/settings/slot/paypal', $settings );
+else :
 
-																<div class="mf-setting-input-group">
-																	<label class="mf-setting-label mf-setting-input-heading"><?php esc_html_e('Paypal token:', 'metform'); ?></label>
-																	<input type="text" name="mf_paypal_token" value="<?php echo esc_attr((isset($settings['mf_paypal_token'])) ? $settings['mf_paypal_token'] : ''); ?>" class="mf-setting-input mf-paypal-token attr-form-control" placeholder="<?php esc_html_e('Paypal token', 'metform'); ?>">
-																	<p class="description">
-																		<?php esc_html_e('Enter here your paypal token. This is optional. ', 'metform'); ?><a class="mf-setting-btn-link" target="__blank" href="<?php echo esc_url('https://www.paypal.com/'); ?>"><?php esc_html_e('Create from here', 'metform'); ?></a>
-																	</p>
-																</div>
 
-																<div class="mf-setting-input-group">
-																	<label class="mf-setting-label mf-setting-input-heading"><?php esc_html_e('Enable sandbox mode:', 'metform'); ?>
-																		<input type="checkbox" value="1" name="mf_paypal_sandbox" <?php echo esc_attr((isset($settings['mf_paypal_sandbox'])) ? 'Checked' : ''); ?> class="mf-admin-control-input input-paypal_sandbox">
-																	</label>
-																	<p class="description">
-																		<?php esc_html_e('Enable this for testing payment method. ', 'metform'); ?>
-																	</p>
-																</div>
-															</div>
-														</div>
-													</div>
-												<?php else :
-
-													if (class_exists(Package::class) && (!Util::is_mid_tier() && !Util::is_top_tier())) {
-														$map_alert_heading = esc_html__('PayPal Payment is Exclusive To Higher Tiers!', 'metform');
-														$map_alert_description = esc_html__('Get access by upgrading to MetForm Professional Plan.', 'metform');
-													}
-													else {
 														$map_alert_heading = esc_html__('You are currently using MetForm free version.', 'metform');
 														$map_alert_description = esc_html__('Get premium access to use PayPal payment in forms.', 'metform');
-													}
 												?>
 													<div class="mf-pro-missing-wrapper attr-tab-pane attr-fade attr-active attr-in" id="mf-paypal-tab" role="tabpanel" aria-labelledby="mf-paypal-tab-label">
 														<div class="mf-pro-missing">
@@ -933,99 +770,24 @@ if (!function_exists('mf_dummy_checkbox_input')) {
 															<div class="attr-row" style="margin: 0 -10px;">
 																<div class="attr-col-lg-12">
 																	<?php
-																	mf_dummy_simple_input(__('Paypal email:', 'metform'), __('Paypal email', 'metform'), __('Enter here your paypal email.', 'metform'));
-																	mf_dummy_simple_input(__('Paypal token:', 'metform'), __('Paypal token', 'metform'), __('Enter here your paypal token. This is optional.', 'metform'));
-																	mf_dummy_checkbox_input(__('Enable sandbox mode:', 'metform'), __('Enable this for testing payment method.', 'metform'));
+																	metform_dummy_settings_simple_input(__('Paypal email:', 'metform'), __('Paypal email', 'metform'), __('Enter here your paypal email.', 'metform'));
+																	metform_dummy_settings_simple_input(__('Paypal token:', 'metform'), __('Paypal token', 'metform'), __('Enter here your paypal token. This is optional.', 'metform'));
+																	metform_dummy_settings_checkbox_input(__('Enable sandbox mode:', 'metform'), __('Enable this for testing payment method.', 'metform'));
 																	?>
 																</div>
 															</div>
 														</div>
 													</div>
-												<?php endif; ?>
+<?php endif; ?>
 
-												<?php if (class_exists(Stripe::class) && (Util::is_old_pro_user() || Util::is_mid_tier() || Util::is_top_tier() || Util::is_using_settings_option('mf_stripe_live_publishiable_key') || Util::is_using_settings_option('mf_stripe_test_secret_key') || Util::is_using_feature('mf_stripe'))) : ?>
-													<div class="attr-tab-pane attr-fade" id="attr-stripe-tab" role="tabpanel" aria-labelledby="mf-stripe-tab-label">
-														<div class="attr-row" style="margin: 0 -10px;">
-															<div class="attr-col-lg-12">
-																<div class="mf-setting-input-group">
-																	<label for="attr-input-label" class="mf-setting-label attr-input-label mf-setting-input-heading"><?php esc_html_e('Image url:', 'metform'); ?></label>
-																	<input type="text" name="mf_stripe_image_url" value="<?php echo esc_attr((isset($settings['mf_stripe_image_url'])) ? $settings['mf_stripe_image_url'] : ''); ?>" class="mf-setting-input mf-stripe-image-url attr-form-control" placeholder="<?php esc_html_e('Stripe image url', 'metform'); ?>">
-																	<p class="description">
-																		<?php esc_html_e('Enter here your stripe image url. This image will show on stripe payment pop up modal. ', 'metform'); ?>
-																	</p>
-																</div>
+<?php if ( has_action( 'metform/settings/slot/stripe' ) ) :
+	/** MetForm Pro renders the real settings for this section. @param array $settings */
+	do_action( 'metform/settings/slot/stripe', $settings );
+else :
 
-																<div class="mf-setting-input-group">
-																	<label for="attr-input-label" class="mf-setting-label attr-input-label mf-setting-input-heading"><?php esc_html_e('Live publishiable key:', 'metform'); ?></label>
-																	<input type="text" name="mf_stripe_live_publishiable_key" value="<?php echo esc_attr((isset($settings['mf_stripe_live_publishiable_key'])) ? $settings['mf_stripe_live_publishiable_key'] : ''); ?>" class="mf-setting-input mf-stripe-live-publishiable-key attr-form-control" placeholder="<?php esc_html_e('Stripe live publishiable key', 'metform'); ?>">
-																	<p class="description">
-																		<?php esc_html_e('Enter here your stripe live publishiable key. ', 'metform'); ?><a class="mf-setting-btn-link" target="__blank" href="<?php echo esc_url('https://stripe.com/'); ?>"><?php esc_html_e('Create from here', 'metform'); ?></a>
-																	</p>
-																</div>
-
-																<div class="mf-setting-input-group">
-																	<label for="attr-input-label" class="mf-setting-label attr-input-label mf-setting-input-heading"><?php esc_html_e('Live secret key:', 'metform'); ?></label>
-																	<input type="text" name="mf_stripe_live_secret_key" value="<?php echo esc_attr((isset($settings['mf_stripe_live_secret_key'])) ? $settings['mf_stripe_live_secret_key'] : ''); ?>" class="mf-setting-input mf-stripe-live-secret-key attr-form-control" placeholder="<?php esc_html_e('Stripe live secret key', 'metform'); ?>">
-																	<p class="description">
-																		<?php esc_html_e('Enter here your stripe live secret key. ', 'metform'); ?><a target="__blank" class="mf-setting-btn-link" href="<?php echo esc_url('https://stripe.com/'); ?>"><?php esc_html_e('Create from here', 'metform'); ?></a>
-																	</p>
-																</div>
-
-																<div class="mf-setting-input-group">
-																	<label class="mf-setting-label mf-setting-input-heading"><?php esc_html_e('Live webhook signing secret (Optional):', 'metform'); ?></label>
-																	<input type="password" name="mf_stripe_live_webhook_secret" value="<?php echo esc_attr(isset($settings['mf_stripe_live_webhook_secret']) ? $settings['mf_stripe_live_webhook_secret'] : ''); ?>" class="mf-setting-input attr-form-control" autocomplete="new-password">
-																	<p class="description">
-																		<?php esc_html_e('Optional. Existing Stripe payments work without this value. Add the live signing secret only to enable verified asynchronous webhook updates.', 'metform'); ?>
-																	</p>
-																</div>
-
-																<div class="mf-setting-input-group">
-																	<label class="mf-setting-label attr-input-label mf-setting-input-heading">
-																		<?php esc_html_e('Enable sandbox mode:', 'metform'); ?>
-																		<input type="checkbox" value="1" name="mf_stripe_sandbox" <?php echo esc_attr((isset($settings['mf_stripe_sandbox'])) ? 'Checked' : ''); ?> class="mf-admin-control-input input-stripe_sandbox">
-																	</label>
-																	<p class="description">
-																		<?php esc_html_e('Enable this for testing your payment system. ', 'metform'); ?>
-																	</p>
-																</div>
-
-																<div class="mf-form-modalinput-stripe_sandbox_keys">
-																	<div class="mf-setting-input-group">
-																		<label for="attr-input-label" class="mf-setting-label attr-input-label mf-setting-input-heading"><?php esc_html_e('Test publishiable key:', 'metform'); ?></label>
-																		<input type="text" name="mf_stripe_test_publishiable_key" value="<?php echo esc_attr((isset($settings['mf_stripe_test_publishiable_key'])) ? $settings['mf_stripe_test_publishiable_key'] : ''); ?>" class="mf-setting-input mf-stripe-test-publishiable-key attr-form-control" placeholder="<?php esc_html_e('Stripe test publishiable key', 'metform'); ?>">
-																		<p class="description">
-																			<?php esc_html_e('Enter here your test publishiable key. ', 'metform'); ?><a class="mf-setting-btn-link" target="__blank" href="<?php echo esc_url('https://stripe.com/'); ?>"><?php esc_html_e('Create from here', 'metform'); ?></a>
-																		</p>
-																	</div>
-																	<div class="mf-setting-input-group">
-																		<label class="mf-setting-label mf-setting-input-heading"><?php esc_html_e('Test webhook signing secret (Optional):', 'metform'); ?></label>
-																		<input type="password" name="mf_stripe_test_webhook_secret" value="<?php echo esc_attr(isset($settings['mf_stripe_test_webhook_secret']) ? $settings['mf_stripe_test_webhook_secret'] : ''); ?>" class="mf-setting-input attr-form-control" autocomplete="new-password">
-																		<p class="description">
-																			<?php esc_html_e('Optional. Test payments work without this value. Add the test signing secret only to enable verified asynchronous webhook updates in sandbox mode.', 'metform'); ?>
-																		</p>
-																	</div>
-																	<div class="mf-setting-input-group">
-																		<label for="attr-input-label" class="mf-setting-label attr-input-label mf-setting-input-heading"><?php esc_html_e('Test secret key:', 'metform'); ?></label>
-																		<input type="text" name="mf_stripe_test_secret_key" value="<?php echo esc_attr((isset($settings['mf_stripe_test_secret_key'])) ? $settings['mf_stripe_test_secret_key'] : ''); ?>" class="mf-setting-input mf-stripe-test-secret-key attr-form-control" placeholder="<?php esc_html_e('Stripe test secret key', 'metform'); ?>">
-																		<p class="description">
-																			<?php esc_html_e('Enter here your test secret key. ', 'metform'); ?><a target="__blank" class="mf-setting-btn-link" href="<?php echo esc_url('https://stripe.com/'); ?>"><?php esc_html_e('Create from here', 'metform'); ?></a>
-																		</p>
-																	</div>
-																</div>
-
-															</div>
-														</div>
-													</div>
-												<?php else :
 													
-													if (class_exists(Package::class) && (!Util::is_mid_tier() && !Util::is_top_tier() && !Util::is_using_settings_option('mf_stripe_live_publishiable_key') && !Util::is_using_settings_option('mf_stripe_test_secret_key') && !Util::is_using_feature('mf_stripe'))) {
-														$map_alert_heading = esc_html__('Stripe Payment is Exclusive To Higher Tiers!', 'metform');
-														$map_alert_description = esc_html__('Get access by upgrading to MetForm Professional Plan.', 'metform');
-													}
-													else {
 														$map_alert_heading = esc_html__('You are currently using MetForm free version.', 'metform');
 														$map_alert_description = esc_html__('Get premium access to use Stripe payment in forms.', 'metform');
-													}
 												?>
 													<div class="mf-pro-missing-wrapper attr-tab-pane attr-fade" id="attr-stripe-tab" role="tabpanel" aria-labelledby="mf-stripe-tab-label">
 														<div class="mf-pro-alert">
@@ -1044,18 +806,18 @@ if (!function_exists('mf_dummy_checkbox_input')) {
 															<div class="attr-row" style="margin: 0 -10px;">
 																<div class="attr-col-lg-12">
 																	<?php
-																	mf_dummy_simple_input(esc_html__('Image url:', 'metform'), esc_html__('Stripe image url', 'metform'), esc_html__('Enter here your stripe image url. This image will show on stripe payment pop up modal.', 'metform'));
-																	mf_dummy_simple_input(esc_html__('Live publishable key:', 'metform'), esc_html__('Stripe test publishable key', 'metform'), esc_html__('Enter here your publishable key.', 'metform'));
-																	mf_dummy_simple_input(esc_html__('Live secret key:', 'metform'), esc_html__('Stripe live secret key', 'metform'), esc_html__('Enter here your stripe live secret key.', 'metform'));
-																	mf_dummy_checkbox_input(esc_html__('Enable sandbox mode:', 'metform'), esc_html__('Enable this for testing your payment system.', 'metform'));
-																	mf_dummy_simple_input(esc_html__('Test publishable key:', 'metform'), esc_html__('Stripe test publishable key', 'metform'), esc_html__('Enter here your test publishable key.', 'metform'));
-																	mf_dummy_simple_input(esc_html__('Test secret key:', 'metform'), esc_html__('Stripe test secret key', 'metform'), esc_html__('Enter here your test secret key.', 'metform'));
+																	metform_dummy_settings_simple_input(esc_html__('Image url:', 'metform'), esc_html__('Stripe image url', 'metform'), esc_html__('Enter here your stripe image url. This image will show on stripe payment pop up modal.', 'metform'));
+																	metform_dummy_settings_simple_input(esc_html__('Live publishable key:', 'metform'), esc_html__('Stripe test publishable key', 'metform'), esc_html__('Enter here your publishable key.', 'metform'));
+																	metform_dummy_settings_simple_input(esc_html__('Live secret key:', 'metform'), esc_html__('Stripe live secret key', 'metform'), esc_html__('Enter here your stripe live secret key.', 'metform'));
+																	metform_dummy_settings_checkbox_input(esc_html__('Enable sandbox mode:', 'metform'), esc_html__('Enable this for testing your payment system.', 'metform'));
+																	metform_dummy_settings_simple_input(esc_html__('Test publishable key:', 'metform'), esc_html__('Stripe test publishable key', 'metform'), esc_html__('Enter here your test publishable key.', 'metform'));
+																	metform_dummy_settings_simple_input(esc_html__('Test secret key:', 'metform'), esc_html__('Stripe test secret key', 'metform'), esc_html__('Enter here your test secret key.', 'metform'));
 																	?>
 																</div>
 															</div>
 														</div>
 													</div>
-												<?php endif; ?>
+<?php endif; ?>
 											</div>
 										</div>
 									</div>
@@ -1065,19 +827,16 @@ if (!function_exists('mf_dummy_checkbox_input')) {
 											<h4 class="list-item-header"><?php esc_html_e('Redirect Page Settings ', 'metform') ?></h4>
 										</div>
 
+<?php if ( has_action( 'metform/settings/slot/payment_redirect_pages' ) ) :
+	/** MetForm Pro renders the real settings for this section. @param array $settings */
+	do_action( 'metform/settings/slot/payment_redirect_pages', $settings );
+else :
+?>
 										<div class="attr-row" style="margin: 0 -10px;">
 											<div class="attr-col-lg-12">
 												<?php
-												if (!class_exists(Package::class) || (!Util::is_old_pro_user() && !Util::is_mid_tier() && !Util::is_top_tier() && !Util::is_using_settings_option('mf_stripe_live_publishiable_key') && !Util::is_using_settings_option('mf_stripe_test_secret_key') && !Util::is_using_settings_option('mf_paypal_email') && !Util::is_using_feature('mf_paypal') && !Util::is_using_feature('mf_stripe'))) { 
-													
-													if (class_exists(Package::class) && (!Util::is_old_pro_user() && !Util::is_mid_tier() && !Util::is_top_tier() && !Util::is_using_settings_option('mf_stripe_live_publishiable_key') && !Util::is_using_settings_option('mf_stripe_test_secret_key') && !Util::is_using_settings_option('mf_paypal_email') && !Util::is_using_feature('mf_paypal') && !Util::is_using_feature('mf_stripe'))) {
-														$map_alert_heading = esc_html__('Redirect Page is Exclusive To Higher Tiers!', 'metform');
-														$map_alert_description = esc_html__('Get access by upgrading to MetForm Professional Plan.', 'metform');
-													}
-													else {
 														$map_alert_heading = esc_html__('Redirect Page is a premium feature—get Pro to use it!', 'metform');
 														$map_alert_description = esc_html__('Get full access to premium features by upgrading today.', 'metform');
-													}
 												?>
 													<div class="mf-pro-alert">
 														<div class="pro-content">
@@ -1091,41 +850,13 @@ if (!function_exists('mf_dummy_checkbox_input')) {
 																</svg> <?php esc_html_e('Upgrade', 'metform'); ?> </a>
 														</div>
 													</div>
-												<?php
-												} ?>
 											</div>
 											<div class="attr-col-lg-6">
 												<!-- Thank you page section -->
-												<?php if (class_exists(Package::class) && (Util::is_old_pro_user() || Util::is_mid_tier() || Util::is_top_tier() || Util::is_using_settings_option('mf_stripe_live_publishiable_key') || Util::is_using_settings_option('mf_stripe_test_secret_key') || Util::is_using_settings_option('mf_paypal_email') || Util::is_using_feature('mf_paypal') || Util::is_using_feature('mf_stripe'))) : ?>
-													<div class="attr-tab-pane" id="mf-thankyou-tab">
-														<div class="mf-setting-input-group">
-															<h3 class="mf-setting-input-heading"><?php esc_html_e('Select Thank You Page :', 'metform'); ?></h3>
-															<?php $page_ids = get_all_page_ids(); ?>
-															<select name="mf_thank_you_page" class="mf-setting-input attr-form-control">
-																<option value=""><?php esc_html_e('Select a page', 'metform'); ?></option>
-																<?php foreach ($page_ids as $page) : ?>
-																	<option <?php
-																			if (isset($settings['mf_thank_you_page'])) {
-																				if ($settings['mf_thank_you_page'] == $page) {
-																					echo esc_attr('selected');
-																				}
-																			}
-																			?> value="<?php echo esc_attr($page); ?>"> <?php echo esc_html(get_the_title($page)); ?>
-																	<?php endforeach; ?>
-															</select>
-															<!-- <br><br> -->
-															<p class="info-description"><?php echo wp_kses_post(__('Handle successful payment redirection page. Learn more about Thank you page. ', 'metform') . '<a href="https://help.wpmet.com/docs/thank-you-page/" target="_blank">' . __('Here', 'metform') . '</a>'); ?></p>
-															<a class="mf-setting-btn-link btn-link-two" target="_blank" href="<?php echo esc_url(get_admin_url() . 'post-new.php?post_type=page'); ?>"> <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" fill="none">
-																	<path d="M6.368 2.265H2.193A1.193 1.193 0 0 0 1 3.458v8.35A1.193 1.193 0 0 0 2.193 13h8.35a1.193 1.193 0 0 0 1.192-1.193V7.633" stroke="#54565C" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
-																	<path d="M10.84 1.37a1.265 1.265 0 0 1 1.79 1.79L6.964 8.825l-2.385.597.596-2.386 5.666-5.665z" stroke="#54565C" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
-																</svg> <?php esc_html_e('Create Thank You Page', 'metform'); ?> </a>
-														</div>
-													</div>
-												<?php else : ?>
 													<div class="mf-pro-missing-wrapper attr-tab-pane" id="mf-thankyou-tab" role="tabpanel" aria-labelledby="mf-thankyou-tab-label">
 														<div class="mf-pro-missing">
 															<?php
-															mf_dummy_simple_input(__('Select Thank You Page :', 'metform'), __('Select a page', 'metform'), __('Handle successfull payment redirection page. Learn more about Thank you page.', 'metform'));
+															metform_dummy_settings_simple_input(__('Select Thank You Page :', 'metform'), __('Select a page', 'metform'), __('Handle successfull payment redirection page. Learn more about Thank you page.', 'metform'));
 															?>
 															<a class="mf-setting-btn-link btn-link-two disable" href="#">
 																<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" fill="none">
@@ -1135,43 +866,13 @@ if (!function_exists('mf_dummy_checkbox_input')) {
 																<?php esc_html_e('Create Thank You Page', 'metform'); ?></a>
 														</div>
 													</div>
-												<?php endif; ?>
 											</div>
 											<div class="attr-col-lg-6">
 												<!-- Cancel page section -->
-												<?php if (class_exists(Package::class) && (Util::is_old_pro_user() || Util::is_mid_tier() || Util::is_top_tier() || Util::is_using_settings_option('mf_stripe_live_publishiable_key') || Util::is_using_settings_option('mf_stripe_test_secret_key') || Util::is_using_settings_option('mf_paypal_email') || Util::is_using_feature('mf_paypal') || Util::is_using_feature('mf_stripe'))) : ?>
-													<div class="attr-tab-pane" id="mf-cancel-tab">
-														<div class="mf-setting-input-group">
-															<h3 class="mf-setting-input-heading"><?php esc_html_e('Select Cancel Page :', 'metform'); ?></h3>
-															<?php $page_ids = get_all_page_ids(); ?>
-															<select name="mf_cancel_page" class="mf-setting-input attr-form-control">
-																<option value=""><?php esc_html_e('Select a page', 'metform'); ?></option>
-																<?php foreach ($page_ids as $page) :
-																?>
-																	<option <?php
-																			if (isset($settings['mf_cancel_page'])) {
-																				if ($settings['mf_cancel_page'] == $page) {
-																					echo esc_attr('selected');
-																				}
-																			}
-																			?> value="<?php echo esc_attr($page); ?>"> <?php echo esc_html(get_the_title($page)); ?>
-																	<?php endforeach; ?>
-															</select>
-															<!-- <br><br> -->
-															<p class="info-description"><?php esc_html_e('Handle canceled payment redirection page. Learn more about cancel page.', 'metform'); ?></p>
-															<a class="mf-setting-btn-link btn-link-two" href="<?php echo esc_url(get_admin_url() . 'post-new.php?post_type=page'); ?>">
-																<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" fill="none">
-																	<path d="M6.368 2.265H2.193A1.193 1.193 0 0 0 1 3.458v8.35A1.193 1.193 0 0 0 2.193 13h8.35a1.193 1.193 0 0 0 1.192-1.193V7.633" stroke="#54565C" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
-																	<path d="M10.84 1.37a1.265 1.265 0 0 1 1.79 1.79L6.964 8.825l-2.385.597.596-2.386 5.666-5.665z" stroke="#54565C" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
-																</svg>
-																<?php esc_html_e('Create Cancel Page', 'metform'); ?></a>
-														</div>
-													</div>
-												<?php else : ?>
 													<div class="mf-pro-missing-wrapper attr-tab-pane" id="mf-cancel-tab" role="tabpanel" aria-labelledby="mf-cancel-tab-label">
 														<div class="mf-pro-missing">
 															<?php
-															mf_dummy_simple_input(__('Select Cancel Page :', 'metform'), __('Select a page', 'metform'), __('Handle canceled payment redirection page. Learn more about cancel page.', 'metform'));
+															metform_dummy_settings_simple_input(__('Select Cancel Page :', 'metform'), __('Select a page', 'metform'), __('Handle canceled payment redirection page. Learn more about cancel page.', 'metform'));
 															?>
 															<a class="mf-setting-btn-link btn-link-two disable" href="#">
 																<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" fill="none">
@@ -1181,9 +882,9 @@ if (!function_exists('mf_dummy_checkbox_input')) {
 																<?php esc_html_e('Create Cancel Page', 'metform'); ?></a>
 														</div>
 													</div>
-												<?php endif; ?>
 											</div>
 										</div>
+<?php endif; ?>
 									</div>
 
 									<div class="mf-setting-header">
@@ -1222,60 +923,11 @@ if (!function_exists('mf_dummy_checkbox_input')) {
 									</div>
 									<div class="attr-form-group-dt">
 										<div class="attr-tab-content" id="nav-tabContent">
-											<?php if (class_exists(WF_Google_Sheet::class)) : ?>
-												<div class="attr-tab-pane attr-active attr-in" id="mf-google-sheet-tab" role="tabpanel" aria-labelledby="nav-home-tab">
-													<div class="attr-row">
-
-														<div class="attr-col-lg-6" style="padding: 0px 5px 0px 0px;">
-															<div class="mf-setting-input-group">
-																<label for="attr-input-label" class="mf-setting-label mf-setting-label attr-input-label"><?php esc_html_e('Google Client Id:', 'metform'); ?></label>
-																<input type="text" name="mf_google_sheet_client_id" value="<?php echo esc_attr(isset($settings['mf_google_sheet_client_id']) ? $settings['mf_google_sheet_client_id'] : ''); ?>" class="mf-setting-input mf-google-sheet-api-key attr-form-control" placeholder="<?php esc_html_e('Google OAuth Client Id', 'metform'); ?>">
-																<p class="description">
-																	<?php esc_html_e('Enter here your google client id. ', 'metform'); ?><a class="mf-setting-btn-link" target="__blank" href="<?php echo esc_url('https://console.cloud.google.com'); ?>"><?php esc_html_e('Create from here', 'metform'); ?></a>
-																</p>
-															</div>
-														</div>
-														<div class="attr-col-lg-6" style="padding: 0px 0px 0px 5px;">
-															<div class="mf-setting-input-group">
-																<label for="attr-input-label" class="mf-setting-label mf-setting-label attr-input-label"><?php esc_html_e('Google Client Secret:', 'metform'); ?></label>
-																<input type="text" name="mf_google_sheet_client_secret" value="<?php echo esc_attr(isset($settings['mf_google_sheet_client_secret']) ? $settings['mf_google_sheet_client_secret'] : ''); ?>" class="mf-setting-input mf-google-sheet-api-key attr-form-control" placeholder="<?php esc_html_e('Google OAuth Client Secret', 'metform'); ?>">
-																<p class="description">
-																	<?php esc_html_e('Enter here your google secret id. ', 'metform'); ?><a class="mf-setting-btn-link" target="__blank" href="<?php echo esc_url('https://console.cloud.google.com'); ?>"><?php esc_html_e('Create from here', 'metform'); ?></a>
-																</p>
-															</div>
-														</div>
-													</div>
-													<?php 
-													$google = new Google_Access_Token;
-													$google_connected = get_option('wf_google_access_token');
-													
-													if ($google_connected) : ?>
-														<div style="display: flex; align-items: center; gap: 10px; margin-top: 20px;">
-															<a href="<?php echo esc_url(add_query_arg('mf_google_disconnect', '1', admin_url('admin.php?page=metform-menu-settings'))); ?>" class="mf-admin-setting mf-admin-setting-google" onclick="return confirm('<?php esc_attr_e('Are you sure you want to disconnect GoogleServices integration?', 'metform'); ?>');">
-																<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M8.33333 1.06335C8.02867 1.02161 7.717 1 7.4 1C3.86538 1 1 3.68629 1 7C1 10.3137 3.86538 13 7.4 13C7.717 13 8.02867 12.9784 8.33333 12.9367" stroke="rgba(13, 20, 39, 1)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path><path d="M11.3335 5.33333L13.0002 6.99999L11.3335 8.66666M6.3335 6.99999H12.5943" stroke="rgba(13, 20, 39, 1)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg> <?php esc_html_e('Disconnect Google Services', 'metform'); ?>
-															</a>
-														</div>
-													<?php else : ?>
-														<ol class="xs_social_ol">
-															<li><span class="pointer">1</span><?php echo esc_html__('Check how to create App/Project On Google developer account', 'metform') ?> - <a class="mf-setting-btn-link" href="https://wpmet.com/doc/google-integrations/" target="_blank"><?php esc_html_e('Documentation', 'metform'); ?></a></li>
-															<li><span class="pointer">2</span><?php echo esc_html__('Must add the following URL to the "Valid OAuth redirect URIs" field:', 'metform') ?> <strong style="font-weight:500;"><?php echo esc_url(admin_url('admin.php?page=metform-menu-settings')) ?></strong></li>
-															<li><span class="pointer">3</span><?php echo esc_html__('After getting the App ID & App Secret, put those information', 'metform') ?></li>
-															<li><span class="pointer">4</span><?php echo esc_html__('Click on "Save Changes"', 'metform') ?></li>
-															<li><span class="pointer">5</span><?php echo esc_html__('Click on "Connect Google Services"', 'metform') ?></li>
-														</ol>
-														<a class="mf-admin-setting mf-admin-setting-dropbox" href="<?php echo esc_url($google->get_code()); ?>">
-														<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 14 14" fill="none">
-															<path d="M7.08663 6.21467L7.21077 6.09053C8.39799 4.90326 10.3229 4.90326 11.5101 6.09053C12.6974 7.27775 12.6974 9.20267 11.5101 10.3899L9.79041 12.1096C8.60319 13.2969 6.67827 13.2969 5.49102 12.1096C4.30378 10.9224 4.30378 8.99747 5.49102 7.81025L5.76963 7.53167" stroke="rgba(13, 20, 39, 1)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
-															<path d="M11.8312 6.46841L12.1097 6.18983C13.297 5.00257 13.297 3.07768 12.1097 1.89043C10.9225 0.70319 8.99759 0.70319 7.81037 1.89043L6.09065 3.61019C4.90338 4.79743 4.90338 6.72233 6.09065 7.90955C7.27787 9.09683 9.20279 9.09683 10.39 7.90955L10.5141 7.78541" stroke="rgba(13, 20, 39, 1)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
-															<path d="M1.00049 4.60008L2.80049 5.20008M1.60049 7.90008L2.80049 7.00008M2.50049 2.20007L3.40049 3.40007" stroke="rgba(13, 20, 39, 1)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
-														</svg>	
-														<?php esc_attr_e('Connect Google Services', 'metform'); ?></a>
-													<?php endif; ?>
-												</div>
-												<p class="mf-set-dash-top-notch--item__desc">
-													<?php esc_html_e("Note: After 200 days your token will be expired, before the expiration of your token, generate a new token.", 'metform'); ?>
-												</p>
-											<?php else : ?>
+<?php if ( has_action( 'metform/settings/slot/google_oauth' ) ) :
+	/** MetForm Pro renders the real settings for this section. @param array $settings */
+	do_action( 'metform/settings/slot/google_oauth', $settings );
+else :
+?>
 												<div class="mf-pro-missing-wrapper attr-tab-pane attr-fade attr-active attr-in" id="mf-google-sheet-tab" role="tabpanel" aria-labelledby="nav-home-tab">
 													<div class="mf-pro-missing">
 														<div class="mf-pro-alert">
@@ -1293,12 +945,12 @@ if (!function_exists('mf_dummy_checkbox_input')) {
 														<div class="attr-row">
 															<div class="attr-col-lg-6">
 																<?php
-																mf_dummy_simple_input(__('Google Client Id:', 'metform'), __('Google Client Id', 'metform'), __('Enter here your google client id.', 'metform'));
+																metform_dummy_settings_simple_input(__('Google Client Id:', 'metform'), __('Google Client Id', 'metform'), __('Enter here your google client id.', 'metform'));
 																?>
 															</div>
 															<div class="attr-col-lg-6">
 																<?php
-																mf_dummy_simple_input(__('Google Client Secret:', 'metform'), __('Google Client Secret', 'metform'), __('Enter here your google client secret.', 'metform'));
+																metform_dummy_settings_simple_input(__('Google Client Secret:', 'metform'), __('Google Client Secret', 'metform'), __('Enter here your google client secret.', 'metform'));
 																?>
 															</div>
 														</div>
@@ -1320,7 +972,7 @@ if (!function_exists('mf_dummy_checkbox_input')) {
 														</p>
 													</div>
 												</div>
-											<?php endif; ?>
+<?php endif; ?>
 										</div>
 									</div>
 								</div>
@@ -1338,39 +990,15 @@ if (!function_exists('mf_dummy_checkbox_input')) {
 									<div class="tab-header">
 										<h4 class="list-item-header"><?php esc_html_e('Form Analytics', 'metform'); ?></h4>
 									</div>
-									<?php if ($is_metform_pro_active && (Util::is_mid_tier() || Util::is_top_tier()) ) : ?>
-										<div class="attr-row" style="margin: 0 -10px;">
-											<div class="attr-col-lg-12">
-												<div class="mf-setting-input-group">
-													<label class="mf-setting-label mf-setting-switch mf-setting-input-heading">
-														<input type="checkbox" name="mf_enable_form_analytics" value="1" class="attr-form-control mf-enable-form-analytics" <?php echo esc_attr($is_analytics_enabled ? 'Checked' : ''); ?>>
-														<span><?php esc_html_e('Enable Form Analytics:', 'metform'); ?></span>
-													</label>
-													<p class="description"><?php esc_html_e('Enable this to collect and retain analytics data for form submissions.', 'metform'); ?></p>
-												</div>
-											</div>
-										</div>
-
-										<div class="attr-row mf-analytics-delete-controls" style="margin-top: 20px;">
-											<div class="attr-col-lg-12" style="padding: 0px 5px 0px 0px;">
-												<div class="mf-setting-input-group">
-													<label class="mf-setting-label attr-input-label" for="mf-analytics-delete-range"><?php esc_html_e('Delete Analytics Data', 'metform'); ?></label>
-													<select name="mf_analytics_delete_range" id="mf-analytics-delete-range" class="mf-setting-input attr-form-control mf-analytics-delete-range">
-														<option value="6_months" <?php selected(isset($settings['mf_analytics_delete_range']) ? $settings['mf_analytics_delete_range'] : '6_months', '6_months'); ?>><?php esc_html_e('6 Months', 'metform'); ?></option>
-														<option value="1_year" <?php selected(isset($settings['mf_analytics_delete_range']) ? $settings['mf_analytics_delete_range'] : '', '1_year'); ?>><?php esc_html_e('1 Year', 'metform'); ?></option>
-														<option value="2_years" <?php selected(isset($settings['mf_analytics_delete_range']) ? $settings['mf_analytics_delete_range'] : '', '2_years'); ?>><?php esc_html_e('2 Years', 'metform'); ?></option>
-														<option value="keep_forever" <?php selected(isset($settings['mf_analytics_delete_range']) ? $settings['mf_analytics_delete_range'] : '', 'keep_forever'); ?>><?php esc_html_e('Keep Forever', 'metform'); ?></option>
-													</select>
-													<p class="description"><?php esc_html_e('Selected duration is used as data retention policy. Older analytics data is auto-deleted daily. Click delete to run cleanup now.', 'metform'); ?></p>
-												</div>
-											</div>
-											<div class="attr-col-lg-6" style="padding: 0px 0px 0px 5px;"></div>
-										</div>
-									<?php else : ?>
+<?php if ( has_action( 'metform/settings/slot/form_analytics' ) ) :
+	/** MetForm Pro renders the real settings for this section. @param array $settings */
+	do_action( 'metform/settings/slot/form_analytics', $settings );
+else :
+?>
 										<div class="mf-pro-alert" style="margin-bottom: 20px;">
 											<div class="pro-content">
-												<h5 class="alert-heading"><?php echo $is_metform_pro_active ? esc_html__('Upgrade to Get Form Analytics Insights', 'metform') : esc_html__('Make Smarter Decisions with Form Analytics', 'metform'); ?></h5>
-												<p class="alert-description"><?php echo $is_metform_pro_active ? esc_html__("You're one upgrade away from full access to conversion tracking, traffic sources, geographic data, and quiz analytics.", 'metform') : esc_html__('Get the MetForm Professional Plan to track your form performance.', 'metform'); ?></p>
+												<h5 class="alert-heading"><?php echo esc_html__('Make Smarter Decisions with Form Analytics', 'metform'); ?></h5>
+												<p class="alert-description"><?php echo esc_html__('Get the MetForm Professional Plan to track your form performance.', 'metform'); ?></p>
 											</div>
 											<div class="pro-btn">
 												<a href="https://wpmet.com/plugin/metform/pricing/" target="_blank">
@@ -1382,38 +1010,7 @@ if (!function_exists('mf_dummy_checkbox_input')) {
 												</a>
 											</div>
 										</div>
-										<div class="attr-row" style="margin: 0 -10px;">
-											<div class="attr-col-lg-12">
-												<div class="mf-setting-input-group">
-													<label class="mf-setting-label mf-setting-switch mf-setting-input-heading">
-														<div class="mf-setting-disabled-input-wrapper">
-															<input disabled type="checkbox" class="attr-form-control mf-enable-form-analytics" <?php echo esc_attr($is_analytics_enabled ? 'Checked' : ''); ?>>
-															<span><?php esc_html_e('Enable Form Analytics:', 'metform'); ?></span>
-														</div>
-													</label>
-													<p class="description"><?php esc_html_e('Enable this to collect and retain analytics data for form submissions.', 'metform'); ?></p>
-												</div>
-											</div>
-										</div>
-
-										<div class="attr-row mf-analytics-delete-controls" style="margin-top: 20px;">
-											<div class="attr-col-lg-12" style="padding: 0px 5px 0px 0px;">
-												<div class="mf-setting-input-group">
-													<label class="mf-setting-label attr-input-label" for="mf-analytics-delete-range"><?php esc_html_e('Delete Analytics Data', 'metform'); ?></label>
-													<div class="mf-setting-disabled-input-wrapper">
-														<select id="mf-analytics-delete-range" class="mf-setting-input attr-form-control mf-analytics-delete-range" disabled>
-															<option value="6_months" <?php selected(isset($settings['mf_analytics_delete_range']) ? $settings['mf_analytics_delete_range'] : '6_months', '6_months'); ?>><?php esc_html_e('6 Months', 'metform'); ?></option>
-															<option value="1_year" <?php selected(isset($settings['mf_analytics_delete_range']) ? $settings['mf_analytics_delete_range'] : '', '1_year'); ?>><?php esc_html_e('1 Year', 'metform'); ?></option>
-															<option value="2_years" <?php selected(isset($settings['mf_analytics_delete_range']) ? $settings['mf_analytics_delete_range'] : '', '2_years'); ?>><?php esc_html_e('2 Years', 'metform'); ?></option>
-															<option value="keep_forever" <?php selected(isset($settings['mf_analytics_delete_range']) ? $settings['mf_analytics_delete_range'] : '', 'keep_forever'); ?>><?php esc_html_e('Keep Forever', 'metform'); ?></option>
-														</select>
-													</div>
-													<p class="description"><?php esc_html_e('Selected duration is used as data retention policy. Older analytics data is auto-deleted daily. Click delete to run cleanup now.', 'metform'); ?></p>
-												</div>
-											</div>
-											<div class="attr-col-lg-6" style="padding: 0px 0px 0px 5px;"></div>
-										</div>
-									<?php endif; ?>
+<?php endif; ?>
 								</div>
 								<button type="submit" name="submit" id="mf-analytics-submit" class="mf-settings-form-submit-btn mt-8 mf-admin-setting-btn active"><svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 12 12" fill="none">
 										<path fill-rule="evenodd" clip-rule="evenodd" d="M6.00024 12C2.68654 12 0.000244141 9.31373 0.000244141 6C0.000244141 2.68629 2.68654 0 6.00024 0C9.31397 0 12.0002 2.68629 12.0002 6C12.0002 9.31373 9.31397 12 6.00024 12ZM7.81269 3.73358L5.1368 6.65269L4.15367 5.66953L3.36434 6.4589L5.17191 8.26644L8.63556 4.48788L7.81269 3.73358Z" fill="white" />

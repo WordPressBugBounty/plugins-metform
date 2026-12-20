@@ -1,12 +1,42 @@
 <?php
 namespace MetForm\Widgets;
+
+use Elementor\Plugin;
+use MetForm\Widgets\Form as Form_Widget;
+use MetForm\Widgets\Form_Basic as Form_Basic_Widget;
+use MetForm\Widgets\Button\Button as Button_Widget;
+use MetForm\Widgets\Checkbox\Checkbox as Checkbox_Widget;
+use MetForm\Widgets\Date\Date as Date_Widget;
+use MetForm\Widgets\Email\Email as Email_Widget;
+use MetForm\Widgets\File_Upload\File_Upload as File_Upload_Widget;
+use MetForm\Widgets\Gdpr_Consent\Gdpr_Consent as Gdpr_Consent_Widget;
+use MetForm\Widgets\Listing_Fname\Listing_Fname as Listing_Fname_Widget;
+use MetForm\Widgets\Listing_Lname\Listing_Lname as Listing_Lname_Widget;
+use MetForm\Widgets\Listing_Optin\Listing_Optin as Listing_Optin_Widget;
+use MetForm\Widgets\Multi_Select\Multi_Select as Multi_Select_Widget;
+use MetForm\Widgets\Number\Number as Number_Widget;
+use MetForm\Widgets\Password\Password as Password_Widget;
+use MetForm\Widgets\Radio\Radio as Radio_Widget;
+use MetForm\Widgets\Range\Range as Range_Widget;
+use MetForm\Widgets\Rating\Rating as Rating_Widget;
+use MetForm\Widgets\Recaptcha\Recaptcha as Recaptcha_Widget;
+use MetForm\Widgets\Select\Select as Select_Widget;
+use MetForm\Widgets\Simple_Captcha\Simple_Captcha as Simple_Captcha_Widget;
+use MetForm\Widgets\Simple_Message\Simple_Message as Simple_Message_Widget;
+use MetForm\Widgets\Summary\Summary as Summary_Widget;
+use MetForm\Widgets\Switch_Input\Switch_Input as Switch_Input_Widget;
+use MetForm\Widgets\Telephone\Telephone as Telephone_Widget;
+use MetForm\Widgets\Text\Text as Text_Widget;
+use MetForm\Widgets\Textarea\Textarea as Textarea_Widget;
+use MetForm\Widgets\Time\Time as Time_Widget;
+use MetForm\Widgets\Url\Url as Url_Widget;
+
 defined( 'ABSPATH' ) || exit;
 
 Class Manifest{
 	use \MetForm\Traits\Singleton;
 	
 	public function init() {
-
 		add_action( 'elementor/elements/categories_registered', [ $this, 'add_metform_widget_categories' ]);
         add_filter('elementor/editor/localize_settings', [$this, 'promote_pro_widgets'], 1000);
 		add_action( 'elementor/widgets/register', [ $this, 'register_widgets' ] );
@@ -153,69 +183,36 @@ Class Manifest{
 		return apply_filters( 'metform/onload/input_widgets', $widget_list );
 	}
 
-	public function includes() {
-
-		require_once plugin_dir_path(__FILE__) . 'form.php';
-		require_once plugin_dir_path(__FILE__) . 'text/text.php';
-		require_once plugin_dir_path(__FILE__) . 'email/email.php';
-		require_once plugin_dir_path(__FILE__) . 'number/number.php';
-		require_once plugin_dir_path(__FILE__) . 'telephone/telephone.php';
-		require_once plugin_dir_path(__FILE__) . 'date/date.php';
-		require_once plugin_dir_path(__FILE__) . 'time/time.php';
-		require_once plugin_dir_path(__FILE__) . 'select/select.php';
-		require_once plugin_dir_path(__FILE__) . 'multi-select/multi-select.php';
-		require_once plugin_dir_path(__FILE__) . 'button/button.php';
-		require_once plugin_dir_path(__FILE__) . 'textarea/textarea.php';
-		require_once plugin_dir_path(__FILE__) . 'checkbox/checkbox.php';
-		require_once plugin_dir_path(__FILE__) . 'radio/radio.php';
-		require_once plugin_dir_path(__FILE__) . 'switch/switch.php';
-		require_once plugin_dir_path(__FILE__) . 'range/range.php';
-		require_once plugin_dir_path(__FILE__) . 'url/url.php';
-		require_once plugin_dir_path(__FILE__) . 'password/password.php';
-		require_once plugin_dir_path(__FILE__) . 'listing-fname/listing-fname.php';
-		require_once plugin_dir_path(__FILE__) . 'listing-lname/listing-lname.php';
-		require_once plugin_dir_path(__FILE__) . 'listing-optin/listing-optin.php';
-		require_once plugin_dir_path(__FILE__) . 'gdpr-consent/gdpr-consent.php';
-		require_once plugin_dir_path(__FILE__) . 'recaptcha/recaptcha.php';
-		require_once plugin_dir_path(__FILE__) . 'simple-captcha/simple-captcha.php';
-		require_once plugin_dir_path(__FILE__) . 'simple-message/simple-message.php';
-		require_once plugin_dir_path(__FILE__) . 'rating/rating.php';
-		require_once plugin_dir_path(__FILE__) . 'file-upload/file-upload.php';
-		require_once plugin_dir_path(__FILE__) . 'summary/summary.php';
-	}
-
 	public function register_widgets() {
 
-        $this->includes();
+		Plugin::instance()->widgets_manager->register( new Form_Widget() );
 
-		\Elementor\Plugin::instance()->widgets_manager->register( new \Elementor\Widget_Met_Form() );
-		
-		\Elementor\Plugin::instance()->widgets_manager->register( new \Elementor\MetForm_Input_Button() );
-		\Elementor\Plugin::instance()->widgets_manager->register( new \Elementor\MetForm_Input_Text() );
-		\Elementor\Plugin::instance()->widgets_manager->register( new \Elementor\MetForm_Input_Email() );
-		\Elementor\Plugin::instance()->widgets_manager->register( new \Elementor\MetForm_Input_Number() );
-		\Elementor\Plugin::instance()->widgets_manager->register( new \Elementor\MetForm_Input_Telephone() );
-		\Elementor\Plugin::instance()->widgets_manager->register( new \Elementor\MetForm_Input_Date() );
-		\Elementor\Plugin::instance()->widgets_manager->register( new \Elementor\MetForm_Input_Time() );
-		\Elementor\Plugin::instance()->widgets_manager->register( new \Elementor\MetForm_Input_Select() );
-		\Elementor\Plugin::instance()->widgets_manager->register( new \Elementor\MetForm_Input_Multi_Select() );
-		\Elementor\Plugin::instance()->widgets_manager->register( new \Elementor\MetForm_Input_Textarea() );
-		\Elementor\Plugin::instance()->widgets_manager->register( new \Elementor\MetForm_Input_Checkbox() );
-		\Elementor\Plugin::instance()->widgets_manager->register( new \Elementor\MetForm_Input_Radio() );
-		\Elementor\Plugin::instance()->widgets_manager->register( new \Elementor\MetForm_Input_Switch() );
-		\Elementor\Plugin::instance()->widgets_manager->register( new \Elementor\MetForm_Input_Range() );
-		\Elementor\Plugin::instance()->widgets_manager->register( new \Elementor\MetForm_Input_Url() );
-		\Elementor\Plugin::instance()->widgets_manager->register( new \Elementor\MetForm_Input_Password() );
-		\Elementor\Plugin::instance()->widgets_manager->register( new \Elementor\MetForm_Input_Listing_Fname() );
-		\Elementor\Plugin::instance()->widgets_manager->register( new \Elementor\MetForm_Input_Listing_Lname() );
-		\Elementor\Plugin::instance()->widgets_manager->register( new \Elementor\MetForm_Input_Listing_Optin() );
-		\Elementor\Plugin::instance()->widgets_manager->register( new \Elementor\MetForm_Input_Gdpr_Consent() );
-		\Elementor\Plugin::instance()->widgets_manager->register( new \Elementor\MetForm_Input_Recaptcha() );
-		\Elementor\Plugin::instance()->widgets_manager->register( new \Elementor\MetForm_Input_Simple_Captcha() );
-		\Elementor\Plugin::instance()->widgets_manager->register( new \Elementor\MetForm_Simple_Message() );
-		\Elementor\Plugin::instance()->widgets_manager->register( new \Elementor\MetForm_Input_Rating() );
-		\Elementor\Plugin::instance()->widgets_manager->register( new \Elementor\MetForm_Input_File_Upload() );		
-		\Elementor\Plugin::instance()->widgets_manager->register( new \Elementor\MetForm_Input_Summary() );			
+		Plugin::instance()->widgets_manager->register( new Button_Widget() );
+		Plugin::instance()->widgets_manager->register( new Text_Widget() );
+		Plugin::instance()->widgets_manager->register( new Email_Widget() );
+		Plugin::instance()->widgets_manager->register( new Number_Widget() );
+		Plugin::instance()->widgets_manager->register( new Telephone_Widget() );
+		Plugin::instance()->widgets_manager->register( new Date_Widget() );
+		Plugin::instance()->widgets_manager->register( new Time_Widget() );
+		Plugin::instance()->widgets_manager->register( new Select_Widget() );
+		Plugin::instance()->widgets_manager->register( new Multi_Select_Widget() );
+		Plugin::instance()->widgets_manager->register( new Textarea_Widget() );
+		Plugin::instance()->widgets_manager->register( new Checkbox_Widget() );
+		Plugin::instance()->widgets_manager->register( new Radio_Widget() );
+		Plugin::instance()->widgets_manager->register( new Switch_Input_Widget() );
+		Plugin::instance()->widgets_manager->register( new Range_Widget() );
+		Plugin::instance()->widgets_manager->register( new Url_Widget() );
+		Plugin::instance()->widgets_manager->register( new Password_Widget() );
+		Plugin::instance()->widgets_manager->register( new Listing_Fname_Widget() );
+		Plugin::instance()->widgets_manager->register( new Listing_Lname_Widget() );
+		Plugin::instance()->widgets_manager->register( new Listing_Optin_Widget() );
+		Plugin::instance()->widgets_manager->register( new Gdpr_Consent_Widget() );
+		Plugin::instance()->widgets_manager->register( new Recaptcha_Widget() );
+		Plugin::instance()->widgets_manager->register( new Simple_Captcha_Widget() );
+		Plugin::instance()->widgets_manager->register( new Simple_Message_Widget() );
+		Plugin::instance()->widgets_manager->register( new Rating_Widget() );
+		Plugin::instance()->widgets_manager->register( new File_Upload_Widget() );
+		Plugin::instance()->widgets_manager->register( new Summary_Widget() );
 	}
 
 	public function add_metform_widget_categories( $elements_manager ) {

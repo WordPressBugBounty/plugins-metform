@@ -33,6 +33,7 @@ class Seo_Plugin {
 
 		// Rank Math.
 		add_filter( 'rank_math/excluded_post_types', [ $this, 'exclude_post_types' ] );
+		add_filter( 'rank_math/llms_txt/posts', [ $this, 'exclude_rank_math_llms_posts' ], 10, 2 );
 
 		// SEOPress.
 		add_filter( 'seopress_post_types', [ $this, 'exclude_post_types' ] );
@@ -123,6 +124,29 @@ class Seo_Plugin {
 		}
 
 		return $is_list ? array_values( $post_types ) : $post_types;
+	}
+
+	/**
+	 * Keep MetForm internal post types out of Rank Math's llms.txt.
+	 *
+	 * Rank Math stores its llms.txt post-type list as a snapshot of the public
+	 * post types, so metform-form can stay in it even though it is excluded
+	 * elsewhere. Its post content is the form's raw JS template, which would
+	 * otherwise be printed as the entry description.
+	 *
+	 * @param mixed $posts Posts found for the post type.
+	 * @param mixed $args  WP_Query arguments.
+	 * @return mixed
+	 */
+	public function exclude_rank_math_llms_posts( $posts, $args ) {
+
+		$post_type = is_array( $args ) && isset( $args['post_type'] ) ? $args['post_type'] : '';
+
+		if ( is_string( $post_type ) && in_array( $post_type, self::POST_TYPES, true ) ) {
+			return [];
+		}
+
+		return $posts;
 	}
 
 	/**

@@ -1,1 +1,1 @@
-<?php return array('dependencies' => array('regenerator-runtime', 'wp-hooks'), 'version' => 'df08f1b03e60fe2e1b96');
+<?php return array('dependencies' => array('regenerator-runtime', 'wp-hooks'), 'version' => '8278b0b7e553651b4e97');

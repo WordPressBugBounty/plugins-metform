@@ -292,28 +292,31 @@ final class Field_Renderer {
 	}
 
 	/**
-	 * Build HTML attributes for conditional logic rules.
+	 * Build HTML attributes for a block's saved `conditional` setting.
+	 *
+	 * MetForm renders no conditional logic of its own; an extension can add
+	 * the attributes its frontend engine reads through the filter.
 	 *
 	 * @param array $conditional
 	 * @param bool  $is_editor
-	 * @return array
+	 * @return array List of escaped `name="value"` attribute strings.
 	 */
 	public static function build_conditional_attrs( array $conditional, bool $is_editor ): array {
-		$has_conditional = ! empty( $conditional['enabled'] ) && ! empty( $conditional['conditions'] );
-		if ( ! $has_conditional ) {
-			return array();
-		}
+		/**
+		 * Filters the HTML attributes rendered for a block's conditional setting.
+		 *
+		 * Used for field wrappers and containers alike. Each entry must be a
+		 * complete, already-escaped attribute string.
+		 *
+		 * @since 4.3.4
+		 *
+		 * @param string[] $attrs       Default empty.
+		 * @param array    $conditional The block's saved `conditional` setting.
+		 * @param bool     $is_editor   Whether the block renders in the builder.
+		 */
+		$attrs = apply_filters( 'metform/form_builder/render/conditional_attrs', array(), $conditional, $is_editor );
 
-		$attrs = array( 'data-mf-conditional="' . esc_attr( wp_json_encode( $conditional ) ) . '"' );
-
-		$initially_hidden = ! $is_editor && ( 'show' === ( $conditional['action'] ?? 'show' ) );
-		if ( $initially_hidden ) {
-			$attrs[] = 'data-mf-condition-hidden="true"';
-			$attrs[] = 'style="display:none;"';
-			$attrs[] = 'hidden';
-		}
-
-		return $attrs;
+		return is_array( $attrs ) ? array_values( array_filter( $attrs, 'is_string' ) ) : array();
 	}
 
 	/**

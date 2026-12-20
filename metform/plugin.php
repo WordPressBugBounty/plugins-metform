@@ -26,7 +26,6 @@ final class Plugin {
        add_action( 'init', array ($this, 'metform_permalink_setup'));
        add_action("metform/pro_awareness/before_grid_contents", ['\MetForm\Utils\Util', 'banner_consent']);
        add_action( 'wp_ajax_metform_admin_action', ['\MetForm\Utils\Util', 'metform_admin_action'] );
-       add_action( 'admin_head', array( $this, 'hide_other_plugin_notices' ), 1 );
 
        /** Adds a global CSS class to the body tag in the editor.**/
        add_filter('admin_body_class', fn($classes) => $classes . ' metform-admin' );
@@ -336,6 +335,20 @@ final class Plugin {
                 'desc' => esc_html__('Design popups that convert, right in your WordPress dashboard.', 'metform'),
                 'docs' => 'https://wpmet.com/doc/popupkit/',
             ],
+            'rox-slider/rox-slider.php' => [
+                'name' => esc_html__('Rox Slider', 'metform'),
+                'url'  => 'https://wordpress.org/plugins/rox-slider/',
+                'icon' => 'https://ps.w.org/rox-slider/assets/icon-256x256.gif',
+                'desc' => esc_html__('Create hero sliders, carousels and slideshows in a visual builder, with 20+ ready templates for Gutenberg and Elementor.', 'metform'),
+                'docs' => 'https://wpmet.com/doc/rox-slider/',
+            ],
+            'met-rental-booking/met-rental-booking.php' => [
+                'name' => esc_html__('Rox Rental Booking', 'metform'),
+                'url'  => 'https://wordpress.org/plugins/met-rental-booking/',
+                'icon' => 'https://ps.w.org/met-rental-booking/assets/icon-256x256.gif',
+                'desc' => esc_html__('Complete rental booking solution for WordPress. Manage inventory, pricing, availability and bookings for cars, bikes, equipment and more.', 'metform'),
+                'docs' => 'https://wpmet.com/doc/rox-rental-booking/',
+            ],
             'table-builder-block/table-builder-block.php' => [
                 'name' => esc_html__('TableKit', 'metform'),
                 'url'  => 'https://wordpress.org/plugins/table-builder-block/',
@@ -433,7 +446,7 @@ final class Plugin {
 			    ->set_plugin_row_meta(__('Facebook Community', 'metform'), 'https://wpmet.com/fb-group', ['target' => '_blank'])
 			    ->set_plugin_row_meta(__('Rate the plugin ★★★★★', 'metform'), 'https://wordpress.org/support/plugin/metform/reviews/#new-post', ['target' => '_blank'])
 			    ->set_plugin_action_link(__('Settings', 'metform'), admin_url() . 'admin.php?page=metform-menu-settings')
-			    ->set_plugin_action_link($is_pro_active, 'https://wpmet.com/plugin/metform/pricing/', ['target' => '_blank', 'style' => 'color: #FCB214; font-weight: bold;'])
+			    ->set_plugin_action_link($is_pro_active, 'https://wpmet.com/plugin/metform/pricing/', ['target' => '_blank'])
 			    ->call();
 		}
 
@@ -462,7 +475,7 @@ final class Plugin {
         Assets_Register::get_style('text-editor-style');
 
         // wp_register_script('htm', $this->public_url() . 'assets/js/htm.js', null, $this->version(), true);
-        Assets_Register::get_script('htm');
+        Assets_Register::get_script('metform-htm');
 
         Assets_Register::get_script('metform-app');
         wp_set_script_translations( 'metform-app', 'metform' );
@@ -483,8 +496,8 @@ final class Plugin {
 
         // begins pro feature
         // begins for mf-simple-repeater
-        Assets_Register::get('asRange');
-        Assets_Enqueue::get_script('cute-alert');
+        Assets_Register::get('metform-asrange');
+        Assets_Enqueue::get_script('metform-cute-alert');
         Assets_Register::get('mf-select2');
         // ends for mf-simple-repeater
 
@@ -499,9 +512,9 @@ final class Plugin {
         }
 
         // for date, time, simple repeater
-        Assets_Register::remove_script('flatpickr'); // flatpickr stylesheet
-        Assets_Register::get_style('flatpickr'); // deregister handled via the 'deregister' flag on the definition
-        Assets_Enqueue::get_style('cute-alert');
+        // Prefixed handle: never deregister another plugin's 'flatpickr'.
+        Assets_Register::get_style('metform-flatpickr');
+        Assets_Enqueue::get_style('metform-cute-alert');
         // ends pro feature
 
         Assets_Enqueue::get_style('text-editor-style');
@@ -510,7 +523,7 @@ final class Plugin {
             Assets_Enqueue::get_style('metform-ui');
             Assets_Enqueue::get_style('metform-style');
             // wp_enqueue_script('htm');
-            Assets_Enqueue::get_script('htm');
+            Assets_Enqueue::get_script('metform-htm');
             Assets_Enqueue::get_script('metform-app');
             Assets_Enqueue::get_script('mf-widget-frontend');
         }
@@ -663,7 +676,7 @@ final class Plugin {
         add_menu_page(
             esc_html__('MetForm', 'metform'),
             esc_html__('MetForm', 'metform'),
-            'read',
+            'manage_options',
             'metform-menu',
             '',
             $this->plugin_url() . 'build/assets/images/admin/icon-menu.png',
@@ -729,64 +742,6 @@ final class Plugin {
     public function metform_permalink_setup(){
 
         Utils\Util::permalink_setup();
-    }
-
-    /**
-     * Hide other plugins/themes admin notices on MetForm pages
-     * Only show MetForm's own notices
-     */
-    public function hide_other_plugin_notices() {
-        $screen = get_current_screen();
-
-        if (!$screen) {
-            return;
-        }
-
-        // Check if current page is a MetForm page by screen ID
-        $is_metform_page = (strpos($screen->id, 'metform') !== false);
-
-        // Also check for post_type parameter
-        if (!$is_metform_page && isset($_GET['post_type'])) {
-            $post_type = sanitize_text_field($_GET['post_type']);
-            $is_metform_page = (strpos($post_type, 'metform') !== false);
-        }
-
-        // Check if current page is a MetForm page
-        if ($is_metform_page) {
-            global $wp_filter;
-
-            // Store MetForm notices before removing all
-            $metform_notices = [];
-
-            if (isset($wp_filter['admin_notices'])) {
-                foreach ($wp_filter['admin_notices']->callbacks as $priority => $callbacks) {
-                    foreach ($callbacks as $key => $callback) {
-                        // Keep only MetForm and Oxaim (MetForm's namespace) notices
-                        if (is_array($callback['function'])) {
-                            $class = is_object($callback['function'][0]) ? get_class($callback['function'][0]) : $callback['function'][0];
-                            if (strpos($class, 'MetForm') !== false || strpos($class, 'Oxaim') !== false) {
-                                $metform_notices[$priority][$key] = $callback;
-                            }
-                        } elseif (is_string($callback['function']) && (strpos($callback['function'], 'metform') !== false || strpos($callback['function'], 'oxaim') !== false)) {
-                            $metform_notices[$priority][$key] = $callback;
-                        }
-                    }
-                }
-            }
-
-            // Remove all admin notices
-            remove_all_actions('admin_notices');
-            remove_all_actions('all_admin_notices');
-
-            // Re-add only MetForm notices
-            if (!empty($metform_notices)) {
-                foreach ($metform_notices as $priority => $callbacks) {
-                    foreach ($callbacks as $callback) {
-                        add_action('admin_notices', $callback['function'], $priority, $callback['accepted_args']);
-                    }
-                }
-            }
-        }
     }
 
 

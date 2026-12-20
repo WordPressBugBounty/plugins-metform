@@ -35,10 +35,7 @@ class Plugin_Installer {
 		}
 
 		if ( $this->is_plugin_installed() ) {
-			$ignore_silent_activation = ['popup-builder-block/popup-builder-block.php'];
-			$silent = in_array( $this->plugin_file, $ignore_silent_activation ) ? false : true;
-
-			$activate = activate_plugin( $this->plugin_file, '', false, $silent );
+			$activate = activate_plugin( $this->plugin_file, '', false, false );
 			if ( ! is_wp_error( $activate ) ) {
 				Auto_Install_Tracker::mark( $this->plugin_file, $this->installed_by );
 				return true;
@@ -68,10 +65,7 @@ class Plugin_Installer {
 		$upgrader->install( $plugin_info->download_link );
 
 		if ( $this->is_plugin_installed() ) {
-			$ignore_silent_activation = ['popup-builder-block/popup-builder-block.php'];
-			$silent = in_array( $this->plugin_file, $ignore_silent_activation ) ? false : true;
-
-			$activate = activate_plugin( $this->plugin_file, '', false, $silent );
+			$activate = activate_plugin( $this->plugin_file, '', false, false );
 			if ( ! is_wp_error( $activate ) ) {
 				Auto_Install_Tracker::mark( $this->plugin_file, $this->installed_by );
 				return true;

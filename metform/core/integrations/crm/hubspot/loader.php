@@ -54,6 +54,59 @@ class Integration
 		add_action('metform_settings_subtab_content_' . $this->tab_id, [$this, 'sub_tab_content']);
 
 		add_action('metform_after_store_form_data', [$this, 'hubspot_action'], 10, 4);
+
+		// Store the HubSpot OAuth result before any output so we can redirect server-side.
+		add_action('admin_init', [$this, 'maybe_store_oauth_token']);
+	}
+
+	/**
+	 * Whether the locked Pro CRM placeholders (Zoho, HelpScout, LeadSquared) are shown.
+	 * MetForm Pro returns false and registers the real tabs.
+	 *
+	 * @return bool
+	 */
+	private function show_pro_placeholders()
+	{
+		return (bool) apply_filters('metform/settings/crm/show_placeholders', true);
+	}
+
+	/**
+	 * Save the token returned by the HubSpot OAuth flow and redirect back to the CRM tab.
+	 */
+	public function maybe_store_oauth_token()
+	{
+		if (!isset($_GET['page'], $_GET['state'], $_GET['refresh_token'], $_GET['token_type'], $_GET['access_token'], $_GET['expires_in'])) {
+			return;
+		}
+
+		if (!current_user_can('manage_options')) {
+			return;
+		}
+
+		if (!wp_verify_nonce(sanitize_text_field(wp_unslash($_GET['state'])), 'redirect_nonce_url')) {
+			return;
+		}
+
+		$page = sanitize_key(wp_unslash($_GET['page']));
+
+		$settings_option = \MetForm\Core\Admin\Base::instance()->get_settings_option();
+
+		$token_type    = sanitize_text_field(wp_unslash($_GET['token_type']));
+		$refresh_token = sanitize_text_field(wp_unslash($_GET['refresh_token']));
+		$access_token  = sanitize_text_field(wp_unslash($_GET['access_token']));
+		$expires_in    = sanitize_text_field(wp_unslash($_GET['expires_in']));
+
+		$settings_option['mf_hubsopt_token']         = $access_token;
+		$settings_option['mf_hubsopt_refresh_token'] = $refresh_token;
+		$settings_option['mf_hubsopt_token_type']    = $token_type;
+		$settings_option['mf_hubsopt_expires_in']    = $expires_in;
+
+		set_transient('mf_hubsopt_token_transient', $access_token, (int) $expires_in);
+
+		update_option('metform_option__settings', $settings_option);
+
+		wp_safe_redirect(admin_url('admin.php?page=' . $page . '&mf_crm_tab=hub#mf_crm'));
+		exit;
 	}
 
 	public function settings_tab()
@@ -69,13 +122,13 @@ class Integration
 	public function sub_tab()
 	{
 		$active_tab    = isset( $_GET['mf_crm_tab'] ) ? sanitize_key( $_GET['mf_crm_tab'] ) : '';
-		$is_hub_active = ( $active_tab === 'hub' ) ? 'active' : null;
+		$is_hub_active = ( ! $active_tab || $active_tab === 'hub' ) ? 'active' : null;
 		Render::sub_tab($this->sub_tab_title, $this->sub_tab_id, $is_hub_active);
 
-		// Check if MetForm Pro is not installed and show dummy content for pro awareness
-		if (!class_exists('\MetForm_Pro\Base\Package')) {
+		// Upgrade placeholders for the Pro CRM integrations.
+		if ($this->show_pro_placeholders()) {
 			Render::sub_tab('Zoho', 'zoho');
-			Render::sub_tab('HelpScout', 'helpscout', ( ! $active_tab || $active_tab === 'helpscout' ) ? 'active' : null);
+			Render::sub_tab('HelpScout', 'helpscout', ( $active_tab === 'helpscout' ) ? 'active' : null);
 			Render::sub_tab('LeadSquared', 'leadsquared', ( $active_tab === 'leadsquared' ) ? 'active' : null);
 		}
 	}
@@ -231,38 +284,6 @@ class Integration
 			'state'         => wp_create_nonce('redirect_nonce_url')
 		];
 
-		if (isset($_GET['state']) && wp_verify_nonce(sanitize_text_field(wp_unslash($_GET['state'])), 'redirect_nonce_url')) {
-
-			if (
-				isset($_GET['refresh_token']) &&
-				isset($_GET['token_type']) &&
-				isset($_GET['access_token']) &&
-				isset($_GET['expires_in'])
-			) {
-
-				$token_type    = sanitize_text_field(wp_unslash($_GET['token_type']));
-				$refresh_token = sanitize_text_field(wp_unslash($_GET['refresh_token']));
-				$access_token  = sanitize_text_field(wp_unslash($_GET['access_token']));
-				$expires_in    = sanitize_text_field(wp_unslash($_GET['expires_in']));
-
-				$settings_option['mf_hubsopt_token'] = $access_token;
-				$settings_option['mf_hubsopt_refresh_token'] = $refresh_token;
-				$settings_option['mf_hubsopt_token_type'] = $token_type;
-				$settings_option['mf_hubsopt_expires_in'] = $expires_in;
-
-				// Save the results in a transient named latest_5_posts
-				set_transient('mf_hubsopt_token_transient', $access_token, $expires_in);
-
-				// Update settings options
-				update_option('metform_option__settings', $settings_option);
-
-				echo '
-                        <script type="text/javascript">
-                            window.location.href = "' . esc_js($current_page) . '&mf_crm_tab=hub#mf_crm"
-                        </script>
-                    ';
-			}
-		}
 
 		if (!empty($settings_option['mf_hubsopt_token'])) {
 		?>
@@ -327,13 +348,13 @@ class Integration
 	public function sub_tab_content()
 	{
 		$active_tab    = isset( $_GET['mf_crm_tab'] ) ? sanitize_key( $_GET['mf_crm_tab'] ) : '';
-		$is_hub_active = ( $active_tab === 'hub' ) ? 'active' : '';
+		$is_hub_active = ( ! $active_tab || $active_tab === 'hub' ) ? 'active' : '';
 		Render::sub_tab_content($this->sub_tab_id, [$this, 'contents'], $is_hub_active);
 
-		// Check if MetForm Pro is not installed and show dummy content for pro awareness
-		if (!class_exists('\MetForm_Pro\Base\Package')) {
+		// Upgrade placeholders for the Pro CRM integrations.
+		if ($this->show_pro_placeholders()) {
 			Render::sub_tab_content('zoho', [$this, 'zoho_contents']);
-			Render::sub_tab_content('helpscout', [$this, 'helpscout_contents'], ( ! $active_tab || $active_tab === 'helpscout' ) ? 'active' : '');
+			Render::sub_tab_content('helpscout', [$this, 'helpscout_contents'], ( $active_tab === 'helpscout' ) ? 'active' : '');
 			Render::sub_tab_content('leadsquared', [$this, 'leadsquared_contents'], ( $active_tab === 'leadsquared' ) ? 'active' : '');
 		}
 	}

@@ -1,11 +1,14 @@
 <?php
-namespace Elementor;
+namespace MetForm\Widgets\Textarea;
 
 use MetForm\Utils\Util;
+use Elementor\Widget_Base;
+use Elementor\Plugin;
+use Elementor\Controls_Manager;
 
 defined('ABSPATH') || exit;
 
-Class MetForm_Input_Textarea extends Widget_Base{
+class Textarea extends Widget_Base{
 
 	use \MetForm\Traits\Common_Controls;
 	use \MetForm\Traits\Conditional_Controls;

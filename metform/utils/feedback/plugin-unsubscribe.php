@@ -403,11 +403,12 @@ class Plugin_Unsubscribe {
 	 * @return string One of `'pro_valid'`, `'pro'`, or `'free'`.
 	 */
 	private function get_user_type() {
-		if ( 'pro' !== Plugin::instance()->package_type() ) {
+		if ( 'free' === Plugin::instance()->package_type() ) {
 			return 'free';
 		}
 
-		return 'valid' === Plugin::instance()->license_status() ? 'pro_valid' : 'pro';
+		// The package type is a licence tier only when MetForm Pro reports one.
+		return in_array( Plugin::instance()->package_type(), [ 'starter', 'mid', 'top' ], true ) ? 'pro_valid' : 'pro';
 	}
 
 	/**

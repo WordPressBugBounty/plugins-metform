@@ -1,11 +1,14 @@
 <?php
-namespace Elementor;
+namespace MetForm\Widgets\Listing_Lname;
 
 use MetForm\Utils\Util;
+use Elementor\Widget_Base;
+use Elementor\Plugin;
+use Elementor\Controls_Manager;
 
 defined( 'ABSPATH' ) || exit;
 
-Class MetForm_Input_Listing_Lname extends Widget_Base{
+class Listing_Lname extends Widget_Base{
 
 	use \MetForm\Traits\Common_Controls;
 	use \MetForm\Traits\Conditional_Controls;

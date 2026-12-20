@@ -104,7 +104,7 @@ Class Action {
 
 		if((!array_key_exists('store_entries', $this->form_setting)) && (!array_key_exists('enable_user_notification', $this->form_setting)) && (!array_key_exists('enable_admin_notification', $this->form_setting)) && (!array_key_exists('mf_mail_chimp', $this->form_setting)) && (!array_key_exists('mf_zapier', $this->form_setting))) {
 			$this->response['saved'] = false;
-			$this->response['status'] = esc_html__('You must active at least one field of these fields "store entry/ Confirmation/ Notification/ MailChimp/ Zapier". ', 'metform');
+			$this->response['status'] = esc_html__('You must enable at least one of these: "Store entries", "Confirmation" or "Notification".', 'metform');
 		}
 		if((array_key_exists('mf_paypal', $this->form_setting)) && (!array_key_exists('store_entries', $this->form_setting))) {
 			$this->response['saved'] = false;
@@ -136,7 +136,7 @@ Class Action {
 
 		if((!array_key_exists('store_entries', $this->form_setting)) && (!array_key_exists('enable_user_notification', $this->form_setting)) && (!array_key_exists('enable_admin_notification', $this->form_setting)) && (!array_key_exists('mf_mail_chimp', $this->form_setting)) && (!array_key_exists('mf_zapier', $this->form_setting)) && (!array_key_exists('mf_rest_api', $this->form_setting)) && (!array_key_exists('mf_slack', $this->form_setting))) {
 			$this->response['saved'] = false;
-			$this->response['status'] = esc_html__('You must active at least one field of these fields "store entries/ Confirmation/ Notification/ REST API/ MailChimp/ Slack/ Zapier". ', 'metform');
+			$this->response['status'] = esc_html__('You must enable at least one of these: "Store entries", "Confirmation" or "Notification".', 'metform');
 		}
 		if((array_key_exists('mf_paypal', $this->form_setting)) && (!array_key_exists('store_entries', $this->form_setting))) {
 			$this->response['saved'] = false;
@@ -164,9 +164,161 @@ Class Action {
 		foreach($form_setting as $key => $value) {
 
 			if(isset($fields[$key])) {
-				$this->form_setting[$key] = $value;
+				$this->form_setting[$key] = $this->sanitize_value($key, $value);
 			}
 
+		}
+	}
+
+	/**
+	 * Sanitize type for each settings key. Keys not listed are plain text
+	 * (sanitize_text_field, applied recursively to arrays).
+	 *
+	 * @return array<string,string> key => html|textarea|email|url|int|yesno|secret|json
+	 */
+	public function get_sanitize_types() {
+		$types = [
+			// Fields that legitimately hold HTML.
+			'success_message'                    => 'html',
+			'user_email_body'                    => 'html',
+			'admin_email_body'                   => 'html',
+			'mf_scheduling_form_waiting_message' => 'html',
+			'mf_scheduling_form_expired_message' => 'html',
+
+			// Email header fields. May contain comma lists and [mf-*] shortcodes,
+			// so they are not run through sanitize_email().
+			'user_email_from'      => 'email',
+			'user_email_reply_to'  => 'email',
+			'admin_email_from'     => 'email',
+			'admin_email_to'       => 'email',
+			'admin_email_reply_to' => 'email',
+			'mf_paypal_email'      => 'email',
+
+			'redirect_to'            => 'url',
+			'success_url'            => 'url',
+			'failed_cancel_url'      => 'url',
+			'mf_rest_api_url'        => 'url',
+			'mf_zapier_webhook'      => 'url',
+			'mf_slack_webhook'       => 'url',
+			'mf_fluent_webhook'      => 'url',
+			'mf_stripe_image_url'    => 'url',
+			'mf_active_campaign_url' => 'url',
+
+			'limit_total_entries' => 'int',
+
+			'mf_conditional_redirect_rules' => 'json',
+			'mf_mailster_fields'            => 'json',
+			'mf_leadsquared_fields'         => 'json',
+			'mf_leadsquared_static'         => 'json',
+		];
+
+		// API keys, secrets and tokens: keep exact characters, drop whitespace/markup.
+		$secret_keys = [
+			'mf_get_reponse_api_key', 'mf_automizy_api_token', 'mf_mailchimp_api_key',
+			'mf_active_campaign_api_key', 'mf_paypal_token', 'mf_stripe_live_publishiable_key',
+			'mf_stripe_live_secret_key', 'mf_stripe_test_publishiable_key', 'mf_stripe_test_secret_key',
+			'mf_stripe_live_webhook_secret', 'mf_stripe_test_webhook_secret', 'mf_google_map_api_key',
+			'mf_recaptcha_site_key', 'mf_recaptcha_secret_key', 'mf_recaptcha_site_key_v3',
+			'mf_recaptcha_secret_key_v3', 'mf_ckit_api_key', 'mf_ckit_sec_key', 'mf_mailerlite_api_key',
+			'mf_aweber_dev_api_key', 'mf_aweber_dev_api_sec', 'mf_hubsopt_token', 'mf_hubsopt_refresh_token',
+			'mf_zoho_token', 'mf_helpscout_app_id', 'mf_helpscout_app_secret', 'mf_helpscout_token',
+			'mf_google_sheet_client_id', 'mf_google_sheet_client_secret', 'mf_dropbox_app_id',
+			'mf_dropbox_app_secret',
+		];
+		foreach ($secret_keys as $secret_key) {
+			$types[$secret_key] = 'secret';
+		}
+
+		/**
+		 * Filter the per-key sanitize types for form / global settings.
+		 *
+		 * @param array<string,string> $types
+		 */
+		return apply_filters('metform/form_settings/sanitize_types', $types);
+	}
+
+	/**
+	 * Sanitize one settings value according to its key's type.
+	 *
+	 * @param string $key
+	 * @param mixed  $value
+	 * @return mixed
+	 */
+	public function sanitize_value($key, $value) {
+		static $types = null;
+		if (null === $types) {
+			$types = $this->get_sanitize_types();
+		}
+		$type = isset($types[$key]) ? $types[$key] : 'text';
+
+		if (is_array($value)) {
+			if ('json' === $type) {
+				$type = 'text';
+			}
+			$clean = [];
+			foreach ($value as $k => $v) {
+				$clean[sanitize_text_field((string) $k)] = $this->sanitize_scalar($type, $v);
+			}
+			return $clean;
+		}
+
+		if ('json' === $type) {
+			if (!is_string($value) || '' === $value) {
+				return is_scalar($value) ? sanitize_text_field((string) $value) : '';
+			}
+			$decoded = json_decode($value, true);
+			if (!is_array($decoded)) {
+				return sanitize_text_field($value);
+			}
+			return wp_json_encode($this->sanitize_scalar('text', $decoded));
+		}
+
+		return $this->sanitize_scalar($type, $value);
+	}
+
+	/**
+	 * @param string $type
+	 * @param mixed  $value Scalar or nested array.
+	 * @return mixed
+	 */
+	private function sanitize_scalar($type, $value) {
+		if (is_array($value)) {
+			$clean = [];
+			foreach ($value as $k => $v) {
+				$clean[sanitize_text_field((string) $k)] = $this->sanitize_scalar($type, $v);
+			}
+			return $clean;
+		}
+
+		if (is_bool($value) || is_int($value) || is_float($value)) {
+			return 'int' === $type ? (int) $value : $value;
+		}
+
+		if (!is_string($value)) {
+			return '';
+		}
+
+		switch ($type) {
+			case 'html':
+				return wp_kses_post($value);
+			case 'textarea':
+				return sanitize_textarea_field($value);
+			case 'email':
+				// Strip control chars (header injection) and real HTML tags, but
+				// keep "Name <a@b.com>" and [mf-*] shortcodes intact.
+				$value = preg_replace('/[\x00-\x1F\x7F]+/', '', $value);
+				$value = preg_replace('#</?[a-z][a-z0-9-]*(\s[^>]*)?/?>#i', '', $value);
+				return trim($value);
+			case 'url':
+				return esc_url_raw(trim($value));
+			case 'int':
+				return '' === trim($value) ? '' : absint($value);
+			case 'yesno':
+				return 'yes' === $value ? 'yes' : 'no';
+			case 'secret':
+				return preg_replace('/[\x00-\x20\x7F<>"\']+/', '', $value);
+			default:
+				return sanitize_text_field($value);
 		}
 	}
 

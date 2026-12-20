@@ -1,18 +1,21 @@
 <?php
-namespace Elementor;
+namespace MetForm\Widgets\Time;
 
 use MetForm\Utils\Util;
+use Elementor\Widget_Base;
+use Elementor\Plugin;
+use Elementor\Controls_Manager;
 
 defined( 'ABSPATH' ) || exit;
 
-Class MetForm_Input_Time extends Widget_Base{
+class Time extends Widget_Base{
 	use \MetForm\Traits\Common_Controls;
 	use \MetForm\Traits\Conditional_Controls;
 	use \MetForm\Widgets\Widget_Notice;
 
 	public function __construct( $data = [], $args = null ) {
 		parent::__construct( $data, $args );
-		$this->add_style_depends('flatpickr');
+		$this->add_style_depends('metform-flatpickr');
 	}
 
     public function get_name() {

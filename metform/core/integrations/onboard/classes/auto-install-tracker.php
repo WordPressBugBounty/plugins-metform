@@ -27,7 +27,7 @@ class Auto_Install_Tracker {
 	 */
 	const ONBOARD_STATUS_MAP = [
 		'elementskit-lite/elementskit-lite.php'           => [ 'option' => 'elements_kit_onboard_status', 'value' => 'onboarded' ],
-		'emailkit/EmailKit.php'                           => [ 'option' => 'emailkit_onboard_status',     'value' => 'onboarded' ],
+		'rox-slider/rox-slider.php'                       => [ 'option' => 'rox_slider_onboard_status',   'value' => 'onboarded' ],
 		'shopengine/shopengine.php'                       => [ 'option' => 'shopengine_onboard_status',   'value' => true        ],
 		'metform/metform.php'                             => [ 'option' => 'met_form_onboard_status',      'value' => 'onboarded' ],
 		'gutenkit-blocks-addon/gutenkit-blocks-addon.php' => [ 'option' => 'gutenkit_onboard_status',     'value' => 'onboarded' ],

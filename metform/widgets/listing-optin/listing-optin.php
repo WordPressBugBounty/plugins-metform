@@ -1,11 +1,15 @@
 <?php
-namespace Elementor;
+namespace MetForm\Widgets\Listing_Optin;
 
 use MetForm\Utils\Util;
+use Elementor\Widget_Base;
+use Elementor\Plugin;
+use Elementor\Controls_Manager;
+use Elementor\Group_Control_Typography;
 
 defined( 'ABSPATH' ) || exit;
 
-Class MetForm_Input_Listing_Optin extends Widget_Base{
+class Listing_Optin extends Widget_Base{
 
 	use \MetForm\Traits\Common_Controls;
 	use \MetForm\Traits\Conditional_Controls;

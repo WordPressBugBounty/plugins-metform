@@ -2,8 +2,10 @@
 /**
  * Plugin Name: MetForm
  * Plugin URI: http://wpmet.com/plugin/metform/
- * Description: Most flexible and design friendly form builder for Elementor
- * Version: 4.3.9
+ * Description: Drag-and-drop form builder for contact, booking, survey and multi-step forms. Works standalone or with Elementor.
+ * Version: 4.4.0
+ * Requires at least: 6.6
+ * Requires PHP: 7.4
  * Author: Wpmet
  * Author URI:  https://wpmet.com
  * Text Domain: metform

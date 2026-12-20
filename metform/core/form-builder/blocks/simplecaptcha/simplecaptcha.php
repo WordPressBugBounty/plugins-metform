@@ -26,20 +26,13 @@ defined( 'ABSPATH' ) || exit;
  * "leak the answer client-side" failure mode §5 warns against. Neither is
  * acceptable for a security control.
  *
- * Instead, this reuses the plugin's EXISTING server-side CAPTCHA
- * infrastructure verbatim — `widgets/simple-captcha/generate-captcha.php`,
- * the same GD-drawn PNG + `$_SESSION['mf_captcha_text']` mechanism the
- * legacy Elementor `mf-simple-captcha` widget (`widgets/simple-captcha/
- * simple-captcha.php`) already depends on in production. This block's
- * render() only points an `<img>` at that endpoint — see
- * `captcha_image_url()`. The actual code generation and session write
- * happen in that file's own separate HTTP request (triggered when the
- * browser loads the `<img>`), safely before THAT request's own output
- * starts. render() deliberately does NOT call `session_start()` itself: by
- * the time a block renders, the page's own HTML output has already begun,
- * so starting a session here would hit "headers already sent" and silently
- * fail — reusing the existing endpoint sidesteps that entirely instead of
- * reimplementing GD/session logic a second time.
+ * Instead, the challenge is server-side: the `<img>` points at the REST
+ * route `GET metform/v1/captcha` (`MetForm\Core\Entries\Captcha`), the
+ * same endpoint the legacy Elementor `mf-simple-captcha` widget uses. Each
+ * image request stores its answer in a transient keyed by a random token
+ * returned in an HttpOnly cookie; `Action::submit()` checks the submitted
+ * answer with `Captcha::verify()`, which consumes the transient (single
+ * use). No PHP session is involved.
  *
  * **The submitted field is always named `mf-captcha-challenge`, never this
  * block's configurable `name` setting.** This is intentional and required,
@@ -47,7 +40,7 @@ defined( 'ABSPATH' ) || exit;
  * literal string `mf-captcha-challenge` (submitted value) and
  * `mf-simple-captcha` (widgetType-keyed field existence) — see
  * `Action::submit()` lines checking `isset($this->fields['mf-simple-captcha'])`
- * and `$form_data['mf-captcha-challenge'] === $_SESSION['mf_captcha_text']`.
+ * and `Captcha::verify()` of `$form_data['mf-captcha-challenge']`.
  * These match the legacy widget's own hardcoded `name="mf-captcha-challenge"`
  * input (it has no configurable name at all). The manifest's `name` control
  * is kept for settings-panel UI parity with manifest.js (and is still
@@ -83,12 +76,9 @@ defined( 'ABSPATH' ) || exit;
  * JS module" treatment already used for every other block's custom
  * validation-message settings.
  *
- * The refresh button renders (`.mfb-captcha__refresh`) but is inert without
- * JS — same "native control alone, JS adds the convenience" tradeoff as
- * Simplerepeater's Add/Remove buttons and Mobile's country picker. A future
- * §4.1 JS module can re-fetch the `<img src>` (with a cache-busting query
- * param) on click instead of requiring a full page reload to get a new
- * challenge.
+ * The refresh button (`.mfb-captcha__refresh`) is wired by the frontend
+ * module (src/frontend/form-builder/blocks/simplecaptcha), which re-fetches
+ * the `<img src>` with a cache-busting param on click and after each submit.
  *
  * `styles.captchaBackground`/`captchaTextColor`/`captchaNoiseColor` are
  * accepted, saved, and shown in the settings panel (manifest.js keeps them,
@@ -99,19 +89,18 @@ defined( 'ABSPATH' ) || exit;
  * captchaBackground || ...`); manifest.js's style controls for them have
  * always had no `selector` key for exactly that reason — they were
  * JS-canvas-only settings, never CSS-backed. This render's `<img>` is a
- * real GD-drawn PNG from `generate-captcha.php`, whose background/text/
- * noise colors are chosen by that file's own `rand()` calls — CSS cannot
+ * real GD-drawn PNG from `Captcha::render_png()`, whose background/text/
+ * noise colors are chosen randomly server-side — CSS cannot
  * recolor a raster image's already-drawn pixels, and there is no longer a
  * canvas draw call on this page for a future JS module to redirect either.
  * `styles.captchaWidth`/`captchaHeight`/`captchaBorder` remain fully
  * functional (sizing/border apply to the `<img>` element's box, not its
  * pixel content) and unchanged from manifest.js.
  *
- * Known pre-existing limitation, NOT introduced or fixed by this migration:
- * `$_SESSION['mf_captcha_text']` is a single global slot, not scoped per
+ * Known limitation: the captcha cookie is a single per-browser slot, not scoped per
  * block instance or per form. A page with more than one `simplecaptcha`
  * block (or more than one MetForm form using one) will have each `<img>`
- * request overwrite the same session value — the legacy Elementor widget has
+ * request replace the previous challenge — the legacy Elementor widget has
  * always had this same constraint. Out of scope here; would need its own
  * redesign (e.g. a per-instance token) to fix properly.
  */
@@ -375,14 +364,11 @@ final class Simplecaptcha extends Block_Base {
 	}
 
 	/**
-	 * Reuses widgets/simple-captcha/generate-captcha.php verbatim — see the
-	 * class doc comment for why this render() doesn't generate the
-	 * challenge/image itself.
+	 * Challenge image URL (REST route `metform/v1/captcha`, ending in an
+	 * empty `t=` cache-buster) — see the class doc comment.
 	 */
 	private function captcha_image_url(): string {
-		return defined( 'METFORM_FREE_URL' )
-			? METFORM_FREE_URL . 'widgets/simple-captcha/generate-captcha.php'
-			: plugins_url( 'widgets/simple-captcha/generate-captcha.php', dirname( __DIR__, 3 ) . '/metform.php' );
+		return \MetForm\Core\Entries\Captcha::url();
 	}
 
 	/**
@@ -409,14 +395,13 @@ final class Simplecaptcha extends Block_Base {
 		$is_inline = 'inline' === Responsive_Value::resolve( $settings['captchaDisplay'] ?? 'block', 'desktop', 'block' );
 
 		$image_html = sprintf(
-			'<img src="%1$s" alt="%2$s" width="200" height="50" class="mfb-captcha__canvas">',
+			'<img src="%1$s" data-captcha-url="%1$s" alt="%2$s" width="200" height="50" class="mfb-captcha__canvas">',
 			esc_url( $this->captcha_image_url() ),
 			esc_attr( __( 'CAPTCHA challenge', 'metform' ) )
 		);
 
-		// Inert until a future §4.1 JS module attaches a click handler that
-		// re-fetches $image_html's src (with a cache-busting param) — see
-		// class doc comment.
+		// Wired by src/frontend/form-builder/blocks/simplecaptcha, which
+		// re-fetches $image_html's src (with a cache-busting param) on click.
 		//
 		// The icon itself used to be `<span class="mfb-icon" data-icon=
 		// "RotateCw">` — a placeholder meant for some future client-side

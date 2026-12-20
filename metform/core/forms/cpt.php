@@ -265,6 +265,9 @@ class Cpt extends \MetForm\Base\Cpt
             'mf_enable_entry_file_delete' => [
                 'name' => 'mf_enable_entry_file_delete',
             ],
+            'mf_delete_data_on_uninstall' => [
+                'name' => 'mf_delete_data_on_uninstall',
+            ],
             'mf_recaptcha' => [
                 'name' => 'mf_recaptcha',
             ],

@@ -152,6 +152,17 @@ class Canvas {
 
 		Assets_Enqueue::get( 'metform-builder' );
 
+		/**
+		 * Fires after the Form Builder editor app's assets are enqueued, before
+		 * anything is printed, so extensions can enqueue scripts that register
+		 * the app's `metform.builder.*` JS hooks.
+		 *
+		 * @since 4.3.4
+		 *
+		 * @param int $post_id Current MetForm form ID.
+		 */
+		do_action( 'metform/form_builder/editor/enqueue_builder_scripts', $post_id );
+
 		$rest_nonce    = wp_create_nonce( 'wp_rest' );
 		$document_url  = add_query_arg( 'formId', $post_id, rest_url( 'metform/v1/form-builder/document' ) );
 		$form_settings = Form_Action::instance()->get_all_data( $post_id );

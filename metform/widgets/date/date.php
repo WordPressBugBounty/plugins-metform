@@ -1,18 +1,23 @@
 <?php
-namespace Elementor;
+namespace MetForm\Widgets\Date;
 
 use MetForm\Utils\Util;
+use Elementor\Widget_Base;
+use Elementor\Plugin;
+use Elementor\Controls_Manager;
+use Elementor\Repeater;
+use Elementor\Group_Control_Typography;
 
 defined( 'ABSPATH' ) || exit;
 
-Class MetForm_Input_Date extends Widget_Base{
+class Date extends Widget_Base{
 	use \MetForm\Traits\Common_Controls;
 	use \MetForm\Traits\Conditional_Controls;
 	use \MetForm\Widgets\Widget_Notice;
 
 	public function __construct( $data = [], $args = null ) {
 		parent::__construct( $data, $args );
-		$this->add_style_depends('flatpickr');
+		$this->add_style_depends('metform-flatpickr');
 
 		foreach ($this->get_locales() as $key => $value) {
 			wp_register_script( 'flatpickr-'.$key, METFORM_FREE_URL . 'assets/libs/flatpickr/lang/'. $key .'.js', [], null, true );

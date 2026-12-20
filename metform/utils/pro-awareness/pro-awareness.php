@@ -146,7 +146,7 @@ if(!class_exists('\Wpmet\Libs\Pro_Awareness')) :
 			}
 
 			$default_anchor = sprintf(
-				'<span style="color: #FCB214;" class="pro_aware pro">%s</span>',
+				'<span class="pro_aware pro">%s</span>',
 				esc_html__( 'Upgrade To Premium', 'metform' )
 			);
 

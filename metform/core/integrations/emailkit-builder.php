@@ -14,7 +14,9 @@ class Emailkit_Builder {
      */
     public function init() {
         
-        add_action('wp_ajax_check_built_template', [$this, 'form_id_for_emailkit']); 
+        add_action('wp_ajax_metform_check_built_template', [$this, 'form_id_for_emailkit']);
+        // Back-compat (deprecated): unprefixed action name, kept for one release.
+        add_action('wp_ajax_check_built_template', [$this, 'form_id_for_emailkit']);
     }
 
     /**

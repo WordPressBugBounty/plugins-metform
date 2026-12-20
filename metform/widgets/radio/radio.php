@@ -1,11 +1,16 @@
 <?php
-namespace Elementor;
+namespace MetForm\Widgets\Radio;
 
 use MetForm\Utils\Util;
+use Elementor\Widget_Base;
+use Elementor\Plugin;
+use Elementor\Controls_Manager;
+use Elementor\Repeater;
+use Elementor\Group_Control_Typography;
 
 defined( 'ABSPATH' ) || exit;
 
-Class MetForm_Input_Radio extends Widget_Base{
+class Radio extends Widget_Base{
 
 	use \MetForm\Traits\Common_Controls;
 	use \MetForm\Traits\Conditional_Controls;

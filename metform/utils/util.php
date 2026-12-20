@@ -1110,43 +1110,50 @@ class Util{
 	}
 
 	/**
-	 * Check if the current license tier is Free.
-	 * 
+	 * Current package type as reported through the `metform/core/package_type`
+	 * filter: 'free' by default; MetForm Pro returns its licence tier
+	 * ('starter', 'mid', 'top') or 'pro'.
+	 *
+	 * @return string
+	 */
+	public static function get_package_type() {
+		return (string) \MetForm\Plugin::instance()->package_type();
+	}
+
+	/**
+	 * Check if the current license tier is Free (no paid tier reported).
+	 *
 	 * @return bool True if the current tier is Free, false otherwise.
 	 */
 	public static function is_free_tier() {
-		$package_info = get_option('__mf_package_info__', 'free');
-		return $package_info === 'free';
+		return in_array( self::get_package_type(), [ 'free', 'pro' ], true );
 	}
 
 	/**
 	 * Check if the current license tier is Starter.
-	 * 
+	 *
 	 * @return bool True if the current tier is Starter, false otherwise.
 	 */
 	public static function is_starter(){
-		$package_info = get_option('__mf_package_info__');
-		return $package_info === 'starter';
+		return self::get_package_type() === 'starter';
 	}
 
 	/**
 	 * Check if the current license tier is Mid.
-	 * 
+	 *
 	 * @return bool True if the current tier is Mid, false otherwise.
 	 */
 	public static function is_mid_tier() {
-		$package_info = get_option('__mf_package_info__');
-		return $package_info === 'mid';
+		return self::get_package_type() === 'mid';
 	}
 
 	/**
 	 * Check if the current license tier is Top.
-	 * 
+	 *
 	 * @return bool True if the current tier is Top, false otherwise.
 	 */
 	public static function is_top_tier() {
-		$package_info = get_option('__mf_package_info__');
-		return $package_info === 'top';
+		return self::get_package_type() === 'top';
 	}
 
 	public static function mf_pro_alert_notice( $params = array() ) {

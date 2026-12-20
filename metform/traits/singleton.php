@@ -2,6 +2,8 @@
 
 namespace MetForm\Traits;
 
+defined( 'ABSPATH' ) || exit;
+
 trait Singleton
 {
 

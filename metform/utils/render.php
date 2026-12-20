@@ -2,6 +2,8 @@
 
 namespace MetForm\Utils;
 
+defined( 'ABSPATH' ) || exit;
+
 /**
  * Render html components
  */
@@ -92,7 +94,7 @@ class Render
 	?>
 
 		<li class="attr-<?php echo esc_html($is_active); ?> attr-in">
-			<a class="attr-nav-item attr-nav-link" data-toggle="tab" href="#<?php echo esc_html($target_id); ?> " role="tab"><?php echo esc_attr($title); ?></a>
+			<a class="attr-nav-item attr-nav-link" data-toggle="tab" href="#<?php echo esc_html($target_id); ?>" role="tab"><?php echo esc_attr($title); ?></a>
 		</li>
 
 	<?php

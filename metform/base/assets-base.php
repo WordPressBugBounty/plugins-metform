@@ -113,12 +113,6 @@ abstract class Assets_Base {
             ],
             [
                 'type'    => self::SCRIPT,
-                'handle'   => 'metform-form-analytics',
-                'src'      => 'admin/form-analytics/index.js',
-                'manifest' => 'admin/form-analytics/index.asset.php',
-            ],
-            [
-                'type'    => self::SCRIPT,
                 'handle'   => 'metform-builder',
                 'src'      => 'form-builder/index.js',
                 'manifest' => 'form-builder/index.asset.php',
@@ -159,12 +153,6 @@ abstract class Assets_Base {
                 'handle'    => 'metform-add-new-form-modal',
                 'src'      => 'admin/add-new-form-modal/index.css',
                 'manifest' => 'admin/add-new-form-modal/index.asset.php',
-            ],
-            [
-                'type'     => self::STYLE,
-                'handle'   => 'metform-form-analytics',
-                'src'      => 'admin/form-analytics/index.css',
-                'manifest' => 'admin/form-analytics/index.asset.php',
             ],
             [
                 'type'     => self::STYLE,
@@ -244,6 +232,12 @@ abstract class Assets_Base {
                 'src'      => 'styles/dashboard.css',
                 'manifest' => 'styles/dashboard.asset.php',
             ],
+            [
+                'type'    => self::STYLE,
+                'handle'   => 'metform-analytics-notice',
+                'src'      => 'styles/analytics-notice.css',
+                'manifest' => 'styles/analytics-notice.asset.php',
+            ],
         ];
     }
 
@@ -276,7 +270,7 @@ abstract class Assets_Base {
                 'handle'   => 'metform-app',
                 'src'      => 'frontend/app/index.js',
                 'manifest' => 'frontend/app/index.asset.php',
-                'extra_dependencies' => [ 'htm', 'jquery', 'wp-element' ],
+                'extra_dependencies' => [ 'metform-htm', 'jquery', 'wp-element' ],
             ],
             [
                 'type'    => self::STYLE,
@@ -315,28 +309,28 @@ abstract class Assets_Base {
         return [
             [
                 'type'     => self::STYLE,
-                'handle'   => 'asRange',
+                'handle'   => 'metform-asrange',
                 'source'   => self::SOURCE_ASSETS,
                 'src'      => 'libs/asRange/asRange.min.css',
                 'manifest' => '',
             ],
             [
                 'type'     => self::SCRIPT,
-                'handle'   => 'asRange',
+                'handle'   => 'metform-asrange',
                 'source'   => self::SOURCE_ASSETS,
                 'src'      => 'libs/asRange/jquery-asRange.min.js',
                 'manifest' => '',
             ],
             [
                 'type'     => self::SCRIPT,
-                'handle'   => 'cute-alert',
+                'handle'   => 'metform-cute-alert',
                 'source'   => self::SOURCE_ASSETS,
                 'src'      => 'libs/cute-alert/cute-alert.js',
                 'manifest' => '',
             ],
             [
                 'type'     => self::STYLE,
-                'handle'   => 'cute-alert',
+                'handle'   => 'metform-cute-alert',
                 'source'   => self::SOURCE_ASSETS,
                 'src'      => 'libs/cute-alert/style.css',
                 'manifest' => '',
@@ -357,15 +351,14 @@ abstract class Assets_Base {
             ],
             [
                 'type'       => self::STYLE,
-                'handle'     => 'flatpickr',
+                'handle'     => 'metform-flatpickr',
                 'source'     => self::SOURCE_ASSETS,
                 'src'        => 'libs/flatpickr/flatpickr.min.css',
                 'manifest'   => '',
-                'deregister' => true, // clears a conflicting 'flatpickr' style before re-registering
             ],
             [
                 'type'     => self::SCRIPT,
-                'handle'   => 'htm',
+                'handle'   => 'metform-htm',
                 'source'   => self::SOURCE_ASSETS,
                 'src'      => 'libs/htm/htm.js',
                 'manifest' => '',

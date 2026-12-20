@@ -1,9 +1,11 @@
 <?php
-namespace Elementor;
+namespace MetForm\Widgets;
 defined( 'ABSPATH' ) || exit;
 use MetForm\Core\FormBuilder\Document\Repository;
+use Elementor\Widget_Base;
+use Elementor\Controls_Manager;
 
-class Widget_Met_Form_Basic extends Widget_Base {
+class Form_Basic extends Widget_Base {
 
 	public function get_name() {
 		return 'metform-basic';

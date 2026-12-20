@@ -2,6 +2,8 @@
 
 namespace MetForm\Core\Integrations;
 
+defined( 'ABSPATH' ) || exit;
+
 
 class Mail_Adapter implements Mail_Adapter_Contract {
 

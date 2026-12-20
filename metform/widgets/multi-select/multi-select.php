@@ -1,11 +1,19 @@
 <?php
-namespace Elementor;
+namespace MetForm\Widgets\Multi_Select;
 
 use MetForm\Utils\Util;
+use Elementor\Widget_Base;
+use Elementor\Plugin;
+use Elementor\Controls_Manager;
+use Elementor\Repeater;
+use Elementor\Group_Control_Border;
+use Elementor\Group_Control_Box_Shadow;
+use Elementor\Group_Control_Typography;
+use Elementor\Group_Control_Background;
 
 defined( 'ABSPATH' ) || exit;
 
-Class MetForm_Input_Multi_Select extends Widget_Base{
+class Multi_Select extends Widget_Base{
 
     use \MetForm\Traits\Common_Controls;
     use \MetForm\Traits\Conditional_Controls;

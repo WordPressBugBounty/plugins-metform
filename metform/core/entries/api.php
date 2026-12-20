@@ -15,6 +15,19 @@ class Api extends \MetForm\Base\Api
         $this->param = "/(?P<id>\w+)";
     }
 
+    /**
+     * Endpoints the frontend calls for logged-out visitors: form submission
+     * (guarded by the form's own nonce/captcha checks in Action::submit())
+     * and the PayPal/Stripe return URLs. Everything else (including
+     * get_views) is admin-only via Base\Api::permission_check().
+     *
+     * @return string[]
+     */
+    protected function public_actions()
+    {
+        return ['post_insert', 'get_paypal', 'get_stripe'];
+    }
+
     public function post_insert()
     {
         $this->insert_dispatched = true;
@@ -533,6 +546,9 @@ class Api extends \MetForm\Base\Api
     public function init()
     {
         parent::init();
+
+        // Simple CAPTCHA image route (metform/v1/captcha).
+        new Captcha();
 
         add_filter('rest_post_dispatch', [$this, 'log_rejected_insert'], 10, 3);
     }

@@ -1,4 +1,6 @@
 <?php
+defined( 'ABSPATH' ) || exit;
+
 $icons = [
     "dashboard" => '<svg width="20" height="22" viewBox="0 0 20 22" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="m1 8 9-7 9 7v11a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2z" stroke="#0D1427" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M7 21V11h6v10" stroke="#0D1427" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>',
 

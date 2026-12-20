@@ -1,11 +1,14 @@
 <?php
-namespace Elementor;
+namespace MetForm\Widgets;
 
 use \MetForm\Controls\Controls_Manager as MetForm_Controls_Manager;
+use Elementor\Widget_Base;
+use Elementor\Plugin;
+use Elementor\Controls_Manager;
 
 defined( 'ABSPATH' ) || exit;
 
-class Widget_Met_Form extends Widget_Base {
+class Form extends Widget_Base {
 	use \MetForm\Widgets\Widget_Notice;
 
 
@@ -14,7 +17,7 @@ class Widget_Met_Form extends Widget_Base {
 		parent::__construct($data, $args);
 		$this->add_style_depends('metform-ui');
 		$this->add_style_depends('metform-style');
-		$this->add_script_depends('htm');
+		$this->add_script_depends('metform-htm');
 		$this->add_script_depends('metform-app');
 		$this->add_script_depends('mf-widget-frontend');
 	}

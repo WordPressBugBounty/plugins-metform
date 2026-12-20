@@ -27,13 +27,15 @@ class Shortcode
 		add_shortcode('mf_last_name', [$this, 'render_last_name']);
 		add_shortcode('mf_payment_status', [$this, 'render_payment_status']);
 		add_shortcode('mf_transaction_id', [$this, 'render_transaction_id']);
-		add_shortcode('mf',[$this,'render_mf_field']);
+		add_shortcode('metform_field', [$this, 'render_mf_field']);
+		// Back-compat (deprecated): short-prefixed alias of [metform_field], kept for one release.
+		add_shortcode('mf', [$this, 'render_mf_field']);
 	}
 
 	public function enqueue_form_assets(){
 		wp_enqueue_style('metform-ui');
 		wp_enqueue_style('metform-style');
-		wp_enqueue_script('htm');
+		wp_enqueue_script('metform-htm');
 		wp_enqueue_script('metform-app');
 		wp_enqueue_script('mf-widget-frontend');
 	}

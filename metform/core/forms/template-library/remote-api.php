@@ -141,20 +141,19 @@ class Remote_Api {
 	 * @return array Request headers, empty when no licence is active.
 	 */
 	private static function get_licence_headers() {
-		if ( Access::PACKAGE_PRO !== Access::get_package() || ! class_exists( '\MetForm_Pro\Libs\License' ) ) {
-			return [];
-		}
+		/**
+		 * Filters extra headers sent to the template library API.
+		 *
+		 * Free sends none; MetForm Pro adds its licence headers.
+		 *
+		 * @since 4.3.5
+		 *
+		 * @param array  $headers Request headers.
+		 * @param string $package Package slug this site resolves to.
+		 */
+		$headers = apply_filters( 'metform/template_library/request_headers', [], Access::get_package() );
 
-		$licence_key = (string) \MetForm_Pro\Libs\License::instance()->get_license();
-
-		if ( '' === $licence_key ) {
-			return [];
-		}
-
-		return [
-			'X-MF-License-Key' => $licence_key,
-			'X-MF-Site-Url'    => get_bloginfo( 'url' ),
-		];
+		return is_array( $headers ) ? $headers : [];
 	}
 
 	/**

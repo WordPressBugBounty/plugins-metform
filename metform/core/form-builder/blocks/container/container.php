@@ -5,6 +5,7 @@ use MetForm\Core\FormBuilder\Block_Base;
 use MetForm\Core\FormBuilder\Dynamic_Css\Css_Value_Formatter;
 use MetForm\Core\FormBuilder\Dynamic_Css\Responsive_Value;
 use MetForm\Core\FormBuilder\Rendering\Render_Context;
+use MetForm\Core\FormBuilder\Rendering\Field_Renderer;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -697,16 +698,8 @@ final class Container extends Block_Base {
 		$style_class       = sanitize_html_class( (string) ( $settings['__className'] ?? '' ) ) ?: $context->get_element_id();
 		$editor_hint_class = $context->is_editor() ? ' mfb-container--editor-hint' : '';
 		$conditional       = is_array( $settings['conditional'] ?? null ) ? $settings['conditional'] : array();
-		$has_conditional   = ! empty( $conditional['enabled'] ) && ! empty( $conditional['conditions'] );
-		$initially_hidden  = ! $context->is_editor() && $has_conditional && ( 'show' === ( $conditional['action'] ?? 'show' ) );
-
-		$cond_attr = '';
-		if ( $has_conditional ) {
-			$cond_attr .= ' data-mf-conditional="' . esc_attr( wp_json_encode( $conditional ) ) . '"';
-			if ( $initially_hidden ) {
-				$cond_attr .= ' data-mf-condition-hidden="true" style="display:none;" hidden';
-			}
-		}
+		$cond_attrs        = Field_Renderer::build_conditional_attrs( $conditional, $context->is_editor() );
+		$cond_attr         = $cond_attrs ? ' ' . implode( ' ', $cond_attrs ) : '';
 
 		return sprintf(
 			'<div class="mfb-container %1$s%2$s"%6$s data-mf-block-id="%3$s" data-layout="%4$s"><div class="mfb-container__overlay" aria-hidden="true"></div><div class="mfb-container__flex">%5$s</div></div>',

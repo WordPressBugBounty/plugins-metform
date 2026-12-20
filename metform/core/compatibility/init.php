@@ -25,5 +25,7 @@ class Init {
 	 */
 	public function init() {
 		Seo_Plugin::instance()->init();
+		Legacy_Classes::instance()->init();
+		Pro_Version::instance()->init();
 	}
 }
